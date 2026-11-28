@@ -57,15 +57,19 @@ def code_checks(text):
     return [f"Email {label}" for pattern, label in PROMISE_RULES if re.search(pattern, text, re.I)]
 
 
-def check(llm, cand, draft, lineup):
+def check(llm, cand, draft, lineup, goals=None):
     issues = code_checks(draft["email_body"] + " " + draft["email_subject"])
+    conf = (goals or {}).get("conference") or {}
+    known = (f"CONFERENCE DETAILS THE COMMITTEE SUPPLIED (allowed, not promises): {conf.get('name', '')}, "
+             f"{conf.get('when', '')}; formats we may offer: {', '.join(conf.get('formats', []))}.\n") if conf else ""
     user = (
-        f"CANDIDATE: {cand['name']}" + (f", {cand['current_role']}" if cand.get("current_role") else "")
+        known + f"CANDIDATE: {cand['name']}" + (f", {cand['current_role']}" if cand.get("current_role") else "")
         + "\nVERIFIED FACTS (each backed by a quote on their own page):\n" + facts_text(cand)
         + "\n\nCURRENT LINEUP: " + lineup + "\n\nDRAFT:\n" + json.dumps(draft, ensure_ascii=False)
         + "\n\nList (1) every FACTUAL statement about the candidate's roles, employers, degrees, dates, awards, "
           "publications, talks or achievements that the verified facts do not support, and (2) every promise of "
-          "money, specific dates, rooms, travel or guaranteed slots. Do NOT list: the candidate's name, opinions "
+          "money, specific dates, rooms, travel or guaranteed slots. Do NOT list: the conference details above, offering "
+          "the listed formats, the candidate's name, opinions "
           "about why students would benefit, comparisons with the lineup, the suggested role, or the placeholders "
           '[DATE WINDOW], [HONORARIUM DETAILS] and [YOUR NAME]. Return {"unsupported": ["..."], "promises": ["..."]}; '
           "use empty lists when there is nothing to flag."

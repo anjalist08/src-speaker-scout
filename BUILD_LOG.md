@@ -229,6 +229,30 @@ Times are Pacific. PR links point to https://github.com/anjalist08/src-speaker-s
 - QA: rendered to an image and fixed a title that pushed the author line off, small text, a shrinking TODO box and
   an overlap; `validate.py` passes against the template.
 
+### 21. First successful GitHub Actions run; owner feedback on the digest
+- **Result:** run 2 succeeded (https://github.com/anjalist08/src-speaker-scout/actions/runs/46122468287): tests
+  passed, 38 leads, 7 pages, **5 candidates**, $0.02 Hopscotch + $0.52 OpenAI; opened issue #15 "Speaker digest
+  2026-11-27: 5 new candidates", assigned to Anjali, who received GitHub's email. The Wikipedia fix worked (all 5
+  correctly shown as having no Wikipedia page). One page failed on the Hopscotch 503 (before retries existed).
+- **Ledger:** the Actions run and the local experiments had separate copies of `runs/spend.json`; merged by adding
+  each side's increase since they split (Hopscotch $0.31, OpenAI $1.99).
+- **Owner feedback 1:** show each candidate's location as Bay Area (county) / In state (county) / Out of state
+  (state) / Out of country (country).
+  - **Decision:** the extractor (no extra call) reports the current institution's city, county, state and country,
+    with basis "page" or "institution"; `scout/geo.py` sorts it into the four groups with the nine Bay Area
+    counties. The digest says which basis was used. ORCID addresses were considered but have no county.
+- **Owner feedback 2:** the digest leaned on very little-known people; she wants mostly people with more background
+  and only 1-2 really lesser-known people per digest.
+  - **Decision:** three visibility tiers: *well-known* (Wikipedia page), *established* (mid or senior career, or
+    300+ citations, or 3+ talks), *emerging* (little public record). `digest_mix.emerging_max: 2` in goals.yaml caps
+    emerging people per digest; extra emerging people are held back (not marked seen) for a later digest.
+    Established people get +1 fit point. Search now asks for associate/full professors, research directors, senior
+    scientists, founders, senior fellows and curators with a track record, plus some early-career pages.
+- **[AI error] Checker false alarms in the live digest:** it flagged "April 2027" and the offered formats (short
+  talk, panel, virtual) as promises, though both come from the committee's own conference details. Fix: the checker
+  is given those details and told they are allowed. E5 will be re-run with this checker.
+- **Tests:** 38 pass (new: location groups, visibility tiers, emerging cap holds people back without marking them seen).
+
 ## Next steps
 1. Second real run with the fixes (expect real candidates in the digest).
 2. Run E1, judge-alone, E3, E4, E5, E6, E8, then E2 (most expensive), and write `eval/results/summary.md`.

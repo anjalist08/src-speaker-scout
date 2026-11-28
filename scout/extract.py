@@ -15,6 +15,7 @@ def build_prompt(page_text: str, url: str) -> str:
     return f"""Return JSON in this shape:
 {{"is_single_person_bio": true, "name": "", "career_stage": "early|mid|senior|unknown",
   "institution_type": "research university|teaching university|community college|international university|company|startup|nonprofit|government|other",
+  "location": {{"city": "", "county": "", "state": "", "country": "", "basis": "page|institution"}},
   "claims": [{{"claim": "", "quote": "", "year": null, "tags": []}}]}}
 
 Rules:
@@ -25,6 +26,9 @@ Rules:
   the page says they left a degree program without finishing.
 - At most 15 claims: present role, past roles, degrees, leaving school, talks given, awards, focus areas.
 - If the page is not mainly about one person, set is_single_person_bio to false and give no claims.
+- location: where the person's CURRENT institution or employer is based (for US places include the county and
+  the state). basis "page" if the page states it, "institution" if you know it from the institution's name.
+  Leave fields empty if unsure.
 
 URL: {url}
 <page>
@@ -50,6 +54,8 @@ def normalize(data: dict) -> dict:
         "name": str(data.get("name") or "").strip(),
         "career_stage": str(data.get("career_stage") or "unknown"),
         "institution_type": str(data.get("institution_type") or "other"),
+        "location": {k: str((data.get("location") or {}).get(k) or "").strip()
+                     for k in ("city", "county", "state", "country", "basis")} if isinstance(data.get("location"), dict) else {},
         "claims": claims,
     }
 

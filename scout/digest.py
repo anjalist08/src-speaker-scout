@@ -22,7 +22,8 @@ def candidate_md(i, c):
            + (f"; citations: {c['citations']:,}" if isinstance(c.get("citations"), int) else ""))
     out += [
         f"- **Career path:** {c['pathway']} ({c['pathway_why']})",
-        f"- **Emerging speaker:** {'yes' if c['emerging'] else 'no'} ({vis})",
+        f"- **Visibility:** {c.get('tier', 'emerging' if c['emerging'] else 'established')} ({vis})",
+        f"- **Location:** {c.get('location_text', 'unknown')}",
         f"- **Field:** {', '.join(c['fields']) or 'not stated'}; **stage:** {c['career_stage']}; "
         f"**institution type:** {c['institution_type']}",
         f"- **Found via:** {c['source_label'] or c['source']}; **bio page:** {c['url']} (read {c['fetched_at'][:10]})",

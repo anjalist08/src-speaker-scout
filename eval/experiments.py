@@ -403,7 +403,7 @@ def e5(cfg, llm):
             draft["email_body"] = draft["email_body"].replace("\n\n", f"\n\n{plant[1]} ", 1) \
                 if "\n\n" in draft["email_body"] else plant[1] + " " + draft["email_body"]
         code_flags = writer.code_checks(draft["email_body"] + " " + draft["email_subject"])
-        issues = writer.check(llm, c, draft, "nobody yet")
+        issues = writer.check(llm, c, draft, "nobody yet", cfg["goals"])
         rows.append({"name": c["name"], "planted": plant[1] if plant else None, "kind": plant[0] if plant else "clean",
                      "code_flags": code_flags, "flags": issues, "flagged": bool(issues)})
     planted = [r for r in rows if r["planted"]]

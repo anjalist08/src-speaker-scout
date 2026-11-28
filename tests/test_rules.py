@@ -86,3 +86,22 @@ def test_promise_rules():
     flagged = writer.code_checks("We will pay a $500 honorarium on April 12 in Room 101. We guarantee it.")
     assert len(flagged) >= 4
     assert writer.code_checks("We hope you can join us during [DATE WINDOW]. [HONORARIUM DETAILS]") == []
+
+
+def test_location_groups():
+    from scout import geo
+    assert geo.classify({"city": "Palo Alto", "county": "Santa Clara", "state": "CA", "country": "USA"}) == ("Bay Area", "Santa Clara County")
+    assert geo.classify({"county": "Los Angeles County", "state": "California", "country": "United States"}) == ("In state", "Los Angeles County")
+    assert geo.classify({"state": "Massachusetts", "country": "USA"}) == ("Out of state", "Massachusetts")
+    assert geo.classify({"city": "London", "country": "United Kingdom"}) == ("Out of country", "United Kingdom")
+    assert geo.classify({})[0] == "Unknown"
+    assert "from the page" in geo.describe({"county": "Marin", "state": "CA", "country": "US", "basis": "page"})
+
+
+def test_visibility_tiers():
+    from scout.pipeline import visibility_tier
+    assert visibility_tier(True, 10, 0, "early") == "well-known"
+    assert visibility_tier(False, 5, 0, "senior") == "established"
+    assert visibility_tier(False, 800, 0, "early") == "established"
+    assert visibility_tier(False, 3, 1, "early") == "emerging"
+    assert visibility_tier(None, None, 0, "unknown") == "emerging"
