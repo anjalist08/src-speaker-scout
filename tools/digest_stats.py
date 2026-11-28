@@ -27,6 +27,11 @@ def people(md):
                          "nomination" if found.startswith("nominated") else "web search" if found else "unknown",
             "journey_searched": (re.search(r"web search \((.*?)\): \"", found) or [None, ""])[1].split("; field:")[0],
         })
+    # sector is shown only in the "At a glance" lines (digests from Nov 28 on): "Group: place · sector · tier · path"
+    sectors = re.findall(r"^\s+[^\n:]+:[^·\n]*·\s*(\w+)\s*·\s*[\w-]+\s*·", md, re.M)
+    if out and len(sectors) == len(out):
+        for person, sector in zip(out, sectors):
+            person["sector"] = sector
     if not out:  # short recovered records keep only the glance list: "N. **Name**: role" then "Group: place · sector · tier · path"
         for m in re.finditer(r"^\d+\. \*\*[^*]+\*\*:.*\n(?:\s+\*.*\*\s*\n)?\s+([^:\n]+):[^·\n]*·\s*(\w+)\s*·\s*([\w-]+)\s*·\s*(.+)$", md, re.M):
             out.append({"location_group": m[1].strip(), "sector": m[2], "tier": m[3], "career_path": m[4].strip(),
@@ -44,7 +49,7 @@ def main():
     count = lambda k: dict(collections.Counter(r.get(k) or "unknown" for r in rows).most_common())
     res = {"digests": sorted({r["digest"] for r in rows}), "candidates": len(rows),
            "location_group": count("location_group"), "tier": count("tier"), "career_path": count("career_path"),
-           "found_via": count("found_via"),
+           "found_via": count("found_via"), "sector": count("sector"),
            "journeys_searched": dict(collections.Counter(r["journey_searched"] for r in rows
                                                          if r["journey_searched"]).most_common())}
     (ROOT / "eval" / "results" / "live_digests.json").write_text(json.dumps(res, indent=2) + "\n")

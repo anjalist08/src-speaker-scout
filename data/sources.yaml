@@ -51,6 +51,7 @@ directories:
     kind: industry_lab
   - name: Google Research people
     url: https://research.google/people/
+    pages: 120       # alphabetical, ~30 a page (page 20 = F, 60 = S, 120 = Z); each harvest reads a different page
     kind: industry_lab
 
   # Conferences for students and early-career researchers
