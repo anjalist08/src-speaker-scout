@@ -15,7 +15,9 @@ students many routes through research: people who moved from industry into acade
 companies, or left school and later earned a PhD, and people from community colleges, policy, the arts and
 industry, not just the best-known names. Finding and checking such people takes hours of reading, and asking an AI
 for names mostly returns people who are already famous. The committee's own first list had 7 names, all in tech
-or science and most of them celebrities.
+or science and most of them celebrities. Past SRC programs (2016 to 2026) span nanotech to art history, and since
+2023 the conference has centred "the people behind the research - their stories, perspectives, and backgrounds"
+([`docs/src-history.md`](docs/src-history.md)), so a speaker's **journey** matters more than their field.
 
 ## What it does every day (3pm Pacific, GitHub Actions)
 
@@ -27,22 +29,31 @@ or science and most of them celebrities.
 ```
 
 1. **Discover** candidates from committee nominations, 13 directory pages (Stanford lecturers, early-career
-   fellowships, community colleges, industry labs, student-research conferences) and web search aimed at the
-   career paths the lineup is missing. Directory harvesting keeps a person only if their name is on the page and
-   their link is a real link on the page.
+   fellowships, community colleges, industry labs, student-research conferences; 3 a run, oldest first) and web
+   search: one query per **journey x field** pair (16 journeys such as academia to industry and back, founders,
+   big-tech research, left school, big pivots, athletes, chefs turned food scientists, national labs, community
+   college and first-generation paths; 22 fields from past SRC programs), plus one for the biggest career-path gap.
+   Directory harvesting keeps a person only if their name is on the page and their link is a real link on the page;
+   links already read are hidden and the rest shuffled by date.
 2. **Fetch** each bio page politely: robots.txt, an identifying user agent, a delay, never LinkedIn or social networks.
 3. **Extract** (Claude Haiku 5.5): claims about the person, each with an exact quote.
 4. **Quote check** (plain code): drop any claim whose quote is not on the page.
 5. **Judge** (GPT-6 Luna, a different company): does the quote, read in its context, support the claim?
-6. **Career path** from fixed rules; **visibility** from Wikipedia, citations (Semantic Scholar) and talks;
-   **ORCID** job timeline when it clearly matches.
+6. **Career path** from fixed rules; **visibility tier** (well-known = Wikipedia page; established = mid or senior
+   career, 300+ citations or 3+ talks; emerging = little public record) from Wikipedia, Semantic Scholar and talks;
+   **ORCID** job timeline when it clearly matches; **location** as Bay Area (county) / In state / Out of state /
+   Out of country.
 7. **Fit**: plain-rule points for filling a gap, being an emerging speaker, adding a field or institution type,
    minus overlap with confirmed speakers, each with a reason.
-8. **Draft** a profile and invitation; the **checker** (code rules + the judge) flags unsupported facts and any
-   promise of money, dates, rooms or travel.
-9. **Follow-ups**: one polite follow-up after 7 days without reply; suggestions after scheduling declines;
+8. **Draft** a journey timeline, profile and invitation; the **checker** (code rules + the judge) flags
+   unsupported facts and any promise of money, dates, rooms or travel.
+9. **Mix rules** (`config/goals.yaml`, `digest_mix`): at most 2 emerging people and 2 per sector per digest (others
+   are held for a later day), and pages with fewer than 3 checked facts are left out and listed in the run notes.
+10. **Follow-ups**: one polite follow-up after 7 days without reply; suggestions after scheduling declines;
    how many more invitations are needed at the current acceptance rate.
-10. **Digest** as a GitHub issue assigned to the owner (GitHub emails it), optional SMTP email, and a copy in `digests/`.
+11. **Digest** as a GitHub issue assigned to the owner (GitHub emails it), optional SMTP email, and a copy in
+    `digests/`. It opens with an "At a glance" list (name, role, journey, location, sector, tier, career path),
+    then details for each person.
 
 Models are called through [Hopscotch](https://hopscotchlabs.ai), one OpenAI-compatible key for many vendors.
 
@@ -70,7 +81,7 @@ Locally:
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                         # 33 tests, free, no network
+python -m pytest -q                         # 45 tests, free, no network
 python -m scout status                      # spend against the stops, lineup coverage
 python -m scout run --force --no-notify     # a real run (needs the API keys in the environment)
 python -m eval.experiments e1               # rubric experiments; results in eval/results/
@@ -84,7 +95,8 @@ Committee data lives in `data/`: `roster.csv` (speakers and status), `nomination
 The OpenAI key has a fixed credit and no limit on OpenAI's side, so the code enforces one: each call's worst-case
 cost is checked **before** it is sent; prices are deliberately pessimistic; there are total stops ($75 OpenAI,
 $20 Hopscotch) and daily stops ($5, $3); every reply is cached; one ledger (`runs/spend.json`) is shared by every
-run. A full daily run costs about $0.50, almost all of it web search.
+run. A full daily run costs about $0.55, almost all of it web search. The GitHub Action and local runs each keep a copy
+of the ledger; the workflow merges them (`tools/merge_ledger.py`: base + both increases) when it commits.
 
 ## Ethics
 
@@ -112,6 +124,10 @@ without being asked; the tool links back and never republishes page text.
 - *Privacy vs measuring diversity:* not guessing identity means the tool cannot report demographic diversity.
 - *Fresh voices vs attendance:* the committee sets the emerging-speaker goal; the tool only shows progress.
 - *Speed vs judgement:* a person must approve every speaker, on purpose.
+- *Thin pages vs fairness:* a 3-fact minimum keeps stub pages (a name and a title) from taking digest slots, but
+  short pages more often belong to less-known people, so the bar is low and every skipped person is listed.
+- *Showing the work vs privacy:* the poster's digest screenshot blurs candidates' names; they have not been
+  contacted. Digests and issues stay out of the public copy of the repository.
 
 **Who is responsible.** The committee member who approves a speaker or sends an email owns that decision. The
 builder owns the accuracy of what this README and the poster claim, including failure rates. OSE rules apply
@@ -130,11 +146,16 @@ nominations central and a person in charge of every choice pushes the other way.
 - Wikipedia and citation checks confuse people who share a name; ORCID is used only for a single clear match.
 - Test samples are small (12 labelled pages). The labels were drafted with AI help and then checked by the owner against every page.
 - Some sites refuse automated readers or build pages with JavaScript; those people are missed.
+- Directories that list names without profile links (e.g. Sloan, HHMI fellow lists) yield nobody (E8).
+- Career-path rules are explainable but slightly less accurate than asking the model (E3: 8/12 vs 9/12).
 
 ## How AI was used to build it
 
 Claude Code wrote most of the code from Anjali's plan and decisions; Anjali chose the goals, budgets, sources and
 tradeoffs, and reviewed each change through pull requests. `BUILD_LOG.md` records each step, test result and
 decision, and marks every **[AI error]**: a wrong model name, replies cut off by hidden reasoning tokens that only a
-live run exposed, a page extractor that dropped names, a judge that hurt emerging speakers, a checker that flagged
-everything, guessed URLs that did not exist.
+live run exposed, a page extractor that dropped names, a judge that hurt emerging speakers, a checker that over-flagged (three
+rounds of fixes), guessed URLs that did not exist, an experiment scorer that counted real Nobel Prizes as planted
+ones. Two failures came from the system rather than a model: a GitHub Actions run lost its digest when two copies
+of the spend ledger conflicted (the workflow now merges them), and an alphabetical directory made every candidate's
+surname start with A (links are now shuffled by date).

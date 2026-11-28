@@ -152,3 +152,11 @@ def test_extra_forced_run_does_not_overwrite_todays_digest(tmp_path):
     md.write_text("first")
     md2, js2 = output_paths(tmp_path, day)
     assert md2.name == "2026-11-28-2.md" and js2.name == "2026-11-28-2.json"
+
+
+def test_paged_directory_reads_a_different_page_each_day():
+    d = {"url": "https://x.org/authors", "pages": 3}
+    urls = [discover.directory_url(d, day) for day in range(6)]
+    assert urls[:3] == ["https://x.org/authors", "https://x.org/authors?page=2", "https://x.org/authors?page=3"]
+    assert urls[3:] == urls[:3]
+    assert discover.directory_url({"url": "https://y.org/p"}, 5) == "https://y.org/p"

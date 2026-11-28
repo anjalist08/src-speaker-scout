@@ -173,6 +173,19 @@ def search_candidates(searcher, queries, per_query=5):
     return out
 
 
+def directory_url(d, day_index):
+    """A directory split over pages (e.g. an alphabetical author list) can set `pages: N` in sources.yaml; each
+    harvest then reads a different page, so the people do not all start with A."""
+    pages = int(d.get("pages") or 1)
+    if pages <= 1:
+        return d["url"]
+    page = day_index % pages + 1
+    if page == 1:
+        return d["url"]
+    sep = "&" if "?" in d["url"] else "?"
+    return f"{d['url']}{sep}{d.get('page_param', 'page')}={page}"
+
+
 def pick_directories(sources, seen, n):
     """Directories harvested longest ago come first, so every source gets its turn."""
     dirs = sources.get("directories") or []

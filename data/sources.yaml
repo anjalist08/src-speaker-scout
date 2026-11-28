@@ -13,6 +13,7 @@ directories:
   - name: The Conversation, Stanford authors
     url: https://theconversation.com/institutions/stanford-university-1196/authors
     kind: career_stories
+    pages: 10        # alphabetical, about 60 authors a page; each harvest reads a different page (A-names otherwise)
 
   # Stanford beyond senior faculty
   - name: Stanford English lecturers

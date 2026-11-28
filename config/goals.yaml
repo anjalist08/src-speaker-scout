@@ -15,8 +15,19 @@ digest_mix:
                             # the rest are established people who are not famous
   max_per_sector: 2         # at most this many people per current sector (academia, industry, startup,
                             # government, nonprofit) per digest, so each digest spans different walks of life
+  max_page_age_years: 15    # leave out people whose checked facts all date from more than 15 years ago
+                            # (pages with no years at all are kept)
   min_verified_facts: 3     # people whose page gives fewer checked facts are left out (the run notes list them),
                             # so a digest slot is not spent on a stub page (e.g. name and job title only)
+
+pathway_targets:            # at least this many confirmed or invited speakers per career path
+  Academia: 1
+  Industry to academia: 1
+  Academia to industry: 1
+  Academia-industry-academia: 1
+  Academia and startup: 1
+  Left school, later PhD: 1
+  Left school, founder: 1
 
 # Who to look for. Each search pairs one JOURNEY (the main thing: how their career moved) with one FIELD.
 # Each run takes the next journeys in turn and pairs them with rotating fields, so the pairings change daily.
