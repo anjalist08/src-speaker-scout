@@ -72,39 +72,51 @@ def gap_paths(coverage_rows):
 
 
 def pick_lenses(lenses, n, day_index):
-    """The next n lenses in turn, starting at a different place each day, so every lens comes up."""
+    """The next n items in turn, starting at a different place each day, so every item comes up."""
     if not lenses:
         return []
     start = (day_index * n) % len(lenses)
     return [lenses[(start + i) % len(lenses)] for i in range(min(n, len(lenses)))]
 
 
-def plan_queries(llm, gaps, fields_have, n, lenses=None, day_index=0):
-    """One search per lens (walk of life) for today, plus one aimed at the biggest career-path gap.
-    Returns [(query, lens)]."""
-    today = pick_lenses(lenses or [], max(n - 1, 1), day_index)
+def pick_pairs(journeys, fields, n, day_index):
+    """n (journey, field) pairs: journeys in turn; fields step at a different rate, so pairings change daily."""
+    js = pick_lenses(journeys, n, day_index)
+    if not fields:
+        return [(j, "") for j in js]
+    start = (day_index * 5) % len(fields)
+    return [(j, fields[(start + 3 * i) % len(fields)]) for i, j in enumerate(js)]
+
+
+def plan_queries(llm, gaps, fields_have, n, journeys=None, day_index=0, fields=None):
+    """One search per (journey, field) pair for today, plus one aimed at the biggest career-path gap.
+    Returns [(query, lens)]. Older configs may pass plain lens strings as `journeys` with no fields."""
+    pairs = pick_pairs(journeys or [], fields or [], max(n - 1, 1), day_index)
+    labels = [f"{j}; field: {f}" if f else j for j, f in pairs]
     planned = []
     if gaps:
         planned.append((PATH_PHRASES.get(gaps[0], [gaps[0]])[0], f"career path: {gaps[0]}"))
-    if llm is not None and today:
+    if llm is not None and pairs:
         user = (
-            "Write one web search query for each description below. Each query must find INDIVIDUAL bio or profile "
-            "pages (a person's page on a company, lab, university, institute or government site) of people who fit "
-            "the description, have an established track record, and are NOT famous (no household names). Use "
-            'phrases that appear on such pages ("previously worked at", "joined ... in", "before founding", '
-            '"leads the ... team"). Never name a specific person. Avoid LinkedIn and social networks.\n'
-            + "\n".join(f"{i}. {lens}" for i, lens in enumerate(today))
+            "Write one web search query for each item below. Each query must find INDIVIDUAL bio or profile pages "
+            "(a person's page on a company, lab, university, institute, team or government site, or a profile "
+            "article about one person) of someone whose CAREER JOURNEY matches the item, working in or near the "
+            "field given. The journey matters more than the field. They should have an established track record "
+            "and NOT be famous (no household names). Use phrases that appear on such pages (\"previously worked "
+            "at\", \"before joining\", \"after a career in\", \"co-founded\", \"returned to\"). Never name a "
+            "specific person. Avoid LinkedIn and social networks.\n"
+            + "\n".join(f"{i}. {lab}" for i, lab in enumerate(labels))
             + '\nReturn {"queries": [{"i": 0, "query": "..."}]}'
         )
         try:
-            data = llm.json("planner", PLANNER_SYSTEM, user, max_tokens=2000)
+            data = llm.json("planner", PLANNER_SYSTEM, user, max_tokens=2500)
             for q in data.get("queries") or []:
-                if isinstance(q, dict) and isinstance(q.get("i"), int) and 0 <= q["i"] < len(today) and q.get("query"):
-                    planned.append((str(q["query"]).strip(), today[q["i"]]))
+                if isinstance(q, dict) and isinstance(q.get("i"), int) and 0 <= q["i"] < len(labels) and q.get("query"):
+                    planned.append((str(q["query"]).strip(), labels[q["i"]]))
         except Exception:
             pass
-    if len(planned) <= 1:  # model unavailable: fall back to the lens text itself
-        planned += [(f"{lens} profile bio", lens) for lens in today]
+    if len(planned) <= 1:  # model unavailable: fall back to the descriptions themselves
+        planned += [(f"{lab} profile bio", lab) for lab in labels]
     return planned[:n]
 
 

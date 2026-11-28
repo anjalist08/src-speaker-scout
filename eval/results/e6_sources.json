@@ -1,0 +1,122 @@
+{
+  "model_suggestions": [
+    "Andrew Ng",
+    "Fei-Fei Li",
+    "Daphne Koller",
+    "Sebastian Thrun",
+    "Yann LeCun",
+    "Geoffrey Hinton",
+    "Jennifer Doudna",
+    "David Baker",
+    "Demis Hassabis",
+    "Dario Amodei",
+    "Rodney Brooks",
+    "Cynthia Breazeal",
+    "Mike Krieger",
+    "Kevin Systrom",
+    "Mark Zuckerberg",
+    "Bill Gates",
+    "Aaron Levie",
+    "Sal Khan",
+    "Marissa Mayer",
+    "Eric Lander"
+  ],
+  "directory_people": [
+    [
+      "Aaron LeBlanc",
+      "The Conversation, Stanford authors"
+    ],
+    [
+      "Abigail Easter",
+      "The Conversation, Stanford authors"
+    ],
+    [
+      "Adam Bertscher",
+      "The Conversation, Stanford authors"
+    ],
+    [
+      "Adam Elliott-Cooper",
+      "The Conversation, Stanford authors"
+    ],
+    [
+      "Adam Perkins",
+      "The Conversation, Stanford authors"
+    ],
+    [
+      "Adelene Buckland",
+      "The Conversation, Stanford authors"
+    ],
+    [
+      "Austin Anderson",
+      "Stanford English lecturers"
+    ],
+    [
+      "Jonathan Atkins",
+      "Stanford English lecturers"
+    ],
+    [
+      "Georgina Beaty",
+      "Stanford English lecturers"
+    ],
+    [
+      "William Brewer",
+      "Stanford English lecturers"
+    ],
+    [
+      "Keith Ekiss",
+      "Stanford English lecturers"
+    ],
+    [
+      "John Evans",
+      "Stanford English lecturers"
+    ],
+    [
+      "Ross Daniel Venook",
+      "Stanford Bioengineering lecturers"
+    ],
+    [
+      "Alex Christopher Engel",
+      "Stanford Bioengineering lecturers"
+    ],
+    [
+      "Sarah Harrington Klass",
+      "Stanford Bioengineering lecturers"
+    ],
+    [
+      "Elena Adams",
+      "Schmidt Science Fellows"
+    ],
+    [
+      "Raymond Adkins",
+      "Schmidt Science Fellows"
+    ],
+    [
+      "Noora Almarri",
+      "Schmidt Science Fellows"
+    ],
+    [
+      "Carmen Amo Alonso",
+      "Schmidt Science Fellows"
+    ],
+    [
+      "Ina Anreiter",
+      "Schmidt Science Fellows"
+    ],
+    [
+      "T. Bertie Ansell",
+      "Schmidt Science Fellows"
+    ]
+  ],
+  "model": {
+    "total": 20,
+    "wikipedia_yes": 16,
+    "wikipedia_no": 1,
+    "unknown": 3
+  },
+  "directories": {
+    "total": 21,
+    "wikipedia_yes": 3,
+    "wikipedia_no": 13,
+    "unknown": 5
+  }
+}

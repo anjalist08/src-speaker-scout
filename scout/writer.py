@@ -41,7 +41,8 @@ Verified facts (each backed by a quote on their own page):
 Why the committee's rules think they fit: {'; '.join(cand['reasons'])}
 
 Return JSON:
-{{"what_they_do": "two sentences", "why_fit": "two sentences", "fits_with_lineup": "one or two sentences on how they complement or differ from the listed speakers",
+{{"journey": "their career moves in order, as a short timeline (e.g. 'PhD in physics -> 6 years at Boeing -> co-founded a sports-tech startup -> professor'), using only the verified facts; say 'not enough on their page' if unclear",
+  "what_they_do": "two sentences", "why_fit": "two sentences", "fits_with_lineup": "one or two sentences on how they complement or differ from the listed speakers",
   "suggested_role": "keynote|panel|workshop|short talk", "email_subject": "", "email_body": ""}}
 
 Email rules: under 170 words; warm, specific and plain; mention one or two verified facts in your own words;
@@ -49,7 +50,7 @@ say why undergraduate researchers would gain from their path; offer flexible for
 or joining virtually) because schedules are tight; ask for a referral to a colleague if they cannot come;
 use the placeholders [DATE WINDOW], [HONORARIUM DETAILS] and [YOUR NAME]; promise no payment, date, room or travel."""
     data = llm.json("writer", SYSTEM, user, max_tokens=4000)
-    keys = ["what_they_do", "why_fit", "fits_with_lineup", "suggested_role", "email_subject", "email_body"]
+    keys = ["journey", "what_they_do", "why_fit", "fits_with_lineup", "suggested_role", "email_subject", "email_body"]
     return {k: str(data.get(k) or "").strip() for k in keys}
 
 

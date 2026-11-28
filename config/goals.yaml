@@ -16,31 +16,50 @@ digest_mix:
   max_per_sector: 2         # at most this many people per current sector (academia, industry, startup,
                             # government, nonprofit) per digest, so each digest spans different walks of life
 
-# Walks of life to search across. Each run takes the next few lenses in turn (one search each), so over a week
-# every lens gets searched. Edit freely: the text is a description, not a search query.
-lenses:
-  - deep research scientist at a large technology company's research lab (e.g. principal or staff research scientist)
-  - industry leader such as a VP or director of AI, engineering or research at a technology company
-  - startup founder or CEO who built a company from research
-  - person who left high school or college and later built a notable career or company
-  - former professor who moved to industry or a startup
-  - professor who worked in industry for years before joining academia
-  - environmental scientist or climate researcher in government, a nonprofit or a company
-  - business perspective: business school professor, investor or executive who started in research
-  - biologist or life-science researcher (university, institute or company)
-  - drug discovery scientist or leader at a pharmaceutical or biotech company
-  - government scientist in drug development or public health (e.g. NIH, FDA, CDC, national labs)
-  - policy researcher or senior fellow at a think tank or public policy institute
-  - humanities, arts or museum researcher with a public-facing career
-  - community college or state university faculty member with an unusual path
-pathway_targets:            # at least this many confirmed or invited speakers per career path
-  Academia: 1
-  Industry to academia: 1
-  Academia to industry: 1
-  Academia-industry-academia: 1
-  Academia and startup: 1
-  Left school, later PhD: 1
-  Left school, founder: 1
+# Who to look for. Each search pairs one JOURNEY (the main thing: how their career moved) with one FIELD.
+# Each run takes the next journeys in turn and pairs them with rotating fields, so the pairings change daily.
+# Fields come from past Stanford Research Conference programs (2016-2026; see docs/src-history.md).
+# Edit freely: these are plain descriptions, not search queries.
+journeys:
+  - left a professorship or PhD track to work in industry or a startup
+  - worked in industry for years, then became a professor or researcher
+  - started in academia, moved to industry, then came back to academia
+  - founded a startup, or was a founding or early engineer, building on research
+  - does deep research at a large technology company's research lab (principal or staff scientist)
+  - leads research or engineering at a technology company (VP or director) after starting as a researcher
+  - left high school or college and later built a research, technical or scientific career
+  - made a big pivot between fields (for example aerospace engineer turned sports scientist, physicist turned biologist)
+  - athlete or Olympian who became a scientist, engineer or researcher, or a researcher working in sports
+  - chef or culinary professional who became a food or culinary scientist
+  - government or national-lab scientist (for example NIH, FDA, NASA, NOAA, a national laboratory)
+  - drug discovery or development scientist at a pharmaceutical or biotech company or in government
+  - came to research from a first career in the arts, music, the military or a trade
+  - started at a community college or as a first-generation student and built a research career
+  - moved from the lab to a nonprofit, think tank or public policy role
+  - physician-scientist or MD-PhD who combines patient care and research
+fields:
+  - neuroscience
+  - biology and genetics
+  - biochemistry and drug discovery
+  - chemistry
+  - physics
+  - astronomy and space science
+  - nanotechnology and materials science
+  - bioengineering and medicine
+  - computer science, AI and AI ethics
+  - robotics and aerospace engineering
+  - environmental and climate science
+  - earth and ocean science
+  - anthropology and archaeology
+  - history and archives
+  - sociology and education
+  - political science and public policy
+  - economics and business
+  - psychology and cognitive science
+  - literature, art and art history
+  - public health
+  - food science
+  - sports science and kinesiology
 
 # ---- Money -------------------------------------------------------------------
 # The code refuses any call whose worst-case cost would cross these stops (US dollars).
