@@ -344,38 +344,39 @@ def build():
         ("Model B ", {"bold": True, "color": TEAL}), ("GPT-6 Luna (OpenAI)    ", {}),
         ("Gray ", {"bold": True, "color": GRAY}), ("plain code, no AI    ", {}),
         ("Red ", {"bold": True, "color": RED}), ("a person", {})], "size": 15}])
-    text(s, x, y2 + bh + 0.5, w, 1.4, [
+    text(s, x, y2 + bh + 0.48, w, 1.1, [
         {"runs": [("How a fact is checked: ", {"bold": True}),
                   ("Model A reads a person's public bio page and lists facts, each with the exact sentence it came "
                    "from. Plain code confirms that sentence is really on the page, and Model B, from a different company, "
-                   "confirms it supports the fact. Only then does a fact reach the committee; anything else is shown as "
-                   "unconfirmed or dropped.", {})], "size": 17, "space": 3},
-        {"runs": [("Tools: ", {"bold": True}),
-                  ("a multi-step workflow with 3 AI agents from 3 companies plus plain-code checks; built by vibe coding "
-                   "with Claude Code (every step and AI mistake logged in BUILD_LOG.md); runs daily on GitHub Actions "
-                   "for about $0.65 with a hard budget stop before every AI call; web search, Wikipedia, ORCID and "
-                   "Semantic Scholar for sources.", {})], "size": 15},
+                   "confirms it supports the fact. Only then does a fact reach the committee. Why both: an AI cannot "
+                   "reliably catch its own inventions, and code cannot be talked out of a check.", {})], "size": 16},
     ])
     e7 = load("e7_timing")
     if e7:
-        text(s, x + 0.1, 8.72, w - 0.2, 0.95, [
+        text(s, x + 0.1, 8.0, w - 0.2, 0.58, [
             {"runs": [("E7, does it save time?  ", {"bold": True}),
                       (f"{e7['minutes_per_person_by_hand']:g} min", {"bold": True}), (" per speaker by hand vs ", {}),
                       (f"{e7['minutes_per_person_with_digest']:g} min with the digest", {"bold": True, "color": RED})],
-             "size": 23, "align": PP_ALIGN.CENTER, "space": 0},
-            {"text": f"Find a person, read their pages, note 3 facts and their career path, decide. "
-                     f"{e7['by_hand']['people']} people each way, timed by me (the builder).",
-             "size": 14, "color": GRAY, "align": PP_ALIGN.CENTER, "space": 0}],
+             "size": 21, "align": PP_ALIGN.CENTER, "space": 0}],
             fill=TINT, anchor=MSO_ANCHOR.MIDDLE)
-    subheader(s, x + 0.1, 9.85, w, "Design Choices", size=21)
-    table(s, x + 0.15, 10.3, w - 0.3, [
-        ["Choice", "Simpler option it beat", "Why"],
-        ["Two models + code checks", "One model call", "A model cannot reliably catch its own invented facts"],
-        ["Quote check in plain code", "Ask the model to check itself", "Code cannot be talked out of it by a page or prompt"],
-        ["Judge from another company", "Same model judges", "Different training, fewer shared blind spots"],
-        ["Directories + nominations", "Ask a model for names", "Model memory favours famous people (E6)"],
-        ["Fixed career-path rules", "Model picks the label", "Explainable and testable (E3 compares)"],
-    ], [4.2, 4.0, 7.0], size=15, row_h=0.36)
+    subheader(s, x + 0.1, 8.68, w, "Tools Used", size=21)
+    table(s, x + 0.15, 9.13, w - 0.3, [
+        ["Tool or platform", "What it does here", "Why this one"],
+        ["Claude Code", "Wrote most of the code from my plan (vibe coding); each change merged by pull request",
+         "Course tool; every step logged"],
+        ["GitHub Actions", "Runs the agent daily at 3pm, opens the digest issue, saves results", "No laptop needed; free"],
+        ["Hopscotch API", "One OpenAI-compatible key that reaches the 4 models below, from 3 companies", "Mix vendors for checks"],
+        ["\u21b3 Claude Haiku 5.5 (Anthropic)", "Model A: extracts facts and quotes, plans searches, reads directories, drafts",
+         "Most true facts, lowest cost (E2)"],
+        ["\u21b3 GPT-6 Luna (OpenAI)", "Model B: the judge and the email checker", "A different company from Model A"],
+        ["\u21b3 Gemini 3.8 Flash (Google)", "Grades the experiments only", "Third company: no AI grades itself"],
+        ["\u21b3 Claude Sonnet 5.5 (Anthropic)", "Compared in E2 only", "Bigger, but not better here"],
+        ["OpenAI API (GPT-6 Luna web search)", "Finds bio pages for each journey x field search", "Hard budget stop; Tavily later"],
+        ["Wikipedia, Semantic Scholar, ORCID", "Visibility tier, citation counts, job timelines", "Free public records"],
+        ["Python: httpx, trafilatura, rapidfuzz, pytest", "Fetch pages politely, pull text, match quotes, 51 free tests",
+         "Simple and testable"],
+        ["Playwright, python-pptx", "Digest screenshot; this poster, built from the result files", "No number typed by hand"],
+    ], [4.35, 6.85, 4.0], size=12, row_h=0.285)
 
     header(s, x, 12.6, w, "Results")
     text(s, x, 13.36, w, 0.62, [{"runs": [

@@ -559,6 +559,19 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
   the question each answers and the result. So every E-number cited elsewhere has a key. "Why two checks" moved under
   the E1 chart. Rendered and zoomed in: no overlap. Tests: 51 pass.
 
+### 38. Poster: a "Tools Used" section
+- **Asked:** add a section listing the tools used, including the OpenAI API, the Hopscotch API and every model used
+  through them.
+- **Done:** a "Tools Used" table in How It Works (tool or platform / what it does here / why this one): Claude Code
+  (vibe coding), GitHub Actions, the Hopscotch API with its 4 models as sub-rows (Claude Haiku 5.5 = Model A, GPT-6 Luna
+  = Model B, Gemini 3.8 Flash = test grader, Claude Sonnet 5.5 = E2 comparison), the OpenAI API (GPT-6 Luna web
+  search), Wikipedia / Semantic Scholar / ORCID, the Python libraries (httpx, trafilatura, rapidfuzz, pytest), and
+  Playwright / python-pptx.
+- **Decision on space:** the table replaces the "Design Choices" table and the one-line "Tools" note; their reasons
+  moved into the "Why this one" column and into "How a fact is checked" ("an AI cannot reliably catch its own
+  inventions, and code cannot be talked out of a check"). The E7 strip is now a one-line headline (details are in the
+  results table). STATUS rubric checklist updated. Rendered and zoomed in: no overlap. Tests: 51 pass.
+
 ## Next steps
 1. Owner: rehearse the talk; committee interviews and quotes after the showcase.
 2. Watch the scheduled 3pm runs (Sun Nov 29, Mon Nov 30) for the new rules working live (dated-page warnings,
