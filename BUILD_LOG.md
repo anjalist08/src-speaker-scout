@@ -505,6 +505,21 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
   section, STATUS, CLAUDE.md and the overnight report updated. The poster has no TODO boxes left.
 - **Tests:** 51 pass.
 
+### 34. Poster re-laid out for print at 36 x 24 in
+- **Asked:** minimise white space by enlarging text and adding images where needed; the poster is printed at
+  36 x 24 in, so text must be readable from a distance.
+- **Decision: a type scale for reading from 1-2 m:** title 60 pt, section headers 40, body 20-23, tables 18-20,
+  headline numbers 64, pipeline steps 22/16, captions and footnotes at least 16 (was: body 15-20, tables 13-16,
+  captions 12). Bigger text means fewer words, so wording was tightened rather than content dropped; two items moved
+  instead of being cut (the OSE point lives in the ethics table; the live-digest counts became the screenshot caption).
+- **Layout changes:** quotes moved to The Problem (they are evidence of the problem); "What the Committee Gets" is one
+  sentence plus a larger screenshot; the E7 strip is a centred 26 pt headline; E1 chart labels 18-24 pt with the value
+  axis removed; column 3 body raised to 23 pt with a new "speed vs judgement" tradeoff tied to E7.
+- **Image:** the digest screenshot was too small to read on paper (about 10 pt). `tools/render_digest.py` gained
+  `--width` and `--people`; the poster image is now rendered at 520 px wide with the first 2 people, so its text
+  prints at about 18 pt and fills the column width.
+- **QA:** rendered three times and checked at print scale; no overflow or overlap; no TODO boxes. Tests: 51 pass.
+
 ## Next steps
 1. Owner: rehearse the talk; committee interviews and quotes after the showcase.
 2. Watch the scheduled 3pm runs (Sun Nov 29, Mon Nov 30) for the new rules working live (dated-page warnings,
