@@ -42,6 +42,9 @@ jobs:
       - name: Tests (free, no API calls)
         run: python -m pytest -q
 
+      - name: Remember the ledger and seen list at checkout
+        run: mkdir -p "$RUNNER_TEMP/base" && cp runs/spend.json data/seen.json "$RUNNER_TEMP/base/"
+
       - name: Run the scout
         env:
           HOPSCOTCH_API_KEY: ${{ secrets.HOPSCOTCH_API_KEY }}
@@ -62,11 +65,28 @@ jobs:
           python -m scout run $ARGS
 
       - name: Commit the digest, seen list and spend ledger
+        # main may have moved during the run (e.g. a merged PR that also updated runs/spend.json). Run 4 failed
+        # here on a rebase conflict, so instead: keep this run's new files, start from the latest main, and merge
+        # the two copies of the ledger (base + both increases) and of the seen list (union).
         run: |
           git config user.name "Anjali Sharma-Tiwari"
           git config user.email "335899334+anjalist08@users.noreply.github.com"
-          git add digests data/seen.json runs/*.json || true
-          if git diff --cached --quiet; then echo "Nothing new to commit."; exit 0; fi
-          git commit -m "Speaker digest $(TZ=America/Los_Angeles date +%F)"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push
+          B="$RUNNER_TEMP/base"; M="$RUNNER_TEMP/mine"; mkdir -p "$M"
+          cp runs/spend.json data/seen.json "$M/"
+          NEW=$(git status --porcelain --untracked-files=all -- digests runs | awk '{print $NF}' | grep -v '^runs/spend.json$' | grep -v '^runs/calls.jsonl$' || true)
+          if [ -n "$NEW" ]; then tar cf "$M/new.tar" $NEW; fi
+          for attempt in 1 2 3 4; do
+            git fetch -q origin "${GITHUB_REF_NAME}"
+            git reset -q --hard FETCH_HEAD
+            if [ -f "$M/new.tar" ]; then tar xf "$M/new.tar"; fi
+            git show FETCH_HEAD:runs/spend.json > "$RUNNER_TEMP/theirs_spend.json"
+            git show FETCH_HEAD:data/seen.json > "$RUNNER_TEMP/theirs_seen.json"
+            python tools/merge_ledger.py "$B/spend.json" "$RUNNER_TEMP/theirs_spend.json" "$M/spend.json" > runs/spend.json
+            python tools/merge_seen.py "$RUNNER_TEMP/theirs_seen.json" "$M/seen.json" > data/seen.json
+            git add digests data/seen.json runs/*.json
+            if git diff --cached --quiet; then echo "Nothing new to commit."; exit 0; fi
+            git commit -q -m "Speaker digest $(TZ=America/Los_Angeles date +%F)"
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then exit 0; fi
+            sleep $((attempt * 15))
+          done
+          echo "Could not push after 4 attempts"; exit 1

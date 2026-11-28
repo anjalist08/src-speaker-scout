@@ -21,6 +21,7 @@ def setup(tmp_path, sources=True, roster_rows=""):
     if sources:
         (tmp_path / "data" / "sources.yaml").write_text(yaml.safe_dump(
             {"directories": [{"name": "Spotlights", "url": "https://example.org/spotlights", "kind": "college"}]}))
+    goals.setdefault("digest_mix", {})["min_verified_facts"] = 0  # fixture pages are short; tested on its own below
     return {"root": tmp_path, "goals": goals, "budget": goals["budget"], "per_run": goals["per_run"]}
 
 
@@ -106,3 +107,19 @@ def test_sector_cap_and_glance_list(tmp_path):
     md = digest.render(r)
     assert md.index("## At a glance") < md.index("## Details")
     assert "1. **" in md.split("## Details")[0]
+
+
+def test_thin_pages_are_left_out_and_not_read_again(tmp_path):
+    cfg = setup(tmp_path)
+    base = pipeline.run(cfg, FakeLLM(), FakeSearch(), FakeFetcher(), today=datetime.date(2026, 11, 28), use_enrich=False)
+    counts = {c["name"]: len(c["verified"]) for c in base["candidates"]}
+    need = max(counts.values())  # the person with the most checked facts passes; anyone with fewer is left out
+    (tmp_path / "second").mkdir()
+    cfg2 = setup(tmp_path / "second")
+    cfg2["goals"]["digest_mix"]["min_verified_facts"] = need
+    r = pipeline.run(cfg2, FakeLLM(), FakeSearch(), FakeFetcher(), today=datetime.date(2026, 11, 28), use_enrich=False)
+    kept = [c["name"] for c in r["candidates"]]
+    assert kept == [n for n, k in counts.items() if k >= need]
+    thin = [s for s in r["skipped"] if "checked fact" in s["skip"]]
+    assert len(thin) == sum(k < need for k in counts.values()) >= 1
+    assert all(s["url"] in r["seen"]["urls"] for s in thin)

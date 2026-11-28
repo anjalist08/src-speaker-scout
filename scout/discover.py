@@ -10,6 +10,7 @@ Rules that keep this honest:
 """
 import csv
 import json
+import random
 import urllib.parse
 
 import yaml
@@ -120,15 +121,24 @@ def plan_queries(llm, gaps, fields_have, n, journeys=None, day_index=0, fields=N
     return planned[:n]
 
 
-def harvest(llm, page, max_people=15):
-    """Lists people on a directory page. Keeps only names found in the page text and links found in the page."""
+def harvest(llm, page, max_people=15, skip_urls=None, seed=None):
+    """Lists people on a directory page. Keeps only names found in the page text and links found in the page.
+
+    skip_urls: profile links already read on an earlier day are left out of the list the model sees.
+    seed: when given, the link list is shuffled with it (e.g. today's date), so a long alphabetical directory
+    does not give the same A-names every day (digest 2026-11-28 had four Microsoft Research people named A...)."""
     links = page["links"]
-    link_lines = "\n".join(f"{label} -> {url}" for label, url in links[:400] if label)
+    shown = [(label, url) for label, url in links if label and clean_url(url) not in (skip_urls or set())]
+    if seed is not None:
+        random.Random(seed).shuffle(shown)
+    order_note = ("The link list is shuffled on purpose: take people in the order of the link list, not the page. "
+                  if seed is not None else "")
+    link_lines = "\n".join(f"{label} -> {url}" for label, url in shown[:400])
     text = page.get("full_text") or page["text"]
     user = (
         "List the individual people on this page who have their own profile or bio link. "
         'Return {"people": [{"name": "", "profile_url": ""}]}, copying each URL exactly from the link list. '
-        f"At most {max_people} people.\n\n<page_text>\n{text[:12000]}\n</page_text>\n\n<links>\n{link_lines[:12000]}\n</links>"
+        + order_note + f"At most {max_people} people.\n\n<page_text>\n{text[:12000]}\n</page_text>\n\n<links>\n{link_lines[:12000]}\n</links>"
     )
     data = llm.json("planner", HARVEST_SYSTEM, user, max_tokens=4000)
     real_links = {u for _, u in links}

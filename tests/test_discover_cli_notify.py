@@ -113,3 +113,32 @@ def test_journey_field_pairs_change_daily():
     day1 = discover.pick_pairs(journeys, fields, 2, 1)
     assert [j for j, _ in day0] == ["j0", "j1"] and [j for j, _ in day1] == ["j2", "j3"]
     assert day0 != day1 and all(f in fields for _, f in day0 + day1)
+
+
+def test_harvest_hides_seen_links_and_shuffles_by_seed():
+    page = FakeFetcher().get("https://example.org/spotlights")
+    seen_url = "https://example.edu/people/jordan-rivera"
+    prompts = []
+
+    class Spy(FakeLLM):
+        def json(self, role, system, user, max_tokens=0):
+            prompts.append(user)
+            return super().json(role, system, user, max_tokens)
+
+    discover.harvest(Spy(), page, skip_urls={seen_url}, seed=1)
+    links_part = prompts[0].split("<links>")[1]
+    assert seen_url not in links_part and "shuffled on purpose" in prompts[0]
+    discover.harvest(Spy(), page)
+    assert seen_url in prompts[1].split("<links>")[1] and "shuffled" not in prompts[1]
+
+
+def test_merge_seen_keeps_both_sides():
+    import importlib.util, pathlib
+    spec = importlib.util.spec_from_file_location("merge_seen", pathlib.Path(__file__).parent.parent / "tools" / "merge_seen.py")
+    ms = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ms)
+    theirs = {"urls": ["a"], "names": ["A"], "directories": {"d1": "2026-11-27", "d2": "2026-11-28"}}
+    mine = {"urls": ["b"], "names": ["B"], "directories": {"d1": "2026-11-29"}}
+    out = ms.merge(theirs, mine)
+    assert out["urls"] == ["a", "b"] and out["names"] == ["A", "B"]
+    assert out["directories"] == {"d1": "2026-11-29", "d2": "2026-11-28"}

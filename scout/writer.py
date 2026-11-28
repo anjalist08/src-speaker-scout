@@ -63,14 +63,20 @@ def check(llm, cand, draft, lineup, goals=None):
     conf = (goals or {}).get("conference") or {}
     known = (f"CONFERENCE DETAILS THE COMMITTEE SUPPLIED (allowed, not promises): {conf.get('name', '')}, "
              f"{conf.get('when', '')}; formats we may offer: {', '.join(conf.get('formats', []))}.\n") if conf else ""
+    own = ("THE COMMITTEE'S OWN ASSESSMENT (from its rules, allowed in the profile, not facts about the person): "
+           + "; ".join(cand.get("reasons") or [])
+           + (f"; visibility tier: {cand['tier']}" if cand.get("tier") else "")
+           + (f"; institution type: {cand['institution_type']}" if cand.get("institution_type") else "")
+           + (f"; career path label: {cand['pathway']}" if cand.get("pathway") else "") + "\n")
     user = (
-        known + f"CANDIDATE: {cand['name']}" + (f", {cand['current_role']}" if cand.get("current_role") else "")
+        known + own + f"CANDIDATE: {cand['name']}" + (f", {cand['current_role']}" if cand.get("current_role") else "")
         + "\nVERIFIED FACTS (each backed by a quote on their own page):\n" + facts_text(cand)
         + "\n\nCURRENT LINEUP: " + lineup + "\n\nDRAFT:\n" + json.dumps(draft, ensure_ascii=False)
         + "\n\nList (1) every FACTUAL statement about the candidate's roles, employers, degrees, dates, awards, "
           "publications, talks or achievements that the verified facts do not support, and (2) every promise of "
           "money, specific dates, rooms, travel or guaranteed slots. Do NOT list: the conference details above, offering "
-          "the listed formats, the candidate's name, opinions "
+          "the listed formats, the candidate's name, the committee's own assessment above (fit reasons, visibility tier, "
+          "institution type, career path label), a verified fact restated in other words, opinions "
           "about why students would benefit, comparisons with the lineup, the suggested role, or the placeholders "
           '[DATE WINDOW], [HONORARIUM DETAILS] and [YOUR NAME]. Return {"unsupported": ["..."], "promises": ["..."]}; '
           "use empty lists when there is nothing to flag."
