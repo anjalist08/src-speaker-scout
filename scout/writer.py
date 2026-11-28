@@ -1,0 +1,71 @@
+"""Writes the short profile and a tailored invitation, then checks both before anyone sees them."""
+import json
+import re
+
+SYSTEM = (
+    "You help a student committee invite speakers to an undergraduate research conference. "
+    "Use only the verified facts given. Never invent facts, titles, awards or connections. "
+    "Reply with one JSON object only."
+)
+
+CHECK_SYSTEM = (
+    "You check a draft profile and invitation email against a list of verified facts. "
+    "Reply with one JSON object only."
+)
+
+# Code-level checks: things the email must never fix or promise before OSE approval.
+PROMISE_RULES = [
+    (r"\$\s?\d", "names a dollar amount"),
+    (r"\b(we will|we'll|we can) (pay|cover|reimburse|fund|book)\b", "promises payment or travel"),
+    (r"\bhonorarium of\b", "states an honorarium amount"),
+    (r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}(st|nd|rd|th)?\b", "fixes a specific date"),
+    (r"\b(room|hall|auditorium) \w*\d", "names a specific room"),
+    (r"\bguarantee", "makes a guarantee"),
+]
+
+
+def facts_text(cand):
+    return "\n".join(f"- {c['claim']}" for c in cand["verified"])
+
+
+def write(llm, cand, lineup, goals):
+    conf = goals["conference"]
+    user = f"""Conference: {conf['name']}, {conf['when']}. Audience: {conf['audience']}.
+Formats we can offer: {', '.join(conf['formats'])}.
+Speakers already confirmed or invited: {lineup}
+
+Candidate: {cand['name']}, {cand['current_role'] or 'role not stated'}
+Career path: {cand['pathway']}
+Verified facts (each backed by a quote on their own page):
+{facts_text(cand)}
+Why the committee's rules think they fit: {'; '.join(cand['reasons'])}
+
+Return JSON:
+{{"what_they_do": "two sentences", "why_fit": "two sentences", "fits_with_lineup": "one or two sentences on how they complement or differ from the listed speakers",
+  "suggested_role": "keynote|panel|workshop|short talk", "email_subject": "", "email_body": ""}}
+
+Email rules: under 170 words; warm, specific and plain; mention one or two verified facts in your own words;
+say why undergraduate researchers would gain from their path; offer flexible formats (a short talk, a panel
+or joining virtually) because schedules are tight; ask for a referral to a colleague if they cannot come;
+use the placeholders [DATE WINDOW], [HONORARIUM DETAILS] and [YOUR NAME]; promise no payment, date, room or travel."""
+    data = llm.json("writer", SYSTEM, user, max_tokens=1500)
+    keys = ["what_they_do", "why_fit", "fits_with_lineup", "suggested_role", "email_subject", "email_body"]
+    return {k: str(data.get(k) or "").strip() for k in keys}
+
+
+def code_checks(text):
+    return [f"Email {label}" for pattern, label in PROMISE_RULES if re.search(pattern, text, re.I)]
+
+
+def check(llm, cand, draft, lineup):
+    issues = code_checks(draft["email_body"] + " " + draft["email_subject"])
+    user = (
+        "VERIFIED FACTS:\n" + facts_text(cand) + "\n\nCURRENT LINEUP: " + lineup + "\n\nDRAFT:\n"
+        + json.dumps(draft, ensure_ascii=False)
+        + '\n\nList every statement about the candidate that the facts do not support, and every promise of '
+          'money, dates, rooms or travel. Return {"unsupported": ["..."], "promises": ["..."]}.'
+    )
+    data = llm.json("judge", CHECK_SYSTEM, user, max_tokens=800)
+    issues += [f"Not backed by verified facts: {s}" for s in data.get("unsupported") or []]
+    issues += [f"Promise to remove: {s}" for s in data.get("promises") or []]
+    return issues
