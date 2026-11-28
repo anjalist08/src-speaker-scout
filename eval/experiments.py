@@ -72,11 +72,21 @@ def spent(llm):
     return llm.spent("hopscotch") + llm.spent("openai")
 
 
+TIMINGS = ROOT / "data" / "cache" / "timings.json"
+
+
 def timed_extract(llm, role, text, url):
-    """Extract with timing; cached replies report the time recorded the first time."""
+    """Extract with timing. A cached reply takes ~0 s, so the first real timing is stored and reused."""
+    key = f"{llm.models[role]}|{url}"
+    timings = json.loads(TIMINGS.read_text()) if TIMINGS.exists() else {}
     t = time.time()
-    data = normalize(llm.json(role, EXTRACT_SYSTEM, build_prompt(text, url), max_tokens=4000))
-    return data, round(time.time() - t, 2)
+    data = normalize(llm.json(role, EXTRACT_SYSTEM, build_prompt(text, url), max_tokens=6000))
+    secs = round(time.time() - t, 2)
+    if secs > 0.5 or key not in timings:
+        timings[key] = secs
+        TIMINGS.parent.mkdir(parents=True, exist_ok=True)
+        TIMINGS.write_text(json.dumps(timings, indent=1))
+    return data, timings[key]
 
 
 GRADER_SYSTEM = ("You grade facts extracted about a person against an answer key and the page itself. "
@@ -143,8 +153,10 @@ def run_checks(cfg, llm, extractor_spec, label):
             continue
         claims = ex["claims"]
         quote_ok = [c for c in claims if quote_found(c["quote"], page["text"])]
-        labels = judge.judge(llm, quote_ok)
+        labels = judge.judge(llm, quote_ok)  # version 1: quote alone
         supported = [c for c in quote_ok if labels.get(c["id"], ("unsupported",))[0] == "supported"]
+        labels2 = judge.judge(llm, quote_ok, page["text"], page["text"].split("\n", 1)[0])  # version 2: + context
+        supported2 = [c for c in quote_ok if labels2.get(c["id"], ("unsupported",))[0] == "supported"]
         grades = grade(llm, page, facts, claims)
         rows.append({
             "id": g["id"], "name": g["name"], "emerging": str(g.get("emerging")).lower() in ("true", "yes"),
@@ -152,6 +164,8 @@ def run_checks(cfg, llm, extractor_spec, label):
             "A_extractor": stage_metrics(claims, grades, len(facts)),
             "B_quote_check": stage_metrics(quote_ok, grades, len(facts)),
             "C_judge": stage_metrics(supported, grades, len(facts)),
+            "D_judge_context": stage_metrics(supported2, grades, len(facts)),
+            "rules_pathway_v2": pathway.derive(supported2)[0],
             "seconds": secs,
             "examples": {
                 "dropped_by_quote_check": [c["claim"] for c in claims if c not in quote_ok][:3],
@@ -163,7 +177,7 @@ def run_checks(cfg, llm, extractor_spec, label):
     totals = {}
     for group in ("all", "emerging", "well_known"):
         sel = [r for r in rows if "skipped" not in r and (group == "all" or r["emerging"] == (group == "emerging"))]
-        totals[group] = {s: {} for s in ("A_extractor", "B_quote_check", "C_judge")}
+        totals[group] = {s: {} for s in ("A_extractor", "B_quote_check", "C_judge", "D_judge_context")}
         for r in sel:
             for s in totals[group]:
                 totals[group][s] = add(totals[group][s], r[s])
@@ -208,9 +222,10 @@ def e3(cfg, llm):
                 "'Left school, ...' only if the page says they left a degree program.\n"
                 'Return {"pathway": "..."}\n<page>\n' + page["text"][:30000] + "\n</page>")
         model_label = llm.json("extract", PATH_SYSTEM, user, max_tokens=300).get("pathway")
-        rows.append({"id": r["id"], "name": r["name"], "gold": r["gold_pathway"], "rules": r["rules_pathway"],
-                     "model": model_label})
+        rows.append({"id": r["id"], "name": r["name"], "gold": r["gold_pathway"], "rules_v1": r["rules_pathway"],
+                     "rules": r.get("rules_pathway_v2", r["rules_pathway"]), "model": model_label})
     res = {"pages": rows,
+           "rules_v1_correct": sum(r["rules_v1"] == r["gold"] for r in rows),
            "rules_correct": sum(r["rules"] == r["gold"] for r in rows),
            "model_correct": sum(r["model"] == r["gold"] for r in rows), "total": len(rows)}
     save("e3_pathways", res)
@@ -222,35 +237,50 @@ MUTATE_SYSTEM = "You create test data for a fact-checking system. Reply with one
 
 
 def judge_alone(cfg, llm, n_pairs=24):
-    """Real quotes paired with subtly false claims (and true controls). Does the judge catch the false ones?"""
+    """Real quotes paired with subtly false claims (and the true claims as controls).
+    Does the judge (v2, with page context) catch the false ones? Does the grader?"""
     llm.models = {**cfg["models"], "extract": EXTRACTORS["haiku-5.5"], "planner": EXTRACTORS["sonnet-5.5"]}
+    gold_by = {g["id"]: g for g in gold()}
     true_pairs = []
     for g in gold():
         page = page_text(g["url"])
         if not page:
             continue
-        ex = normalize(llm.json("extract", EXTRACT_SYSTEM, build_prompt(page["text"], g["url"]), max_tokens=4000))
+        ex = normalize(llm.json("extract", EXTRACT_SYSTEM, build_prompt(page["text"], g["url"]), max_tokens=6000))
         true_pairs += [{"claim": c["claim"], "quote": c["quote"], "page": g["id"]}
-                       for c in ex["claims"] if quote_found(c["quote"], page["text"])][:3]
+                       for c in ex["claims"] if quote_found(c["quote"], page["text"])][:2]
     true_pairs = true_pairs[:n_pairs]
     user = ("For each item, write a FALSE version of the claim that a careless reader might believe from the quote: "
             "change a year, a job title, an organisation, a number, or overstate (e.g. 'led' instead of 'joined'). "
             'Keep it plausible. Return {"false": [{"i": 0, "claim": "...", "change": "year|title|organisation|number|overstated"}]}\n'
             + json.dumps([{"i": i, "claim": p["claim"], "quote": p["quote"]} for i, p in enumerate(true_pairs)]))
-    mutated = llm.json("planner", MUTATE_SYSTEM, user, max_tokens=4000).get("false") or []
-    items, truth = [], {}
-    for i, p in enumerate(true_pairs):
-        items.append({"id": len(items), "claim": p["claim"], "quote": p["quote"]})
-        truth[len(items) - 1] = ("true", None)
+    mutated = llm.json("planner", MUTATE_SYSTEM, user, max_tokens=6000).get("false") or []
+
+    items = []  # {id, claim, quote, truth, change, page}
+    for p in true_pairs:
+        items.append({"id": len(items), "claim": p["claim"], "quote": p["quote"], "truth": "true", "change": None,
+                      "page": p["page"]})
     for m in mutated:
         i = m.get("i")
-        if isinstance(i, int) and i < len(true_pairs):
-            items.append({"id": len(items), "claim": m["claim"], "quote": true_pairs[i]["quote"]})
-            truth[len(items) - 1] = ("false", m.get("change"))
+        if isinstance(i, int) and 0 <= i < len(true_pairs) and m.get("claim"):
+            p = true_pairs[i]
+            items.append({"id": len(items), "claim": m["claim"], "quote": p["quote"], "truth": "false",
+                          "change": m.get("change"), "page": p["page"]})
+
     labels = {}
-    for start in range(0, len(items), 12):
-        labels.update(judge.judge(llm, items[start:start + 12]))
-    rows = [{"claim": it["claim"], "quote": it["quote"], "truth": truth[it["id"]][0], "change": truth[it["id"]][1],
+    for pid in {it["page"] for it in items}:  # judge v2 sees each quote in its page context
+        text = page_text(gold_by[pid]["url"])["text"]
+        labels.update(judge.judge(llm, [it for it in items if it["page"] == pid], text, text.split("\n", 1)[0]))
+
+    grader_rows = []
+    for pid in {it["page"] for it in items if it["truth"] == "false"}:
+        g = gold_by[pid]
+        its = [it for it in items if it["page"] == pid and it["truth"] == "false"]
+        grades = grade(llm, page_text(g["url"]), [str(f) for f in g.get("facts") or [] if f], its)
+        grader_rows += [{"claim": it["claim"], "grader_invented": grades.get(it["id"], {}).get("invented"),
+                         "grader_true": grades.get(it["id"], {}).get("true")} for it in its]
+
+    rows = [{**{k: it[k] for k in ("claim", "quote", "truth", "change", "page")},
              "judge": labels.get(it["id"], ("unsupported", ""))[0], "why": labels.get(it["id"], ("", ""))[1]}
             for it in items]
     false_rows = [r for r in rows if r["truth"] == "false"]
@@ -262,7 +292,11 @@ def judge_alone(cfg, llm, n_pairs=24):
            "false_missed": sum(r["judge"] == "supported" for r in false_rows),
            "true_pairs": len(true_rows),
            "true_kept": sum(r["judge"] == "supported" for r in true_rows),
-           "true_false_alarms": sum(r["judge"] != "supported" for r in true_rows)}
+           "true_false_alarms": sum(r["judge"] != "supported" for r in true_rows),
+           "grader_check": {"false_claims_graded": len(grader_rows),
+                            "grader_called_invented": sum(bool(r["grader_invented"]) for r in grader_rows),
+                            "grader_called_true": sum(bool(r["grader_true"]) for r in grader_rows),
+                            "rows": grader_rows}}
     save("judge_alone", res)
     return res
 
@@ -353,7 +387,7 @@ def e5(cfg, llm):
         page = page_text(g["url"])
         if not page:
             continue
-        ex = normalize(llm.json("extract", EXTRACT_SYSTEM, build_prompt(page["text"], g["url"]), max_tokens=4000))
+        ex = normalize(llm.json("extract", EXTRACT_SYSTEM, build_prompt(page["text"], g["url"]), max_tokens=6000))
         ok = [c for c in ex["claims"] if quote_found(c["quote"], page["text"])]
         labels = judge.judge(llm, ok)
         verified = [c for c in ok if labels.get(c["id"], ("",))[0] == "supported"]
@@ -452,30 +486,35 @@ def summary():
         out += ["## E1: do the checks help? (Claude Haiku 5.5 extractor, 12 labelled pages)", "",
                 "| Group | Setup | Claims kept | True | Invented | Answer-key facts found |", "|---|---|---|---|---|---|"]
         for grp in ("all", "emerging", "well_known"):
-            for s, name in (("A_extractor", "A: extractor alone"), ("B_quote_check", "B: + quote check"), ("C_judge", "C: + judge")):
-                t = r["totals"][grp][s]
+            for s, name in (("A_extractor", "A: extractor alone"), ("B_quote_check", "B: + quote check"),
+                            ("C_judge", "C: + judge (quote only, v1)"), ("D_judge_context", "D: + judge with context (v2)")):
+                t = r["totals"][grp].get(s)
                 if t:
                     out.append(f"| {grp} ({r['totals'][grp]['pages']} pages) | {name} | {t['kept']} | {t['true']} | "
                                f"{t['invented']} | {pct(t['gold_found'], t['gold_total'])} |")
         out += ["", f"Cost ${r['cost_usd']}; {r['seconds_per_page']} s per page.", ""]
     r = load("judge_alone")
     if r:
-        out += ["## Judge alone: real quotes with planted false claims", "",
+        gc = r.get("grader_check", {})
+        out += ["## Judge alone: real quotes with planted false claims (judge v2, with context)", "",
                 f"- False claims: {r['false_pairs']}; labelled unsupported {r['false_caught_unsupported']}, partial "
                 f"{r['false_caught_partial']}, **missed {r['false_missed']}**.",
-                f"- True claims (controls): {r['true_pairs']}; kept {r['true_kept']}, false alarms {r['true_false_alarms']}.", ""]
+                f"- True claims (controls): {r['true_pairs']}; kept {r['true_kept']}, false alarms {r['true_false_alarms']}.",
+                f"- Grader sanity check: of {gc.get('false_claims_graded', 0)} planted false claims, the grader called "
+                f"{gc.get('grader_called_invented', 0)} invented and {gc.get('grader_called_true', 0)} true.", ""]
     r = load("e2_models")
     if r:
         out += ["## E2: which model should extract?", "", "| Model | Kept after checks | True | Invented | Key facts found | Cost | s/page |",
                 "|---|---|---|---|---|---|---|"]
         for k, v in r.items():
-            t = v["totals"]["all"]["C_judge"]
+            t = v["totals"]["all"].get("D_judge_context") or v["totals"]["all"]["C_judge"]
             out.append(f"| {k} | {t.get('kept', 0)} | {t.get('true', 0)} | {t.get('invented', 0)} | "
                        f"{pct(t.get('gold_found', 0), t.get('gold_total', 0))} | ${v['cost_usd']} | {v['seconds_per_page']} |")
         out.append("")
     r = load("e3_pathways")
     if r:
-        out += ["## E3: career path labels", "", f"- Rules: {r['rules_correct']}/{r['total']} match the labels; "
+        out += ["## E3: career path labels", "", f"- Rules on judge-v2 facts: {r['rules_correct']}/{r['total']} match the labels "
+                f"(on judge-v1 facts: {r.get('rules_v1_correct', '-')}/{r['total']}); "
                 f"model asked directly: {r['model_correct']}/{r['total']}.", "", "| Person | Label | Rules | Model |", "|---|---|---|---|"]
         out += [f"| {p['name']} | {p['gold']} | {p['rules']} | {p['model']} |" for p in r["pages"]]
         out.append("")

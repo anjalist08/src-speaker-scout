@@ -1,0 +1,851 @@
+{
+  "extractor": "haiku-5.5",
+  "model": "hopscotch:anthropic/claude-haiku-5-5",
+  "pages": [
+    {
+      "id": "p01",
+      "name": "John Ousterhout",
+      "emerging": false,
+      "gold_pathway": "Academia-industry-academia",
+      "rules_pathway": "Academia-industry-academia",
+      "A_extractor": {
+        "kept": 12,
+        "true": 12,
+        "invented": 0,
+        "gold_found": 12,
+        "gold_total": 53
+      },
+      "B_quote_check": {
+        "kept": 12,
+        "true": 12,
+        "invented": 0,
+        "gold_found": 12,
+        "gold_total": 53
+      },
+      "C_judge": {
+        "kept": 10,
+        "true": 10,
+        "invented": 0,
+        "gold_found": 10,
+        "gold_total": 53
+      },
+      "D_judge_context": {
+        "kept": 12,
+        "true": 12,
+        "invented": 0,
+        "gold_found": 12,
+        "gold_total": 53
+      },
+      "rules_pathway_v2": "Academia-industry-academia",
+      "seconds": 0.0,
+      "examples": {
+        "dropped_by_quote_check": [],
+        "dropped_by_judge": [
+          {
+            "claim": "Founded Electric Cloud in 2002 and was there until 2007, leading development of ElectricAccelerator and ElectricCommander.",
+            "quote": "In 2002 I founded Electric Cloud. I was at Electric Cloud until 2007",
+            "judge": [
+              "partial",
+              "The quote supports founding Electric Cloud in 2002 and being there until 2007, but not leading development of the named products."
+            ]
+          },
+          {
+            "claim": "Gave a series of short life-philosophy talks called 'Thoughts for the Weekend' while teaching CS 111.",
+            "quote": "I gave a series of short talks on general life philosophy called \"Thoughts for the Weekend.\"",
+            "judge": [
+              "partial",
+              "The quote supports the talks’ format and name, but does not say they were given while teaching CS 111."
+            ]
+          }
+        ],
+        "invented_kept": []
+      }
+    },
+    {
+      "id": "p02",
+      "name": "Carolyn Bertozzi",
+      "emerging": false,
+      "gold_pathway": "Academia",
+      "rules_pathway": "Academia to industry",
+      "A_extractor": {
+        "kept": 15,
+        "true": 15,
+        "invented": 0,
+        "gold_found": 15,
+        "gold_total": 85
+      },
+      "B_quote_check": {
+        "kept": 15,
+        "true": 15,
+        "invented": 0,
+        "gold_found": 15,
+        "gold_total": 85
+      },
+      "C_judge": {
+        "kept": 13,
+        "true": 13,
+        "invented": 0,
+        "gold_found": 13,
+        "gold_total": 85
+      },
+      "D_judge_context": {
+        "kept": 15,
+        "true": 15,
+        "invented": 0,
+        "gold_found": 15,
+        "gold_total": 85
+      },
+      "rules_pathway_v2": "Academia to industry",
+      "seconds": 0.0,
+      "examples": {
+        "dropped_by_quote_check": [],
+        "dropped_by_judge": [
+          {
+            "claim": "Current role: Baker Family Director of Sarafan ChEM-H and Anne T. and Robert M. Bass Professor in the School of Humanities and Sciences at Stanford University",
+            "quote": "Carolyn Bertozzi is the Baker Family Director of Sarafan ChEM-H, Anne T. and Robert M. Bass Professor in the School of Humanities and Sciences",
+            "judge": [
+              "partial",
+              "The titles are stated, but the quote does not explicitly name Stanford University."
+            ]
+          },
+          {
+            "claim": "Became co-director and Institute Scholar at Sarafan ChEM-H upon joining Stanford",
+            "quote": "became the co-director and Institute Scholar at Sarafan ChEM-H",
+            "judge": [
+              "partial",
+              "The quote states the co-director and Institute Scholar roles, but not that she took them upon joining Stanford."
+            ]
+          }
+        ],
+        "invented_kept": []
+      }
+    },
+    {
+      "id": "p03",
+      "name": "Monica Lam",
+      "emerging": false,
+      "gold_pathway": "Academia and startup",
+      "rules_pathway": "Academia-industry-academia",
+      "A_extractor": {
+        "kept": 13,
+        "true": 13,
+        "invented": 0,
+        "gold_found": 13,
+        "gold_total": 19
+      },
+      "B_quote_check": {
+        "kept": 13,
+        "true": 13,
+        "invented": 0,
+        "gold_found": 13,
+        "gold_total": 19
+      },
+      "C_judge": {
+        "kept": 9,
+        "true": 9,
+        "invented": 0,
+        "gold_found": 9,
+        "gold_total": 19
+      },
+      "D_judge_context": {
+        "kept": 13,
+        "true": 13,
+        "invented": 0,
+        "gold_found": 13,
+        "gold_total": 19
+      },
+      "rules_pathway_v2": "Academia-industry-academia",
+      "seconds": 0.0,
+      "examples": {
+        "dropped_by_quote_check": [],
+        "dropped_by_judge": [
+          {
+            "claim": "Currently leading Almond, an open programmable virtual assistant project that protects privacy",
+            "quote": "She is currently leading Almond, an open programmable virtual assistant project",
+            "judge": [
+              "partial",
+              "It says she is leading Almond but does not state that it protects privacy."
+            ]
+          },
+          {
+            "claim": "Helped found Omlet, an open mobile-gaming social network company",
+            "quote": "Omlet, an open mobile-gaming social network company",
+            "judge": [
+              "partial",
+              "The quote identifies Omlet as a company but does not state here that she helped found it."
+            ]
+          },
+          {
+            "claim": "Has published over 150 papers across compilers, architecture, OS, HPC, databases, security, and HCI",
+            "quote": "has published over 150 papers on compilers, computer architecture, operating systems",
+            "judge": [
+              "partial",
+              "The quote supports over 150 papers but names only three subject areas, not the additional fields in the claim."
+            ]
+          }
+        ],
+        "invented_kept": []
+      }
+    },
+    {
+      "id": "p04",
+      "name": "Stephen Wolfram",
+      "emerging": false,
+      "gold_pathway": "Academia to industry",
+      "rules_pathway": "Academia to industry",
+      "A_extractor": {
+        "kept": 15,
+        "true": 15,
+        "invented": 0,
+        "gold_found": 15,
+        "gold_total": 41
+      },
+      "B_quote_check": {
+        "kept": 15,
+        "true": 15,
+        "invented": 0,
+        "gold_found": 15,
+        "gold_total": 41
+      },
+      "C_judge": {
+        "kept": 7,
+        "true": 7,
+        "invented": 0,
+        "gold_found": 7,
+        "gold_total": 41
+      },
+      "D_judge_context": {
+        "kept": 15,
+        "true": 15,
+        "invented": 0,
+        "gold_found": 15,
+        "gold_total": 41
+      },
+      "rules_pathway_v2": "Academia to industry",
+      "seconds": 0.0,
+      "examples": {
+        "dropped_by_quote_check": [],
+        "dropped_by_judge": [
+          {
+            "claim": "Held academic posts at Caltech and the Institute for Advanced Study in Princeton before becoming a professor at the University of Illinois.",
+            "quote": "first at Caltech, then at the Institute for Advanced Study in Princeton",
+            "judge": [
+              "partial",
+              "Mentions Caltech and the Institute for Advanced Study, but not the University of Illinois or the claimed sequence of posts."
+            ]
+          },
+          {
+            "claim": "Founded the journal Complex Systems and its first research center in the field of complex systems.",
+            "quote": "in 1986 Wolfram founded the first journal in the field, Complex Systems",
+            "judge": [
+              "partial",
+              "States he founded the journal, but not that he founded a research center."
+            ]
+          },
+          {
+            "claim": "The first version of Mathematica, which he developed, was released.",
+            "quote": "The first version of Mathematica was released on June 23, 1988",
+            "judge": [
+              "partial",
+              "States that the first version was released, but not that he developed it."
+            ]
+          }
+        ],
+        "invented_kept": []
+      }
+    },
+    {
+      "id": "p05",
+      "name": "Roy Scranton",
+      "emerging": false,
+      "gold_pathway": "Left school, later PhD",
+      "rules_pathway": "Left school, later PhD",
+      "A_extractor": {
+        "kept": 12,
+        "true": 12,
+        "invented": 0,
+        "gold_found": 12,
+        "gold_total": 22
+      },
+      "B_quote_check": {
+        "kept": 12,
+        "true": 12,
+        "invented": 0,
+        "gold_found": 12,
+        "gold_total": 22
+      },
+      "C_judge": {
+        "kept": 10,
+        "true": 10,
+        "invented": 0,
+        "gold_found": 10,
+        "gold_total": 22
+      },
+      "D_judge_context": {
+        "kept": 11,
+        "true": 11,
+        "invented": 0,
+        "gold_found": 11,
+        "gold_total": 22
+      },
+      "rules_pathway_v2": "Left school, later PhD",
+      "seconds": 0.0,
+      "examples": {
+        "dropped_by_quote_check": [],
+        "dropped_by_judge": [
+          {
+            "claim": "Current role: founding director of the Notre Dame Environmental Humanities Initiative (EHUM), and professor of English at Notre Dame.",
+            "quote": "Dr. Scranton is the founding director of the Notre Dame Environmental Humanities Initiative (EHUM).",
+            "judge": [
+              "partial",
+              "The quote states the founding-director role but does not mention being a professor of English."
+            ]
+          },
+          {
+            "claim": "Is the author of five books and has written widely for major publications.",
+            "quote": "He is the author of five books, and has written widely for publications such as the New York Times",
+            "judge": [
+              "partial",
+              "The quote says he wrote widely for publications such as the New York Times, but does not characterize them as major."
+            ]
+          }
+        ],
+        "invented_kept": []
+      }
+    },
+    {
+      "id": "p06",
+      "name": "Madiha Afzal",
+      "emerging": true,
+      "gold_pathway": "Other",
+      "rules_pathway": "Other",
+      "A_extractor": {
+        "kept": 2,
+        "true": 2,
+        "invented": 0,
+        "gold_found": 2,
+        "gold_total": 14
+      },
+      "B_quote_check": {
+        "kept": 2,
+        "true": 2,
+        "invented": 0,
+        "gold_found": 2,
+        "gold_total": 14
+      },
+      "C_judge": {
+        "kept": 0,
+        "true": 0,
+        "invented": 0,
+        "gold_found": 0,
+        "gold_total": 14
+      },
+      "D_judge_context": {
+        "kept": 2,
+        "true": 2,
+        "invented": 0,
+        "gold_found": 2,
+        "gold_total": 14
+      },
+      "rules_pathway_v2": "Other",
+      "seconds": 0.0,
+      "examples": {
+        "dropped_by_quote_check": [],
+        "dropped_by_judge": [
+          {
+            "claim": "Was a nonresident fellow in the Foreign Policy program at Brookings (listed as a former Brookings expert).",
+            "quote": "Madiha Afzal was a nonresident fellow in the Foreign Policy program at Brookings",
+            "judge": [
+              "partial",
+              "The quote states she was a nonresident fellow in Brookings’ Foreign Policy program, but does not say she was listed as a former Brookings expert."
+            ]
+          },
+          {
+            "claim": "Was previously a fellow and the David M. Rubenstein Fellow in the Foreign Policy program at Brookings.",
+            "quote": "She was previously a fellow and the David M. Rubenstein Fellow in the Foreign Policy program.",
+            "judge": [
+              "partial",
+              "The quote states she was previously a fellow and David M. Rubenstein Fellow in the Foreign Policy program, but does not identify the program as being at Brookings."
+            ]
+          }
+        ],
+        "invented_kept": []
+      }
+    },
+    {
+      "id": "p07",
+      "name": "Marina Bograd",
+      "emerging": true,
+      "gold_pathway": "Industry to academia",
+      "rules_pathway": "Academia",
+      "A_extractor": {
+        "kept": 7,
+        "true": 7,
+        "invented": 0,
+        "gold_found": 7,
+        "gold_total": 10
+      },
+      "B_quote_check": {
+        "kept": 7,
+        "true": 7,
+        "invented": 0,
+        "gold_found": 7,
+        "gold_total": 10
+      },
+      "C_judge": {
+        "kept": 6,
+        "true": 6,
+        "invented": 0,
+        "gold_found": 6,
+        "gold_total": 10
+      },
+      "D_judge_context": {
+        "kept": 7,
+        "true": 7,
+        "invented": 0,
+        "gold_found": 7,
+        "gold_total": 10
+      },
+      "rules_pathway_v2": "Industry to academia",
+      "seconds": 0.0,
+      "examples": {
+        "dropped_by_quote_check": [],
+        "dropped_by_judge": [
+          {
+            "claim": "Prior to teaching, worked as an electrical and instrumentation engineer focused on design of water and wastewater treatment plants",
+            "quote": "Ms. Bograd worked as an electrical and instrumentation engineer and was primarily involved with design of water and wastewater treatment plants.",
+            "judge": [
+              "partial",
+              "The quote states she worked as an electrical and instrumentation engineer focused on plant design, but does not say this was before teaching."
+            ]
+          }
+        ],
+        "invented_kept": []
+      }
+    },
+    {
+      "id": "p08",
+      "name": "Harry Schoeller",
+      "emerging": true,
+      "gold_pathway": "Other",
+      "rules_pathway": "Other",
+      "A_extractor": {
+        "kept": 7,
+        "true": 7,
+        "invented": 0,
+        "gold_found": 6,
+        "gold_total": 19
+      },
+      "B_quote_check": {
+        "kept": 7,
+        "true": 7,
+        "invented": 0,
+        "gold_found": 6,
+        "gold_total": 19
+      },
+      "C_judge": {
+        "kept": 2,
+        "true": 2,
+        "invented": 0,
+        "gold_found": 2,
+        "gold_total": 19
+      },
+      "D_judge_context": {
+        "kept": 7,
+        "true": 7,
+        "invented": 0,
+        "gold_found": 6,
+        "gold_total": 19
+      },
+      "rules_pathway_v2": "Academia-industry-academia",
+      "seconds": 0.0,
+      "examples": {
+        "dropped_by_quote_check": [],
+        "dropped_by_judge": [
+          {
+            "claim": "Currently chair of the engineering department at Germanna Community College, overseeing the mechatronics and CADD programs.",
+            "quote": "Today, Dr. Schoeller is the chair of the engineering department at Germanna Community College",
+            "judge": [
+              "partial",
+              "The quote states he is chair of the engineering department, but not that he oversees the mechatronics and CADD programs."
+            ]
+          },
+          {
+            "claim": "Previously worked as a research engineer with a consortium of electronics firms, including IBM and Lockheed Martin.",
+            "quote": "Dr. Schoeller was a research engineer, working with a consortium of electronics firms",
+            "judge": [
+              "partial",
+              "The quote says he worked with a consortium of electronics firms, but does not name IBM or Lockheed Martin."
+            ]
+          },
+          {
+            "claim": "Research focus included high-temperature electronics, thermal interface materials, and the reliability of electronic packages, guiding master's and PhD students.",
+            "quote": "focusing on high-temperature electronics, thermal interface materials, and the reliability of electronic packages",
+            "judge": [
+              "partial",
+              "The quote states the research focus, but does not mention guiding master's or PhD students."
+            ]
+          }
+        ],
+        "invented_kept": []
+      }
+    },
+    {
+      "id": "p09",
+      "name": "Carol McCallum",
+      "emerging": true,
+      "gold_pathway": "Industry to academia",
+      "rules_pathway": "Academia",
+      "A_extractor": {
+        "kept": 12,
+        "true": 12,
+        "invented": 0,
+        "gold_found": 12,
+        "gold_total": 28
+      },
+      "B_quote_check": {
+        "kept": 12,
+        "true": 12,
+        "invented": 0,
+        "gold_found": 12,
+        "gold_total": 28
+      },
+      "C_judge": {
+        "kept": 1,
+        "true": 1,
+        "invented": 0,
+        "gold_found": 1,
+        "gold_total": 28
+      },
+      "D_judge_context": {
+        "kept": 9,
+        "true": 9,
+        "invented": 0,
+        "gold_found": 9,
+        "gold_total": 28
+      },
+      "rules_pathway_v2": "Industry to academia",
+      "seconds": 0.0,
+      "examples": {
+        "dropped_by_quote_check": [],
+        "dropped_by_judge": [
+          {
+            "claim": "Current role: Teaching Fellow at Leeds University Business School",
+            "quote": "My present post is teaching in the Division of Leeds University Business School.",
+            "judge": [
+              "partial",
+              "The quote gives a present teaching post in the School’s division, but not the title Teaching Fellow."
+            ]
+          },
+          {
+            "claim": "Former HR Director at Airfix Plastics, building up its first HR function",
+            "quote": "My role was to build up the HR function as their first HR Director.",
+            "judge": [
+              "partial",
+              "It states the person was the first HR Director and built the HR function, but does not name Airfix Plastics."
+            ]
+          },
+          {
+            "claim": "Former HR Director at the Arts Council of Great Britain, setting up an HR department in a quasi-government body",
+            "quote": "setting up an HR Department and improving conditions in a quasi-government organisation",
+            "judge": [
+              "partial",
+              "It states that the person set up an HR department in a quasi-government organisation, but not that it was the Arts Council or that they were its HR Director."
+            ]
+          }
+        ],
+        "invented_kept": []
+      }
+    },
+    {
+      "id": "p10",
+      "name": "Alvar Escriva-Bou",
+      "emerging": true,
+      "gold_pathway": "Industry to academia",
+      "rules_pathway": "Industry to academia",
+      "A_extractor": {
+        "kept": 8,
+        "true": 8,
+        "invented": 0,
+        "gold_found": 8,
+        "gold_total": 19
+      },
+      "B_quote_check": {
+        "kept": 8,
+        "true": 8,
+        "invented": 0,
+        "gold_found": 8,
+        "gold_total": 19
+      },
+      "C_judge": {
+        "kept": 6,
+        "true": 6,
+        "invented": 0,
+        "gold_found": 6,
+        "gold_total": 19
+      },
+      "D_judge_context": {
+        "kept": 8,
+        "true": 8,
+        "invented": 0,
+        "gold_found": 8,
+        "gold_total": 19
+      },
+      "rules_pathway_v2": "Industry to academia",
+      "seconds": 0.0,
+      "examples": {
+        "dropped_by_quote_check": [],
+        "dropped_by_judge": [
+          {
+            "claim": "Currently an adjunct fellow with the PPIC Water Policy Center",
+            "quote": "Adjunct Fellow, Public Policy Institute of California",
+            "judge": [
+              "partial",
+              "The quote names the Public Policy Institute of California but does not specify its Water Policy Center."
+            ]
+          },
+          {
+            "claim": "At PPIC, examined options and consequences of groundwater sustainability transition in the San Joaquin Valley",
+            "quote": "examined the options and consequences of transitioning to groundwater sustainability in the San Joaquin Valley",
+            "judge": [
+              "partial",
+              "The quote states the groundwater sustainability work but does not say it was at PPIC."
+            ]
+          }
+        ],
+        "invented_kept": []
+      }
+    },
+    {
+      "id": "p11",
+      "name": "Elizabeth Rice Mattison",
+      "emerging": true,
+      "gold_pathway": "Other",
+      "rules_pathway": "Academia",
+      "A_extractor": {
+        "kept": 10,
+        "true": 10,
+        "invented": 0,
+        "gold_found": 10,
+        "gold_total": 17
+      },
+      "B_quote_check": {
+        "kept": 10,
+        "true": 10,
+        "invented": 0,
+        "gold_found": 10,
+        "gold_total": 17
+      },
+      "C_judge": {
+        "kept": 7,
+        "true": 7,
+        "invented": 0,
+        "gold_found": 7,
+        "gold_total": 17
+      },
+      "D_judge_context": {
+        "kept": 10,
+        "true": 10,
+        "invented": 0,
+        "gold_found": 10,
+        "gold_total": 17
+      },
+      "rules_pathway_v2": "Academia-industry-academia",
+      "seconds": 0.0,
+      "examples": {
+        "dropped_by_quote_check": [],
+        "dropped_by_judge": [
+          {
+            "claim": "Current role: Andrew W. Mellon Curator of Academic Programming and Curator of European Art at the Hood Museum",
+            "quote": "Elizabeth (Beth) Rice Mattison is the Andrew W. Mellon Curator of Academic Programming and Curator of European Art.",
+            "judge": [
+              "partial",
+              "The title is stated, but the quote does not identify the Hood Museum."
+            ]
+          },
+          {
+            "claim": "Previously held a position at the Musée du Louvre and the John and Mable Ringling Museum of Art",
+            "quote": "the Musée du Louvre; the John and Mable Ringling Museum of Art",
+            "judge": [
+              "partial",
+              "The institutions are named, but this quote does not state that she previously held positions there."
+            ]
+          },
+          {
+            "claim": "Previously held a position at the Yale University Art Gallery",
+            "quote": "the Yale University Art Gallery.",
+            "judge": [
+              "partial",
+              "The gallery is named, but this quote does not state that she previously held a position there."
+            ]
+          }
+        ],
+        "invented_kept": []
+      }
+    },
+    {
+      "id": "p12",
+      "name": "Carlos Spears",
+      "emerging": true,
+      "gold_pathway": "Industry to academia",
+      "rules_pathway": "Other",
+      "A_extractor": {
+        "kept": 9,
+        "true": 9,
+        "invented": 0,
+        "gold_found": 8,
+        "gold_total": 15
+      },
+      "B_quote_check": {
+        "kept": 9,
+        "true": 9,
+        "invented": 0,
+        "gold_found": 8,
+        "gold_total": 15
+      },
+      "C_judge": {
+        "kept": 5,
+        "true": 5,
+        "invented": 0,
+        "gold_found": 4,
+        "gold_total": 15
+      },
+      "D_judge_context": {
+        "kept": 9,
+        "true": 9,
+        "invented": 0,
+        "gold_found": 8,
+        "gold_total": 15
+      },
+      "rules_pathway_v2": "Industry to academia",
+      "seconds": 0.0,
+      "examples": {
+        "dropped_by_quote_check": [],
+        "dropped_by_judge": [
+          {
+            "claim": "Carlos Spears is a full-time Chemistry Professor at Seminole State College, having joined the faculty in 2006.",
+            "quote": "eventually, Seminole State, where he joined the faculty as a full-time professor in 2006.",
+            "judge": [
+              "partial",
+              "The quote says he joined Seminole State as a full-time professor in 2006, but does not specify Chemistry."
+            ]
+          },
+          {
+            "claim": "He began his career as a research scientist in the National Cancer Institute at the NIH in Bethesda, Md., working on alkylation of DNA by mustard gas.",
+            "quote": "he began his career as a research scientist in the National Cancer Institute at the National Institutes of Health (NIH) in Bethesda, Md.",
+            "judge": [
+              "partial",
+              "It states his role and institution, but not that he worked on alkylation of DNA by mustard gas."
+            ]
+          },
+          {
+            "claim": "He was a senior research scientist at the Roche Institute of Molecular Biology, specializing in purification of proteins and enzymes.",
+            "quote": "accepted the position of senior research scientist at the Roche Institute of Molecular Biology in its biochemistry laboratory",
+            "judge": [
+              "partial",
+              "It identifies him as a senior research scientist at Roche, but does not mention the claimed specialization."
+            ]
+          }
+        ],
+        "invented_kept": []
+      }
+    }
+  ],
+  "totals": {
+    "all": {
+      "A_extractor": {
+        "kept": 122,
+        "true": 122,
+        "invented": 0,
+        "gold_found": 120,
+        "gold_total": 342
+      },
+      "B_quote_check": {
+        "kept": 122,
+        "true": 122,
+        "invented": 0,
+        "gold_found": 120,
+        "gold_total": 342
+      },
+      "C_judge": {
+        "kept": 76,
+        "true": 76,
+        "invented": 0,
+        "gold_found": 75,
+        "gold_total": 342
+      },
+      "D_judge_context": {
+        "kept": 118,
+        "true": 118,
+        "invented": 0,
+        "gold_found": 116,
+        "gold_total": 342
+      },
+      "pages": 12
+    },
+    "emerging": {
+      "A_extractor": {
+        "kept": 55,
+        "true": 55,
+        "invented": 0,
+        "gold_found": 53,
+        "gold_total": 122
+      },
+      "B_quote_check": {
+        "kept": 55,
+        "true": 55,
+        "invented": 0,
+        "gold_found": 53,
+        "gold_total": 122
+      },
+      "C_judge": {
+        "kept": 27,
+        "true": 27,
+        "invented": 0,
+        "gold_found": 26,
+        "gold_total": 122
+      },
+      "D_judge_context": {
+        "kept": 52,
+        "true": 52,
+        "invented": 0,
+        "gold_found": 50,
+        "gold_total": 122
+      },
+      "pages": 7
+    },
+    "well_known": {
+      "A_extractor": {
+        "kept": 67,
+        "true": 67,
+        "invented": 0,
+        "gold_found": 67,
+        "gold_total": 220
+      },
+      "B_quote_check": {
+        "kept": 67,
+        "true": 67,
+        "invented": 0,
+        "gold_found": 67,
+        "gold_total": 220
+      },
+      "C_judge": {
+        "kept": 49,
+        "true": 49,
+        "invented": 0,
+        "gold_found": 49,
+        "gold_total": 220
+      },
+      "D_judge_context": {
+        "kept": 66,
+        "true": 66,
+        "invented": 0,
+        "gold_found": 66,
+        "gold_total": 220
+      },
+      "pages": 5
+    }
+  },
+  "cost_usd": 0.0083,
+  "seconds_per_page": 0.0
+}
