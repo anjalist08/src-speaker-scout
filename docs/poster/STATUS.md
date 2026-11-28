@@ -21,7 +21,7 @@
 - [x] **E4** planted instructions (re-scored with the fixed scorer)
 - [x] **E5** invitation checker (re-run with the fixed checker; first version's false alarms shown alongside)
 - [x] **E2** model report card: Haiku 5.5 vs Sonnet 5.5 vs Gemini 3.8 Flash
-- [x] "What went wrong" table: 6 failures found by tests or live runs, and the fixes
+- [x] Lessons Learned: 8 problem/fix cards found by tests or live runs
 - [x] **Ethics**: risk / design response / gap / test table; who benefits and who is harmed; tradeoffs (incl. thin pages); responsibility; if every conference did this; limits and next steps
 - [x] **E7** timing: 37 min per speaker by hand vs 7.5 with the digest (2 each, timed by the owner)
 - [x] **Quotes**: the owner's own experience finding speakers for a student club (`docs/poster/quotes.yaml`), labelled as the builder; committee interviews stay a next step

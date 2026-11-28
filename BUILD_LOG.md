@@ -646,6 +646,17 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
 - **Daily OpenAI stop back to $5.** Spend after 12 runs: Hopscotch $1.62, OpenAI $7.01 (of $20 and $75).
 - **Tests:** 53 pass.
 
+### 42. Poster and README brought up to date with the 50-person data
+- **Asked:** update the poster and the GitHub README to match the new data.
+- **Poster:** the live-digest caption and the Impact "So far" line already read 50 people in 11 digests (from
+  `eval/results/live_digests.json`). Lessons Learned now has 8 cards (2 rows of 4), adding the two problems found
+  during the extra runs: same-day runs read only academic directories (dates tied), and surname-first names were
+  rejected. The Python card's test count is read from the tests (53) instead of being typed.
+- **README:** mix rules now describe the top-up to 5 and the directory rotation (one per kind, always one industry
+  lab, paged directories); the AI-mistakes paragraph adds the two new failures; Limits add that 21 of 50 pages give no
+  location and that academics remain the largest group (18 of 50, industry 15); test count 53.
+- Walkthrough (new rules and test count), STATUS and CLAUDE.md updated. Rendered and checked; no overlap. Tests: 53 pass.
+
 ## Next steps
 1. Owner: rehearse the talk; committee interviews and quotes after the showcase.
 2. Watch the scheduled 3pm runs (Sun Nov 29, Mon Nov 30) for the new rules working live (dated-page warnings,
