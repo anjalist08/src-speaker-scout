@@ -520,6 +520,24 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
   prints at about 18 pt and fills the column width.
 - **QA:** rendered three times and checked at print scale; no overflow or overlap; no TODO boxes. Tests: 51 pass.
 
+### 35. Poster: moderate type, explained well enough to stand alone, general headers
+- **Asked:** reverse the very large type (it does not need to be that big), but make sure the poster has good
+  descriptors and explains itself well enough to be understood without me there; then make the headers more
+  general so each section is clear at a glance.
+- **Decision on size:** a middle scale, not back to the old 12-13 pt captions: title 56, section headers 36, body
+  16-19, tables 13-15, captions 14. The freed space went to explanation instead of white space.
+- **Added for a reader on their own:** a "Key Terms" box (digest, journey, quote check, judge, visibility tiers);
+  a plain-language "How a fact is checked" paragraph under the pipeline, with numbered steps and a colour key (green and
+  teal = AI models, gray = plain code, red = a person); a "How to read it" caption on the screenshot (3 people now);
+  an E7 line saying what was timed; a "How we tested" line; a results table (test, question, result) covering the judge
+  test and E2-E8, replacing bare numbers; "What this shows" under the E1 chart; "Why two checks" (the Gemini example);
+  the "Gap left" column back in the ethics table, with a lead-in sentence; a "Safeguards" section (never sends, one
+  follow-up, do-not-contact list, no money or dates before OSE approval, no LinkedIn, no identity guessing).
+- **Headers:** The Problem / The Solution: A Daily Speaker Digest / Impact | How It Works / Results / Lessons Learned
+  | Ethics / Limits and Next Steps; subheadings Design Choices, Who Is Affected, Tradeoffs, Responsibility, If Widely
+  Adopted, Safeguards, Key Terms.
+- **QA:** rendered and checked four times; no overflow, overlap or TODO boxes. Tests: 51 pass.
+
 ## Next steps
 1. Owner: rehearse the talk; committee interviews and quotes after the showcase.
 2. Watch the scheduled 3pm runs (Sun Nov 29, Mon Nov 30) for the new rules working live (dated-page warnings,

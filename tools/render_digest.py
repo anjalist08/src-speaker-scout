@@ -2,7 +2,7 @@
 
     python tools/render_digest.py digests/2026-11-28.md            # names as [Person A], [Person B]... (default)
     python tools/render_digest.py digests/2026-11-28.md --no-redact
-    python tools/render_digest.py digests/2026-11-28-2.md --width 520 --people 2   # the poster image
+    python tools/render_digest.py digests/2026-11-28-2.md --width 760 --people 3   # the poster image
 
 Writes docs/poster/digest-glance.png (the "At a glance" list) and docs/poster/digest-card.png (the first
 candidate's details). By default each candidate's name becomes [Person A], [Person B], ... and links are removed:
