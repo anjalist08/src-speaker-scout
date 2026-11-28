@@ -70,7 +70,7 @@ run costs about $0.65 (almost all web search). The ledger copies (local and Acti
 - [#25](https://github.com/anjalist08/src-speaker-scout/pull/25): workflow ledger merge, run 4 recovery, fixes from digest #21
 - [#26](https://github.com/anjalist08/src-speaker-scout/pull/26): same-day runs keep earlier digests; poster tools; walkthrough
 - [#28](https://github.com/anjalist08/src-speaker-scout/pull/28): career-path targets restored; paged directories; out-of-date pages
-- The final PR (results, poster, README, this report) is linked in the build log and merged right after this report was written.
+- [#30](https://github.com/anjalist08/src-speaker-scout/pull/30): E2/E4/E5 results, checker v3, final poster and PDF, README results, walkthrough, this report
 
 ## What to say if the TA asks "what did the AI get wrong tonight?"
 
