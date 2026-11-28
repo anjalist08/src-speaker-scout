@@ -226,29 +226,32 @@ def build():
     # ============================ COLUMN 1: CONTEXT ============================
     x, w = COL[1]
     header(s, x, 2.51, w, "The Problem")
-    text(s, x, 3.3, w, 4.0, [
+    text(s, x, 3.28, w, 3.3, [
         {"runs": [("Who: ", {"bold": True}), ("the student committee that picks speakers for the Stanford Research "
-                                             "Conference (SRC, April 2027), a conference for undergraduate researchers.", {})],
-         "space": 5},
-        {"runs": [("Need: ", {"bold": True}), ("speakers whose careers show students many routes through research: "
-                                              "industry to academia and back, founders, people who left school, big "
-                                              "pivots. Not only famous names.", {})], "space": 5},
-        {"runs": [("SRC's own history: ", {"bold": True}), ("programs from 2016 to 2026 span nanotech to art history; "
-                                                           "since 2023 SRC has centred “the people behind the "
-                                                           "research”. So a speaker's journey matters more than "
-                                                           "their field.", {})], "space": 5},
-        {"runs": [("Why it is hard: ", {"bold": True}), ("vetting one person takes about an hour of reading, and asking "
-                                                        "an AI for names returns people who are already famous", {}),
-                  (f" ({e6['model']['wikipedia_yes']} of {e6['model']['total']} had a Wikipedia page, E6)." if e6 else ".", {})]},
-    ], size=BODY)
+                                             "Conference (SRC, April 2027), for undergraduate researchers.", {})], "space": 4},
+        {"runs": [("Need: ", {"bold": True}), ("speakers whose careers show many routes through research (industry to "
+                                              "academia and back, founders, people who left school, big pivots), not "
+                                              "only famous names.", {})], "space": 4},
+        {"runs": [("Setting: ", {"bold": True}), ("since 2023 SRC has centred \u201cthe people behind the research\u201d, "
+                                                "so a speaker's journey matters more than their field.", {})], "space": 4},
+        {"runs": [("Why it is hard: ", {"bold": True}), ("about an hour of reading per person, and asking an AI for "
+                                                        "names returns the already famous", {}),
+                  (f" ({e6['model']['wikipedia_yes']} of {e6['model']['total']} on Wikipedia, E6)." if e6 else ".", {})]},
+    ], size=17)
+    text(s, x + 0.1, 6.32, w - 0.2, 1.22, [
+        {"runs": [("Why AI: ", {"bold": True, "color": RED}),
+                  ("turning long, messy bios into short, quoted, comparable facts is reading work AI does fast. ", {}),
+                  ("What it cannot do: ", {"bold": True, "color": RED}),
+                  ("judge who is a good speaker, know availability or fees, or see people with no web page. A person "
+                   "decides and sends.", {})], "size": 15}], fill=TINT, anchor=MSO_ANCHOR.MIDDLE, name="Why AI")
     qfile = ROOT / "docs" / "poster" / "quotes.yaml"
     q = yaml.safe_load(qfile.read_text()) if qfile.exists() else None
     if q and q.get("quotes"):
-        paras = [{"text": q.get("heading", "Quotes"), "bold": True, "size": 17, "color": RED, "space": 3}]
-        paras += [{"runs": [(f"“{t.strip().strip(chr(34))}”", {"italic": True})], "size": 16, "space": 4}
+        paras = [{"text": q.get("heading", "Quotes"), "bold": True, "size": 16, "color": RED, "space": 2}]
+        paras += [{"runs": [(f"“{t.strip().strip(chr(34))}”", {"italic": True})], "size": 15, "space": 3}
                   for t in q["quotes"]]
         paras.append({"text": f"— {q.get('attribution', '')}", "size": CAPTION, "color": GRAY, "space": 0})
-        text(s, x + 0.1, 7.3, w - 0.2, 2.35, paras, fill=TINT, anchor=MSO_ANCHOR.MIDDLE, name="Quotes")
+        text(s, x + 0.1, 7.62, w - 0.2, 2.1, paras, fill=TINT, anchor=MSO_ANCHOR.MIDDLE, name="Quotes")
 
     header(s, x, 9.85, w, "The Solution: A Daily Speaker Digest")
     text(s, x, 10.62, w, 2.45, [
@@ -311,7 +314,7 @@ def build():
 
     # ============================ COLUMN 2: TECHNICAL ============================
     x, w = COL[2]
-    header(s, x, 2.51, w, "How It Works")
+    header(s, x, 2.51, w, "How It Works: A Multi-Agent Workflow")
     bw, bh, gap, y1 = 2.27, 1.25, 0.34, 3.38
     xs = [x + 0.2 + i * (bw + gap) for i in range(6)]
     row1 = [("1 Discover", "nominations, directories, journey x field search", GRAY),
@@ -347,8 +350,11 @@ def build():
                    "from. Plain code confirms that sentence is really on the page, and Model B, from a different company, "
                    "confirms it supports the fact. Only then does a fact reach the committee; anything else is shown as "
                    "unconfirmed or dropped.", {})], "size": 17, "space": 3},
-        {"text": "Runs daily on GitHub Actions for about $0.65, with a hard budget stop checked before every AI call. "
-                 "Built with Claude Code; every step and AI mistake is logged in BUILD_LOG.md.", "size": 15, "color": GRAY},
+        {"runs": [("Tools: ", {"bold": True}),
+                  ("a multi-step workflow with 3 AI agents from 3 companies plus plain-code checks; built by vibe coding "
+                   "with Claude Code (every step and AI mistake logged in BUILD_LOG.md); runs daily on GitHub Actions "
+                   "for about $0.65 with a hard budget stop before every AI call; web search, Wikipedia, ORCID and "
+                   "Semantic Scholar for sources.", {})], "size": 15},
     ])
     e7 = load("e7_timing")
     if e7:
@@ -469,10 +475,10 @@ def build():
     # ============================ COLUMN 3: ETHICS ============================
     x, w = COL[3]
     header(s, x, 2.51, w, "Ethics")
-    text(s, x, 3.28, w, 0.45, [{"text": "Each risk is tied to a design choice, what that choice still misses, and the test "
+    text(s, x, 3.28, w, 0.45, [{"text": "Each risk is tied to a design choice, the gap that safeguard still leaves, and the test "
                                         "that checks it.", "size": 15, "color": GRAY}])
     table(s, x + 0.08, 3.75, w - 0.16, [
-        ["Risk", "Design response", "Gap left", "Test"],
+        ["Risk", "Design response", "Gap in safeguard", "Test"],
         ["Lineup favours famous people", "Directories + nominations; emerging goal; career-path targets",
          "Only sees people online", "E1, E6"],
         ["False facts about real people", "Exact quote, code check, judge from another company, page date",
