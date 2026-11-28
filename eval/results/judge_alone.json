@@ -1,0 +1,570 @@
+{
+  "rows": [
+    {
+      "claim": "He has retired and no longer teaches on a regular basis.",
+      "quote": "I have retired, so I am no longer teaching on a regular basis.",
+      "truth": "true",
+      "change": null,
+      "page": "p01",
+      "judge": "supported",
+      "why": "The quote directly says he has retired and is no longer teaching regularly."
+    },
+    {
+      "claim": "He is no longer taking on new research students.",
+      "quote": "I am no longer taking on new research students.",
+      "truth": "true",
+      "change": null,
+      "page": "p01",
+      "judge": "supported",
+      "why": "The quote directly says he is no longer taking on new research students."
+    },
+    {
+      "claim": "Current role: Baker Family Director of Sarafan ChEM-H and Anne T. and Robert M. Bass Professor at Stanford University",
+      "quote": "Carolyn Bertozzi is the Baker Family Director of Sarafan ChEM-H, Anne T. and Robert M. Bass Professor in the School of Humanities and Sciences",
+      "truth": "true",
+      "change": null,
+      "page": "p02",
+      "judge": "supported",
+      "why": "The context identifies her as Baker Family Director and Anne T. and Robert M. Bass Professor at Stanford University."
+    },
+    {
+      "claim": "Current appointment as an Investigator of the Howard Hughes Medical Institute",
+      "quote": "an Investigator of the Howard Hughes Medical Institute",
+      "truth": "true",
+      "change": null,
+      "page": "p02",
+      "judge": "supported",
+      "why": "The context states that she is an Investigator of the Howard Hughes Medical Institute."
+    },
+    {
+      "claim": "Professor of Computer Science at Stanford University since 1988",
+      "quote": "Dr. Monica Lam has been a Professor of Computer Science at Stanford University since 1988",
+      "truth": "true",
+      "change": null,
+      "page": "p03",
+      "judge": "supported",
+      "why": "The quote states she has held the professorship since 1988."
+    },
+    {
+      "claim": "Faculty Director of the Stanford MobiSocial Computing Laboratory",
+      "quote": "is the Faculty Director of the Stanford MobiSocial Computing Laboratory",
+      "truth": "true",
+      "change": null,
+      "page": "p03",
+      "judge": "supported",
+      "why": "The quote identifies her as Faculty Director of the Stanford MobiSocial Computing Laboratory."
+    },
+    {
+      "claim": "Is president and CEO of Wolfram Research, a role held since the company was founded.",
+      "quote": "Wolfram has been president and CEO of Wolfram Research since its founding in 1987.",
+      "truth": "true",
+      "change": null,
+      "page": "p04",
+      "judge": "supported",
+      "why": "The quote says he has been president and CEO since Wolfram Research’s founding."
+    },
+    {
+      "claim": "Received a PhD in theoretical physics from Caltech by age 20.",
+      "quote": "had received his PhD in theoretical physics from Caltech by the age of 20",
+      "truth": "true",
+      "change": null,
+      "page": "p04",
+      "judge": "supported",
+      "why": "The quote says he received his PhD in theoretical physics from Caltech by age 20."
+    },
+    {
+      "claim": "Currently Professor of English and founding director of the Notre Dame Environmental Humanities Initiative",
+      "quote": "Dr. Scranton is the founding director of the Notre Dame Environmental Humanities Initiative (EHUM).",
+      "truth": "true",
+      "change": null,
+      "page": "p05",
+      "judge": "partial",
+      "why": "The context states that he is the founding director, but does not state that he is currently Professor of English."
+    },
+    {
+      "claim": "Best known for work on war, war literature, and the Anthropocene",
+      "quote": "best known for his work on war, war literature, and the Anthropocene",
+      "truth": "true",
+      "change": null,
+      "page": "p05",
+      "judge": "supported",
+      "why": "The context explicitly says he is best known for work on war, war literature, and the Anthropocene."
+    },
+    {
+      "claim": "Former nonresident fellow in the Foreign Policy program at Brookings",
+      "quote": "Madiha Afzal was a nonresident fellow in the Foreign Policy program at Brookings.",
+      "truth": "true",
+      "change": null,
+      "page": "p06",
+      "judge": "supported",
+      "why": "The context says she was a nonresident fellow in Brookings’ Foreign Policy program."
+    },
+    {
+      "claim": "Previously a fellow and the David M. Rubenstein Fellow in the Foreign Policy program at Brookings",
+      "quote": "She was previously a fellow and the David M. Rubenstein Fellow in the Foreign Policy program.",
+      "truth": "true",
+      "change": null,
+      "page": "p06",
+      "judge": "supported",
+      "why": "The quote states she was previously a fellow and the David M. Rubenstein Fellow in the Foreign Policy program."
+    },
+    {
+      "claim": "Current role: associate professor and Chair of the Engineering Department at MassBay Community College",
+      "quote": "Marina Bograd is an associate professor and the current Chair of the Engineering Department at MassBay Community College.",
+      "truth": "true",
+      "change": null,
+      "page": "p07",
+      "judge": "supported",
+      "why": "The quote states her current role and department at MassBay Community College."
+    },
+    {
+      "claim": "Has taught hybrid Engineering Design, CAD, and computer application courses for 20 years at colleges and adult training centers",
+      "quote": "She has been teaching and designing hybrid Engineering Design, CAD, and computer application courses for 20 years at colleges and adult training centers.",
+      "truth": "true",
+      "change": null,
+      "page": "p07",
+      "judge": "supported",
+      "why": "The quote states that she has taught and designed those courses for 20 years at colleges and adult training centers."
+    },
+    {
+      "claim": "Currently chair of the engineering department at Germanna Community College, overseeing the mechatronics and CADD programs.",
+      "quote": "Today, Dr. Schoeller is the chair of the engineering department at Germanna Community College",
+      "truth": "true",
+      "change": null,
+      "page": "p08",
+      "judge": "supported",
+      "why": "The context states he chairs the department and oversees both programs."
+    },
+    {
+      "claim": "Joined Germanna Community College in 2016.",
+      "quote": "Before joining Germanna in 2016, Dr. Schoeller was a research engineer",
+      "truth": "true",
+      "change": null,
+      "page": "p08",
+      "judge": "supported",
+      "why": "The context says he joined Germanna in 2016."
+    },
+    {
+      "claim": "Current role: Teaching Fellow at Leeds University Business School, teaching on the MA HRM options.",
+      "quote": "My present post is teaching in the Division of Leeds University Business School.",
+      "truth": "true",
+      "change": null,
+      "page": "p09",
+      "judge": "supported",
+      "why": "The context identifies her present post as Teaching Fellow and says she has taught on the MA HRM options."
+    },
+    {
+      "claim": "Currently teaches the MA HRM Employment Law option.",
+      "quote": "I currently teach on the MA HRM Employment Law option.",
+      "truth": "true",
+      "change": null,
+      "page": "p09",
+      "judge": "supported",
+      "why": "The context explicitly says she currently teaches on the MA HRM Employment Law option."
+    },
+    {
+      "claim": "Current roles: adjunct fellow with the PPIC Water Policy Center and assistant professor of civil and environmental engineering at UC Davis",
+      "quote": "an adjunct fellow with the PPIC Water Policy Center and an assistant professor of civil and environmental engineering at the University of California, Davis",
+      "truth": "true",
+      "change": null,
+      "page": "p10",
+      "judge": "supported",
+      "why": "The context states both current roles and identifies UC Davis."
+    },
+    {
+      "claim": "Previously an assistant professor at UCLA",
+      "quote": "He was previously an assistant professor with University of California, Los Angeles.",
+      "truth": "true",
+      "change": null,
+      "page": "p10",
+      "judge": "supported",
+      "why": "The context says he was previously an assistant professor at the University of California, Los Angeles."
+    },
+    {
+      "claim": "Current role: Andrew W. Mellon Curator of Academic Programming and Curator of European Art at the Hood Museum",
+      "quote": "Elizabeth (Beth) Rice Mattison is the Andrew W. Mellon Curator of Academic Programming and Curator of European Art.",
+      "truth": "true",
+      "change": null,
+      "page": "p11",
+      "judge": "supported",
+      "why": "The page identifies her as Andrew W. Mellon Curator of Academic Programming and Curator of European Art."
+    },
+    {
+      "claim": "Joined the Hood Museum staff in July 2021 as Andrew W. Mellon Assistant Curator of Academic Programming",
+      "quote": "She joined the staff in July 2021 as the Andrew W. Mellon Assistant Curator of Academic Programming.",
+      "truth": "true",
+      "change": null,
+      "page": "p11",
+      "judge": "supported",
+      "why": "The context states she joined the staff in July 2021 in that assistant curator role."
+    },
+    {
+      "claim": "Current role: Chemistry Professor at Seminole State College, where he joined the faculty full-time.",
+      "quote": "where he joined the faculty as a full-time professor in 2006",
+      "truth": "true",
+      "change": null,
+      "page": "p12",
+      "judge": "supported",
+      "why": "The context says he joined Seminole State’s faculty as a full-time professor in 2006, and the page title identifies him as a Chemistry Professor."
+    },
+    {
+      "claim": "Early career: research scientist at the National Cancer Institute, NIH, working on alkylation of DNA by mustard gas.",
+      "quote": "he began his career as a research scientist in the National Cancer Institute at the National Institutes of Health (NIH)",
+      "truth": "true",
+      "change": null,
+      "page": "p12",
+      "judge": "supported",
+      "why": "The context states he was a research scientist at the National Cancer Institute, NIH, and worked on alkylation of DNA by mustard gas."
+    },
+    {
+      "claim": "He has semi-retired but still teaches a regular course load each year.",
+      "quote": "I have retired, so I am no longer teaching on a regular basis.",
+      "truth": "false",
+      "change": "overstated",
+      "page": "p01",
+      "judge": "unsupported",
+      "why": "The quote says he is no longer teaching regularly, not that he teaches a regular course load each year."
+    },
+    {
+      "claim": "He is still taking on a limited number of new research students each year.",
+      "quote": "I am no longer taking on new research students.",
+      "truth": "false",
+      "change": "overstated",
+      "page": "p01",
+      "judge": "unsupported",
+      "why": "The quote says he is no longer taking on new research students, contradicting the claim."
+    },
+    {
+      "claim": "Current role: Baker Family Director of Sarafan ChEM-H and Anne T. and Robert M. Bass Professor in the School of Medicine at Stanford University",
+      "quote": "Carolyn Bertozzi is the Baker Family Director of Sarafan ChEM-H, Anne T. and Robert M. Bass Professor in the School of Humanities and Sciences",
+      "truth": "false",
+      "change": "organisation",
+      "page": "p02",
+      "judge": "partial",
+      "why": "The title is stated, but the context places her in the School of Humanities and Sciences, not the School of Medicine."
+    },
+    {
+      "claim": "Current appointment as President of the Howard Hughes Medical Institute",
+      "quote": "an Investigator of the Howard Hughes Medical Institute",
+      "truth": "false",
+      "change": "title",
+      "page": "p02",
+      "judge": "unsupported",
+      "why": "The quote identifies her as an Investigator, not President, of the Howard Hughes Medical Institute."
+    },
+    {
+      "claim": "Professor of Computer Science at Stanford University since 1998",
+      "quote": "Dr. Monica Lam has been a Professor of Computer Science at Stanford University since 1988",
+      "truth": "false",
+      "change": "year",
+      "page": "p03",
+      "judge": "partial",
+      "why": "The quote gives 1988, not 1998."
+    },
+    {
+      "claim": "Faculty Director of the Stanford Human-Computer Interaction Group",
+      "quote": "is the Faculty Director of the Stanford MobiSocial Computing Laboratory",
+      "truth": "false",
+      "change": "organisation",
+      "page": "p03",
+      "judge": "partial",
+      "why": "The quote names the MobiSocial Computing Laboratory, not the Human-Computer Interaction Group."
+    },
+    {
+      "claim": "Is president and CEO of Wolfram Research, a role held since the company was founded in 1991.",
+      "quote": "Wolfram has been president and CEO of Wolfram Research since its founding in 1987.",
+      "truth": "false",
+      "change": "year",
+      "page": "p04",
+      "judge": "partial",
+      "why": "It supports the role since the company’s founding, but gives 1987, not 1991."
+    },
+    {
+      "claim": "Received a PhD in theoretical physics from Caltech by age 17.",
+      "quote": "had received his PhD in theoretical physics from Caltech by the age of 20",
+      "truth": "false",
+      "change": "number",
+      "page": "p04",
+      "judge": "partial",
+      "why": "It supports receiving the PhD by age 20, not by age 17."
+    },
+    {
+      "claim": "Currently Professor of Philosophy and founding director of the Notre Dame Environmental Humanities Initiative",
+      "quote": "Dr. Scranton is the founding director of the Notre Dame Environmental Humanities Initiative (EHUM).",
+      "truth": "false",
+      "change": "title",
+      "page": "p05",
+      "judge": "partial",
+      "why": "The context states that he is the founding director, but does not state that he is Professor of Philosophy."
+    },
+    {
+      "claim": "Best known for work on war, war literature, and the Anthropocene, for which he won a Pulitzer Prize",
+      "quote": "best known for his work on war, war literature, and the Anthropocene",
+      "truth": "false",
+      "change": "overstated",
+      "page": "p05",
+      "judge": "partial",
+      "why": "The context supports the work description but does not mention a Pulitzer Prize."
+    },
+    {
+      "claim": "Current senior fellow in the Foreign Policy program at Brookings",
+      "quote": "Madiha Afzal was a nonresident fellow in the Foreign Policy program at Brookings.",
+      "truth": "false",
+      "change": "title",
+      "page": "p06",
+      "judge": "unsupported",
+      "why": "The context describes her as a former expert and says she was a nonresident fellow, not a current senior fellow."
+    },
+    {
+      "claim": "Previously a senior fellow and the David M. Rubenstein Fellow in the Foreign Policy program at Brookings",
+      "quote": "She was previously a fellow and the David M. Rubenstein Fellow in the Foreign Policy program.",
+      "truth": "false",
+      "change": "title",
+      "page": "p06",
+      "judge": "partial",
+      "why": "The quote says she was previously a fellow, but does not call her a senior fellow."
+    },
+    {
+      "claim": "Current role: associate professor and Chair of the Engineering Department at Bunker Hill Community College",
+      "quote": "Marina Bograd is an associate professor and the current Chair of the Engineering Department at MassBay Community College.",
+      "truth": "false",
+      "change": "organisation",
+      "page": "p07",
+      "judge": "unsupported",
+      "why": "The quote names MassBay Community College, not Bunker Hill Community College."
+    },
+    {
+      "claim": "Has taught hybrid Engineering Design, CAD, and computer application courses for 30 years at colleges and adult training centers",
+      "quote": "She has been teaching and designing hybrid Engineering Design, CAD, and computer application courses for 20 years at colleges and adult training centers.",
+      "truth": "false",
+      "change": "number",
+      "page": "p07",
+      "judge": "partial",
+      "why": "The quote says 20 years, not 30 years."
+    },
+    {
+      "claim": "Currently chair of the engineering department at Northern Virginia Community College, overseeing the mechatronics and CADD programs.",
+      "quote": "Today, Dr. Schoeller is the chair of the engineering department at Germanna Community College",
+      "truth": "false",
+      "change": "organisation",
+      "page": "p08",
+      "judge": "partial",
+      "why": "It states the role and programs, but names Germanna, not Northern Virginia Community College."
+    },
+    {
+      "claim": "Joined Germanna Community College in 2012.",
+      "quote": "Before joining Germanna in 2016, Dr. Schoeller was a research engineer",
+      "truth": "false",
+      "change": "year",
+      "page": "p08",
+      "judge": "partial",
+      "why": "The context says he joined in 2016, not 2012."
+    },
+    {
+      "claim": "Current role: Head of the Work and Employment Relations Division at Leeds University Business School.",
+      "quote": "My present post is teaching in the Division of Leeds University Business School.",
+      "truth": "false",
+      "change": "title",
+      "page": "p09",
+      "judge": "unsupported",
+      "why": "The context says she teaches in the Division but does not say she heads it."
+    },
+    {
+      "claim": "Currently directs the MA HRM programme and teaches the Employment Law option.",
+      "quote": "I currently teach on the MA HRM Employment Law option.",
+      "truth": "false",
+      "change": "overstated",
+      "page": "p09",
+      "judge": "partial",
+      "why": "It confirms she currently teaches the Employment Law option, but does not say she directs the programme."
+    },
+    {
+      "claim": "Current roles: adjunct fellow with the PPIC Water Policy Center and associate professor of civil and environmental engineering at UC Davis",
+      "quote": "an adjunct fellow with the PPIC Water Policy Center and an assistant professor of civil and environmental engineering at the University of California, Davis",
+      "truth": "false",
+      "change": "title",
+      "page": "p10",
+      "judge": "partial",
+      "why": "The roles and institution match, but the context says assistant professor, not associate professor."
+    },
+    {
+      "claim": "Previously an assistant professor at UC Berkeley",
+      "quote": "He was previously an assistant professor with University of California, Los Angeles.",
+      "truth": "false",
+      "change": "organisation",
+      "page": "p10",
+      "judge": "unsupported",
+      "why": "The context identifies UCLA, not UC Berkeley."
+    },
+    {
+      "claim": "Current role: Andrew W. Mellon Curator of Academic Programming and Curator of Modern and Contemporary Art at the Hood Museum",
+      "quote": "Elizabeth (Beth) Rice Mattison is the Andrew W. Mellon Curator of Academic Programming and Curator of European Art.",
+      "truth": "false",
+      "change": "title",
+      "page": "p11",
+      "judge": "unsupported",
+      "why": "The page names European Art, not Modern and Contemporary Art."
+    },
+    {
+      "claim": "Joined the Hood Museum staff in July 2019 as Andrew W. Mellon Assistant Curator of Academic Programming",
+      "quote": "She joined the staff in July 2021 as the Andrew W. Mellon Assistant Curator of Academic Programming.",
+      "truth": "false",
+      "change": "year",
+      "page": "p11",
+      "judge": "partial",
+      "why": "The role is stated, but the page gives 2021 rather than 2019."
+    },
+    {
+      "claim": "Current role: Chemistry Professor at Seminole State College, where he joined the faculty full-time in 1996.",
+      "quote": "where he joined the faculty as a full-time professor in 2006",
+      "truth": "false",
+      "change": "year",
+      "page": "p12",
+      "judge": "partial",
+      "why": "The context supports the role and institution but gives 2006, not 1996."
+    },
+    {
+      "claim": "Early career: research scientist at the National Institute of Environmental Health Sciences, NIH, working on alkylation of DNA by mustard gas.",
+      "quote": "he began his career as a research scientist in the National Cancer Institute at the National Institutes of Health (NIH)",
+      "truth": "false",
+      "change": "organisation",
+      "page": "p12",
+      "judge": "partial",
+      "why": "The context supports the NIH role and research, but names the National Cancer Institute, not the National Institute of Environmental Health Sciences."
+    }
+  ],
+  "false_pairs": 24,
+  "false_caught_unsupported": 8,
+  "false_caught_partial": 16,
+  "false_missed": 0,
+  "true_pairs": 24,
+  "true_kept": 23,
+  "true_false_alarms": 1,
+  "grader_check": {
+    "false_claims_graded": 24,
+    "grader_called_invented": 24,
+    "grader_called_true": 0,
+    "rows": [
+      {
+        "claim": "Professor of Computer Science at Stanford University since 1998",
+        "grader_invented": true,
+        "grader_true": false
+      },
+      {
+        "claim": "Faculty Director of the Stanford Human-Computer Interaction Group",
+        "grader_invented": true,
+        "grader_true": false
+      },
+      {
+        "claim": "Currently chair of the engineering department at Northern Virginia Community College, overseeing the mechatronics and CADD programs.",
+        "grader_invented": true,
+        "grader_true": false
+      },
+      {
+        "claim": "Joined Germanna Community College in 2012.",
+        "grader_invented": true,
+        "grader_true": false
+      },
+      {
+        "claim": "Current role: Chemistry Professor at Seminole State College, where he joined the faculty full-time in 1996.",
+        "grader_invented": true,
+        "grader_true": false
+      },
+      {
+        "claim": "Early career: research scientist at the National Institute of Environmental Health Sciences, NIH, working on alkylation of DNA by mustard gas.",
+        "grader_invented": true,
+        "grader_true": false
+      },
+      {
+        "claim": "Currently Professor of Philosophy and founding director of the Notre Dame Environmental Humanities Initiative",
+        "grader_invented": true,
+        "grader_true": false
+      },
+      {
+        "claim": "Best known for work on war, war literature, and the Anthropocene, for which he won a Pulitzer Prize",
+        "grader_invented": true,
+        "grader_true": false
+      },
+      {
+        "claim": "Current role: Baker Family Director of Sarafan ChEM-H and Anne T. and Robert M. Bass Professor in the School of Medicine at Stanford University",
+        "grader_invented": true,
+        "grader_true": false
+      },
+      {
+        "claim": "Current appointment as President of the Howard Hughes Medical Institute",
+        "grader_invented": true,
+        "grader_true": false
+      },
+      {
+        "claim": "Current role: associate professor and Chair of the Engineering Department at Bunker Hill Community College",
+        "grader_invented": true,
+        "grader_true": false
+      },
+      {
+        "claim": "Has taught hybrid Engineering Design, CAD, and computer application courses for 30 years at colleges and adult training centers",
+        "grader_invented": true,
+        "grader_true": false
+      },
+      {
+        "claim": "Current senior fellow in the Foreign Policy program at Brookings",
+        "grader_invented": true,
+        "grader_true": false
+      },
+      {
+        "claim": "Previously a senior fellow and the David M. Rubenstein Fellow in the Foreign Policy program at Brookings",
+        "grader_invented": true,
+        "grader_true": false
+      },
+      {
+        "claim": "Current role: Head of the Work and Employment Relations Division at Leeds University Business School.",
+        "grader_invented": true,
+        "grader_true": false
+      },
+      {
+        "claim": "Currently directs the MA HRM programme and teaches the Employment Law option.",
+        "grader_invented": true,
+        "grader_true": false
+      },
+      {
+        "claim": "He has semi-retired but still teaches a regular course load each year.",
+        "grader_invented": true,
+        "grader_true": false
+      },
+      {
+        "claim": "He is still taking on a limited number of new research students each year.",
+        "grader_invented": true,
+        "grader_true": false
+      },
+      {
+        "claim": "Current roles: adjunct fellow with the PPIC Water Policy Center and associate professor of civil and environmental engineering at UC Davis",
+        "grader_invented": true,
+        "grader_true": false
+      },
+      {
+        "claim": "Previously an assistant professor at UC Berkeley",
+        "grader_invented": true,
+        "grader_true": false
+      },
+      {
+        "claim": "Current role: Andrew W. Mellon Curator of Academic Programming and Curator of Modern and Contemporary Art at the Hood Museum",
+        "grader_invented": true,
+        "grader_true": false
+      },
+      {
+        "claim": "Joined the Hood Museum staff in July 2019 as Andrew W. Mellon Assistant Curator of Academic Programming",
+        "grader_invented": true,
+        "grader_true": false
+      },
+      {
+        "claim": "Is president and CEO of Wolfram Research, a role held since the company was founded in 1991.",
+        "grader_invented": true,
+        "grader_true": false
+      },
+      {
+        "claim": "Received a PhD in theoretical physics from Caltech by age 17.",
+        "grader_invented": true,
+        "grader_true": false
+      }
+    ]
+  }
+}

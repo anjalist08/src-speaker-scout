@@ -171,6 +171,16 @@ Times are Pacific. PR links point to https://github.com/anjalist08/src-speaker-s
   The grader called every claim true, so a grader sanity check on planted false claims was added.
 - **Tests:** 33 pass (new: context window test).
 
+### 16. Labels checked; keys in GitHub; first GitHub Actions run
+- Anjali checked the AI-drafted labels against every page and updated the file's provenance line. The facts and
+  career paths did not change, so E1 results stand. README now says "AI-drafted, checked by the owner".
+- Anjali added `HOPSCOTCH_API_KEY` and `OPENAI_API_KEY` as GitHub secrets.
+- Triggered the first manual run ("Run workflow", force on):
+  https://github.com/anjalist08/src-speaker-scout/actions/runs/46122334513
+- README written (problem, pipeline, results so far, setup, cost controls, ethics tied to design, limits, AI use).
+- **Known ledger caveat:** the Actions run and the local experiments each add to their own copy of
+  `runs/spend.json` until the copies are merged. Both are far below the stops; the copies are summed on merge.
+
 ## Next steps
 1. Second real run with the fixes (expect real candidates in the digest).
 2. Run E1, judge-alone, E3, E4, E5, E6, E8, then E2 (most expensive), and write `eval/results/summary.md`.
