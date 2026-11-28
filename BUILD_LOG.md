@@ -316,6 +316,9 @@ Times are Pacific. PR links point to https://github.com/anjalist08/src-speaker-s
   saved: The Conversation 15/15 listed and 6/6 links correct; Stanford English 15/15 and 6/6; Bioengineering 3/3
   and 3/3; Sloan and HHMI pages listed 0 people (names not linked to profiles), a known limit of harvesting.
 
+- **Decision:** stopped the half-finished E2 run in this session, so its spend is fully recorded in the committed
+  ledger and the next session re-runs E2 from the start (partial E2 results discarded; cost so far is in the ledger).
+
 ## Next steps
 1. Second real run with the fixes (expect real candidates in the digest).
 2. Run E1, judge-alone, E3, E4, E5, E6, E8, then E2 (most expensive), and write `eval/results/summary.md`.
