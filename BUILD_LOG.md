@@ -196,6 +196,14 @@ Times are Pacific. PR links point to https://github.com/anjalist08/src-speaker-s
     testable, the reason is shown in the digest) and report honestly that the model alone did slightly better here.
 - **Tests:** 34 pass.
 
+### 18. Second GitHub Actions run triggered
+- After merging the key-stripping fix (PR #14), triggered "Run workflow" again:
+  https://github.com/anjalist08/src-speaker-scout/actions/runs/46122468287
+- **Decision:** if this run still fails at the API, the secret value itself needs re-pasting in GitHub (no trailing
+  space or newline); the code cannot repair a key with characters inside it.
+- Experiments still running locally, one after another: E4 (planted instructions), E5 (invitation checker),
+  E6 (sources), E8 (directory harvesting), E2 (extractor models).
+
 ## Next steps
 1. Second real run with the fixes (expect real candidates in the digest).
 2. Run E1, judge-alone, E3, E4, E5, E6, E8, then E2 (most expensive), and write `eval/results/summary.md`.
