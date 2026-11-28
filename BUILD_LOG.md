@@ -485,7 +485,7 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
   **37 vs 7.5 minutes per speaker, about 5 times faster.**
 - **Decision on how to report it:** saved as `eval/results/e7_timing.json` with its caveats (2 people per method;
   timed by the builder, who knows the tool; measures time only, not how carefully facts were checked or whether the
-  decisions would differ). Assumed the owner did the timing; to be corrected if a committee member did.
+  decisions would differ). The owner confirmed she did the timing herself, so "timed by the builder" stands.
 - **Poster:** E7 strip under the pipeline description ("37 min by hand vs 7.5 min with the digest"); the ethics table
   marks E7 as "time only" for the over-trust risk (faster review can mean less reading); Limits now say "E7 repeated
   with other committee members"; the bottom TODO box now asks only for committee quotes. README results, walkthrough
