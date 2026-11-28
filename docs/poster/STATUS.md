@@ -1,9 +1,17 @@
 # Poster status
 
-![Poster preview](poster-preview.jpg)
+**Final poster (owner's version, Nov 28):** [`SCOUT-final-poster.pdf`](SCOUT-final-poster.pdf) (print file, 36 x 24 in) and
+[`SCOUT-final-poster.pptx`](SCOUT-final-poster.pptx) (editable). These are the files to print and present. They include
+the owner's own edits in PowerPoint (title "SCOUT: Multi-Agent AI for Efficient Discovery and Fact-Checked Speaker
+Curation", course line, American spelling, "5x faster", colour-key colons), which are **not** in the build script.
 
-- Editable file: [`src-speaker-scout-poster.pptx`](src-speaker-scout-poster.pptx) (Template A, 36 x 24 in; opens in PowerPoint, Keynote, Google Slides)
-- Print file: [`src-speaker-scout-poster.pdf`](src-speaker-scout-poster.pdf) (exported with LibreOffice; check fonts once in PowerPoint before printing)
+![Final poster](SCOUT-final-poster-preview.jpg)
+
+The generated draft below (`src-speaker-scout-poster.*`) is what `poster/build_poster.py` produces; rebuilding it never
+touches the final files. If the poster ever needs regenerating (e.g. new digest numbers), port the owner's edits into
+the build script first, or edit the final `.pptx` by hand.
+
+- Generated draft: [`src-speaker-scout-poster.pptx`](src-speaker-scout-poster.pptx) / [`.pdf`](src-speaker-scout-poster.pdf) (preview: `poster-preview.jpg`)
 - Regenerate from the latest results: `python poster/build_poster.py --render` (numbers come from `eval/results/`)
 - Digest screenshot: `python tools/render_digest.py digests/<date>.md --width 760 --people 3` (names become [Person A], [Person B]...), then rebuild
 - Type scale (owner: readable, not oversized; the poster should stand alone): title 56 pt, section headers 36, body 16-19, tables 13-15, captions 14. Sections: The Problem, The Solution, Impact | How It Works, Results, Lessons Learned | Ethics, Limits and Next Steps
