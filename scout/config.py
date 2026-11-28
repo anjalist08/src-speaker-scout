@@ -41,7 +41,7 @@ def load() -> dict:
         "goals": goals,
         "models": models,
         "search_backend": backend,
-        "budget": goals.get("budget", {"hopscotch": 20, "openai": 60}),
+        "budget": goals.get("budget", {"hopscotch": 20, "openai": 75}),
         "daily_budget": goals.get("daily_budget", {"hopscotch": 3, "openai": 5}),
         "already_spent": goals.get("already_spent", {}),
         "per_run": goals.get("per_run", {}),
