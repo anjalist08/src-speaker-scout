@@ -319,6 +319,12 @@ Times are Pacific. PR links point to https://github.com/anjalist08/src-speaker-s
 - **Decision:** stopped the half-finished E2 run in this session, so its spend is fully recorded in the committed
   ledger and the next session re-runs E2 from the start (partial E2 results discarded; cost so far is in the ledger).
 
+### 26. CLAUDE.md rewritten as a complete handoff
+- Owner asked for all handoff information in CLAUDE.md. Rewrote it: owner, deadlines, working agreements (authorship,
+  PR and merge, logging, decisions when the owner is away), what the agent does now, models, keys, budget stops and
+  spend, ledger merging, environment notes, status and results of every experiment, ordered to-do list, roadblocks,
+  ethics points. Older sections (original to-do list, laptop timeline) removed or marked superseded.
+
 ## Next steps
 1. Second real run with the fixes (expect real candidates in the digest).
 2. Run E1, judge-alone, E3, E4, E5, E6, E8, then E2 (most expensive), and write `eval/results/summary.md`.
