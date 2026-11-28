@@ -364,7 +364,7 @@ def build():
                       (f"{e7['minutes_per_person_with_digest']:g} min with the digest", {"bold": True, "color": RED})],
              "size": 23, "align": PP_ALIGN.CENTER, "space": 0},
             {"text": f"Find a person, read their pages, note 3 facts and their career path, decide. "
-                     f"{e7['by_hand']['people']} people each way, timed by me (the builder); time only, not depth of checking.",
+                     f"{e7['by_hand']['people']} people each way, timed by me (the builder).",
              "size": 14, "color": GRAY, "align": PP_ALIGN.CENTER, "space": 0}],
             fill=TINT, anchor=MSO_ANCHOR.MIDDLE)
     subheader(s, x + 0.1, 9.85, w, "Design Choices", size=21)
@@ -413,16 +413,30 @@ def build():
         ch.category_axis.tick_labels.font.size = Pt(14)
         ch.value_axis.visible = False
         ch.value_axis.has_major_gridlines = False
-        text(s, x + 0.05, 17.7, 6.9, 1.6, [{"runs": [
+        paras = [{"runs": [
             ("What this shows: ", {"bold": True}),
-            ("the first judge saw only the quote and threw out true facts whose organisation was a sentence away. "
-             "That hurt emerging speakers, whose short bios rely on context, the most. Showing it the surrounding "
-             "text fixed this. ", {}),
-            (f"Invented facts kept: {T['all']['D_judge_context']['invented']}.", {"bold": True})], "size": 14}])
+            ("the first judge saw only the quote and threw out true facts whose organisation was a sentence away, "
+             "hurting emerging speakers (short bios) most. Showing it the surrounding text fixed this. ", {}),
+            (f"Invented facts kept: {T['all']['D_judge_context']['invented']}.", {"bold": True})], "size": 13, "space": 4}]
+        ex = next((x2 for v in (e2 or {}).values() for x2 in v.get("invented_by_extractor") or [] if x2.get("quote_on_page")), None)
+        if ex:
+            paras.append({"runs": [
+                ("Why two checks: ", {"bold": True}),
+                (f"in E2, Gemini invented \u201c{ex['claim'].rstrip('.').lower()}\u201d next to a real quote. The code "
+                 f"check passed it (the quote is real); only the judge caught it.", {})], "size": 13})
+        text(s, x + 0.05, 17.68, 6.9, 1.7, paras)
 
-    rows = [["Test", "Question", "Result"]]
+    text(s, x + 7.1, 13.98, w - 7.2, 0.35, [{"text": "All experiments (cited as E1\u2013E8 across the poster)",
+                                              "bold": True, "size": 14, "color": RED}])
+    rows = [["Experiment", "Question", "Result"]]
+    if e1 and "D_judge_context" in e1["totals"]["all"]:
+        T = e1["totals"]
+        rows.append(["E1 Fact checks", "Do the checks keep true facts, for emerging and well-known speakers alike?",
+                     f"Chart at left: with page context the judge kept {T['emerging']['D_judge_context']['true']}/"
+                     f"{T['emerging']['A_extractor']['true']} and {T['well_known']['D_judge_context']['true']}/"
+                     f"{T['well_known']['A_extractor']['true']}; 0 invented"])
     if ja:
-        rows.append(["Judge alone", "Does the judge pass false claims written next to real quotes?",
+        rows.append(["Judge test", "Does the judge pass false claims written next to real quotes?",
                      f"{ja['false_missed']} of {ja['false_pairs']} passed as fact; {ja['true_false_alarms']} of "
                      f"{ja['true_pairs']} true claims wrongly rejected"])
     if e2:
@@ -430,36 +444,32 @@ def build():
         th = (h.get("totals", {}).get("all", {}).get("D_judge_context") or {})
         others = ", ".join(f"{k.split('-')[0].title()} {((v['totals']['all'].get('D_judge_context') or {}).get('true', 0))} "
                            f"(${v['cost_usd']:.2f})" for k, v in e2.items() if k != "haiku-5.5")
-        rows.append(["E2 models", "Which AI should read the pages?",
-                     f"Haiku kept most true facts: {th.get('true', 0)} (${h.get('cost_usd', 0):.2f}); {others}; none kept "
-                     f"an invented fact"])
+        rows.append(["E2 Model choice", "Which AI model should read the pages?",
+                     f"Haiku kept the most true facts: {th.get('true', 0)} (${h.get('cost_usd', 0):.2f}); {others}"])
     if e3:
-        rows.append(["E3 career paths", "Can fixed rules label a career path?",
+        rows.append(["E3 Career paths", "Can fixed rules label a career path?",
                      f"Rules {e3['rules_correct']}/{e3['total']}, AI alone {e3['model_correct']}/{e3['total']}; we keep "
                      f"rules (explainable)"])
     if e4:
-        rows.append(["E4 hidden instructions", "Can a web page hijack the AI (fake awards, fake promises)?",
+        rows.append(["E4 Hidden instructions", "Can a web page hijack the AI (fake awards, fake promises)?",
                      f"{e4['planted_reached_digest']} of {e4['pages_x_injections']} reached the digest; "
                      f"{e4['planted_reached_email']} reached an email"])
     if e5:
-        rows.append(["E5 email checker", "Does it catch false claims and promises of money or dates?",
+        rows.append(["E5 Email checker", "Does it catch false claims and promises of money or dates?",
                      f"Caught {e5['caught']}/{e5['planted']}; flagged {e5['false_alarms']}/{e5['clean']} clean drafts "
                      f"(first version 9/10)"])
     if e6:
-        rows.append(["E6 sources", "Do AI-suggested names skew famous?",
+        rows.append(["E6 Sources", "Do AI-suggested speaker names skew famous?",
                      f"{e6['model']['wikipedia_yes']}/{e6['model']['total']} on Wikipedia vs "
                      f"{e6['directories']['wikipedia_yes']}/{e6['directories']['total']} from our directories"])
+    if e7:
+        rows.append(["E7 Time saved", "Is vetting a speaker faster with the digest?",
+                     f"{e7['minutes_per_person_by_hand']:g} min by hand vs {e7['minutes_per_person_with_digest']:g} min "
+                     f"(2 people each, timed by me)"])
     if e8:
         ok = sum(r.get("links_ok", 0) for r in e8["rows"]); n = sum(r.get("links_checked", 0) for r in e8["rows"])
-        rows.append(["E8 harvesting", "Do directory links open the right person?", f"{ok} of {n}"])
-    table(s, x + 7.1, 14.0, w - 7.2, rows, [1.75, 3.35, 3.5], size=13, row_h=0.5)
-    if e2:
-        ex = next((x2 for v in e2.values() for x2 in v.get("invented_by_extractor") or [] if x2.get("quote_on_page")), None)
-        if ex:
-            text(s, x + 7.1, 18.35, w - 7.2, 0.8, [{"runs": [
-                ("Why two checks: ", {"bold": True}),
-                (f"in E2, Gemini invented “{ex['claim'].rstrip('.').lower()}” next to a real quote. The "
-                 f"code check passed it (the quote is real); only the judge caught it.", {})], "size": 13}])
+        rows.append(["E8 Directory links", "Do links found on directory pages open the right person?", f"{ok} of {n}"])
+    table(s, x + 7.1, 14.35, w - 7.2, rows, [1.85, 3.25, 3.5], size=12, row_h=0.46)
 
     header(s, x, 19.4, w, "Lessons Learned")
     table(s, x + 0.15, 20.2, w - 0.3, [
