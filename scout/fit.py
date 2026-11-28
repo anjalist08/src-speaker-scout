@@ -19,6 +19,9 @@ def score(cand, rows, goals):
     if cand["emerging"] and share_now < share_goal:
         points += 2
         reasons.append(f"Emerging speaker; the lineup is at {share_now:.0%} against a {share_goal:.0%} goal")
+    if cand.get("tier") == "established":
+        points += 1
+        reasons.append("Established track record without being famous")
 
     lineup_fields = {r["field"].lower() for r in active if r["field"]}
     new_fields = [f for f in cand["fields"] if f.lower() not in lineup_fields]

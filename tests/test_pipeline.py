@@ -86,3 +86,12 @@ def test_api_failure_during_harvest_is_reported_not_crashing(tmp_path):
     r = pipeline.run(cfg, Broken(), FakeSearch(), FakeFetcher(), today=datetime.date(2026, 11, 28), use_enrich=False)
     assert any("Directory harvesting stopped" in n for n in r["notes"])
     assert "Illegal header value" in digest.render(r)
+
+
+def test_digest_caps_emerging_people(tmp_path):
+    cfg = setup(tmp_path)
+    cfg["goals"]["digest_mix"] = {"emerging_max": 1}
+    r = pipeline.run(cfg, FakeLLM(), FakeSearch(), FakeFetcher(), today=datetime.date(2026, 11, 28), use_enrich=False)
+    assert sum(c["emerging"] for c in r["candidates"]) <= 1
+    held = [s for s in r["skipped"] if "kept for a later digest" in s["skip"]]
+    assert all(s["url"] not in r["seen"].get("urls", []) for s in held)  # held back, not marked seen

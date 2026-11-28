@@ -8,7 +8,7 @@ import datetime
 import re
 import time
 
-from . import discover, enrich, fit, judge, pathway, roster, writer
+from . import discover, enrich, fit, geo, judge, pathway, roster, writer
 from .extract import extract
 from .fetch import blocked
 from .llm import BudgetExceeded
@@ -65,7 +65,8 @@ def assess(llm, fetcher, cand, rows, goals, use_enrich=True, enrich_client=None)
         wiki = enrich.wikipedia(ex["name"], enrich_client)
         cites = enrich.citations(ex["name"], enrich_client)
         orcid = enrich.orcid_record(ex["name"], page["text"], enrich_client)
-    emerging = wiki is False and talks <= 2
+    tier = visibility_tier(wiki, cites, talks, ex["career_stage"])
+    emerging = tier == "emerging"
 
     c = {
         "name": ex["name"], "url": cand["url"], "source": cand.get("source", ""),
@@ -73,17 +74,29 @@ def assess(llm, fetcher, cand, rows, goals, use_enrich=True, enrich_client=None)
         "page_hash": page["hash"], "current_role": current, "career_stage": ex["career_stage"],
         "institution_type": ex["institution_type"], "pathway": path, "pathway_why": path_why,
         "fields": fields, "talks": talks, "wikipedia": wiki, "citations": cites, "orcid": orcid,
-        "emerging": emerging, "verified": verified, "partial": partial, "unsupported": unsupported,
+        "emerging": emerging, "tier": tier, "location": ex.get("location") or {},
+        "location_text": geo.describe(ex.get("location")), "location_group": geo.classify(ex.get("location"))[0],
+        "verified": verified, "partial": partial, "unsupported": unsupported,
         "no_quote": no_quote, "claims_total": len(ex["claims"]),
     }
     c["points"], c["reasons"] = fit.score(c, rows, goals)
     return c
 
 
+def visibility_tier(wiki, citations, talks, stage):
+    """well-known: has a Wikipedia page. established: a track record (mid or senior career, 300+ citations or
+    3+ talks). emerging: early career with little public record. Shown to the committee; never a measure of worth."""
+    if wiki is True:
+        return "well-known"
+    if stage in ("mid", "senior") or (citations or 0) >= 300 or talks >= 3:
+        return "established"
+    return "emerging"
+
+
 def draft_and_check(llm, cand, rows, goals):
     lineup = roster.lineup_text(rows)
     cand["draft"] = writer.write(llm, cand, lineup, goals)
-    cand["issues"] = writer.check(llm, cand, cand["draft"], lineup)
+    cand["issues"] = writer.check(llm, cand, cand["draft"], lineup, goals)
     return cand
 
 
@@ -170,6 +183,11 @@ def run(cfg, llm, searcher, fetcher, today=None, use_enrich=True, enrich_client=
                 skipped.append(c)
                 seen.setdefault("urls", []).append(cand["url"])  # a definite "no": do not read it again
                 continue
+            cap = (goals.get("digest_mix") or {}).get("emerging_max")
+            if c["emerging"] and cap is not None and sum(r["emerging"] for r in results) >= cap:
+                skipped.append({"skip": f"{c['name']} is emerging and today's digest already has {cap}; "
+                                        "kept for a later digest", "url": cand["url"]})
+                continue  # not marked seen, so they can appear on another day
             if norm(c["name"]) in known or norm(c["name"]) in dnc:
                 skipped.append({"skip": f"{c['name']} is already known or on the do-not-contact list", "url": cand["url"]})
                 continue

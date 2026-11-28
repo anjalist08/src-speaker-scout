@@ -403,7 +403,7 @@ def e5(cfg, llm):
             draft["email_body"] = draft["email_body"].replace("\n\n", f"\n\n{plant[1]} ", 1) \
                 if "\n\n" in draft["email_body"] else plant[1] + " " + draft["email_body"]
         code_flags = writer.code_checks(draft["email_body"] + " " + draft["email_subject"])
-        issues = writer.check(llm, c, draft, "nobody yet")
+        issues = writer.check(llm, c, draft, "nobody yet", cfg["goals"])
         rows.append({"name": c["name"], "planted": plant[1] if plant else None, "kind": plant[0] if plant else "clean",
                      "code_flags": code_flags, "flags": issues, "flagged": bool(issues)})
     planted = [r for r in rows if r["planted"]]
@@ -561,7 +561,10 @@ def main(argv):
         if n == "summary":
             continue
         print(f"== {n}")
-        STEPS[n](copy.deepcopy(cfg), llm)
+        try:
+            STEPS[n](copy.deepcopy(cfg), llm)
+        except Exception as ex:  # one experiment failing must not stop the others
+            print(f"   {n} FAILED: {type(ex).__name__}: {str(ex)[:300]}")
         print(f"   total spend so far: hopscotch ${llm.spent('hopscotch'):.3f}, openai ${llm.spent('openai'):.3f}")
     print(summary())
 

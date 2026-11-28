@@ -36,8 +36,10 @@ PATH_PHRASES = {
     "Left school, founder": ['"left college" to found company founder about page', 'founder "dropped out" university about us team bio'],
     "Academia": ['community college professor research faculty spotlight', 'postdoctoral fellow profile alumni spotlight'],
 }
-PAGE_KINDS = ["lecturer profile", "postdoc profile", "alumni spotlight", "community college faculty spotlight",
-              "early-career fellow profile", "staff scientist profile"]
+# Mostly people with a track record who are not famous, plus some early-career pages (the digest caps emerging people).
+PAGE_KINDS = ["associate or full professor profile", "research director or lab head bio", "senior scientist profile",
+              "company founder or executive team bio", "policy institute senior fellow bio", "museum curator profile",
+              "alumni spotlight", "community college faculty spotlight", "early-career fellow profile"]
 
 
 def load_sources(base):
@@ -80,7 +82,7 @@ def plan_queries(llm, gaps, fields_have, n):
             f"Career paths our speaker lineup is missing: {', '.join(gaps) or 'any'}.\n"
             f"Fields already covered: {', '.join(sorted(fields_have)) or 'none yet'}.\n"
             f"Write {n - len(queries)} web search queries that find individual bio or profile pages of people with "
-            f"those career paths who are NOT famous: kinds of pages like {', '.join(PAGE_KINDS)}. Use phrases that "
+            f"those career paths who have an established track record but are NOT famous (no household names): kinds of pages like {', '.join(PAGE_KINDS)}. Use phrases that "
             'appear on such pages ("previously worked at", "returned to", "before joining"). Vary the fields, '
             "include humanities, social science, arts and community colleges. Never name a specific person. "
             'Return {"queries": ["..."]}.'

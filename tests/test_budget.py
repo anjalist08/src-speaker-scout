@@ -129,3 +129,23 @@ def test_cut_off_reply_is_not_cached_and_retried_with_more_room(tmp_path):
     assert llm.json("x", "sys", "hi", max_tokens=100) == {"ok": True}
     assert seen == [100, 200]
     assert len(list((tmp_path / "data" / "cache").glob("*.json"))) == 1  # only the complete reply
+
+
+def test_temporary_provider_fault_is_retried(tmp_path):
+    llm, _ = make(tmp_path, {"openai": 60})
+    calls = []
+
+    class Fault(Exception):
+        status_code = 503
+
+    def create(**kw):
+        calls.append(1)
+        if len(calls) == 1:
+            raise Fault("pricing cannot be read")
+        msg = types.SimpleNamespace(content='{"ok": true}')
+        usage = types.SimpleNamespace(prompt_tokens=10, completion_tokens=5, total_tokens=15)
+        return types.SimpleNamespace(choices=[types.SimpleNamespace(message=msg, finish_reason="stop")], usage=usage)
+
+    llm._clients["openai"] = types.SimpleNamespace(chat=types.SimpleNamespace(completions=types.SimpleNamespace(create=create)))
+    llm.retry_waits = (0, 0)  # no waiting in tests
+    assert llm.json("x", "sys", "hi") == {"ok": True} and len(calls) == 2

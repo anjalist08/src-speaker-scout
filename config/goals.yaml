@@ -10,6 +10,9 @@ conference:
 
 target_speakers: 8          # total speakers the committee wants confirmed
 emerging_share: 0.33        # goal: at least a third are emerging speakers (no Wikipedia page, few past talks)
+digest_mix:
+  emerging_max: 2           # at most this many emerging (little public record) people per daily digest;
+                            # the rest are established people who are not famous
 pathway_targets:            # at least this many confirmed or invited speakers per career path
   Academia: 1
   Industry to academia: 1
