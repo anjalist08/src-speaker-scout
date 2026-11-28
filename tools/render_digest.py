@@ -2,6 +2,7 @@
 
     python tools/render_digest.py digests/2026-11-28.md            # names as [Person A], [Person B]... (default)
     python tools/render_digest.py digests/2026-11-28.md --no-redact
+    python tools/render_digest.py digests/2026-11-28-2.md --width 520 --people 2   # the poster image
 
 Writes docs/poster/digest-glance.png (the "At a glance" list) and docs/poster/digest-card.png (the first
 candidate's details). By default each candidate's name becomes [Person A], [Person B], ... and links are removed:
@@ -24,7 +25,7 @@ OUT = ROOT / "docs" / "poster"
 CSS = """
 body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
        font-size: 15px; line-height: 1.5; color: #1f2328; background: #fff; margin: 0; }
-.issue { width: 980px; margin: 0 auto; padding: 18px 24px; }
+.issue { width: WIDTHpx; margin: 0 auto; padding: 18px 24px; }
 .bar { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #d1d9e0; padding-bottom: 10px;
        margin-bottom: 14px; }
 .bar h1 { font-size: 24px; font-weight: 400; margin: 0; } .bar .num { color: #59636e; font-weight: 300; }
@@ -81,19 +82,23 @@ def to_html(md_text, redact):
 SHOT_JS = r"""
 const { chromium } = require('playwright');
 (async () => {
-  const [html, glance, card] = process.argv.slice(2);
+  const [html, glance, card, people] = process.argv.slice(2);
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1030, height: 900 }, deviceScaleFactor: 2 });
+  const page = await browser.newPage({ viewport: { width: VIEWPORT, height: 900 }, deviceScaleFactor: 2 });
   await page.goto('file://' + html);
-  const box = await page.evaluate(() => {
+  const box = await page.evaluate((people) => {
     const md = document.querySelector('.md').getBoundingClientRect();
     const hs = [...document.querySelectorAll('.md h2, .md h3')];
     const y = t => { const h = hs.find(e => e.textContent.trim().startsWith(t)); return h ? h.getBoundingClientRect().top + window.scrollY : null; };
     const h3s = hs.filter(e => e.tagName === 'H3');
     const after = h3s.length > 1 ? h3s[1].getBoundingClientRect().top + window.scrollY
                                  : (y('Follow-ups') || document.body.scrollHeight);
-    return { x: md.left - 25, w: md.width + 50, details: y('Details'), glance: y('At a glance'), card0: h3s.length ? h3s[0].getBoundingClientRect().top + window.scrollY : null, card1: after };
-  });
+    const ol = [...document.querySelectorAll('.md h2')].find(e => e.textContent.trim().startsWith('At a glance'))?.nextElementSibling;
+    const lis = ol ? [...ol.querySelectorAll(':scope > li')] : [];
+    const n = parseInt(people || '0');
+    const cut = n && lis.length > n ? lis[n].getBoundingClientRect().top + window.scrollY + 8 : null;
+    return { x: md.left - 25, w: md.width + 50, details: cut || y('Details'), glance: y('At a glance'), card0: h3s.length ? h3s[0].getBoundingClientRect().top + window.scrollY : null, card1: after };
+  }, people);
   const g0 = box.glance ? box.glance - 8 : 0;
   await page.screenshot({ path: glance, fullPage: true, clip: { x: box.x, y: g0, width: box.w, height: (box.details || 900) - 4 - g0 } });
   if (box.card0) await page.screenshot({ path: card, fullPage: true, clip: { x: box.x, y: box.card0 - 8, width: box.w, height: Math.min(box.card1 - box.card0, 2400) } });
@@ -106,14 +111,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("digest")
     ap.add_argument("--no-redact", action="store_true")
+    ap.add_argument("--width", type=int, default=980, help="page width in CSS px; narrower = larger text in the image")
+    ap.add_argument("--people", type=int, default=0, help="show only the first N people in the glance image")
     a = ap.parse_args()
-    html = to_html(pathlib.Path(a.digest).read_text(), not a.no_redact)
+    html = to_html(pathlib.Path(a.digest).read_text(), not a.no_redact).replace("WIDTHpx", f"{a.width}px")
     with tempfile.TemporaryDirectory() as d:
         page, js = pathlib.Path(d) / "digest.html", pathlib.Path(d) / "shot.js"
         page.write_text(html)
-        js.write_text(SHOT_JS)
+        js.write_text(SHOT_JS.replace("VIEWPORT", str(a.width + 50)))
         glance, card = OUT / "digest-glance.png", OUT / "digest-card.png"
-        subprocess.run(["node", str(js), str(page), str(glance), str(card)], check=True)
+        subprocess.run(["node", str(js), str(page), str(glance), str(card), str(a.people)], check=True)
     print(json.dumps({"glance": str(glance), "card": str(card)}))
 
 

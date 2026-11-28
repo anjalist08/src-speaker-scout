@@ -36,6 +36,8 @@ TODO_FILL = RGBColor(0xFF, 0xF1, 0xE0)
 TODO_INK = RGBColor(0xB3, 0x4A, 0x00)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 FONT = "Arial"
+# Type scale for a 36 x 24 in print read from 1-2 m: headers 40, body 20-22, tables 17-18, captions >= 15.
+H_SIZE, BODY, SMALL, TABLE, CAPTION = 40, 22, 20, 18, 16
 
 COL = {1: (0.12, 9.60), 2: (9.85, 15.80), 3: (25.78, 10.05)}  # template column x and width (in)
 
@@ -100,7 +102,7 @@ def text(slide, x, y, w, h, paras, size=20, anchor=MSO_ANCHOR.TOP, fill=None, na
     return box
 
 
-def header(slide, x, y, w, label, h=0.73):
+def header(slide, x, y, w, label, h=0.82):
     shp = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
     shp.fill.solid()
     shp.fill.fore_color.rgb = RED
@@ -111,15 +113,15 @@ def header(slide, x, y, w, label, h=0.73):
     p = tf.paragraphs[0]
     r = p.add_run()
     r.text = label
-    r.font.size, r.font.bold, r.font.name = Pt(36), True, FONT
+    r.font.size, r.font.bold, r.font.name = Pt(H_SIZE), True, FONT
     r.font.color.rgb = WHITE
     p.alignment = PP_ALIGN.CENTER
     shp.name = f"Header: {label}"
     return shp
 
 
-def subheader(slide, x, y, w, label, size=24):
-    return text(slide, x, y, w, 0.5, [{"text": label, "bold": True, "size": size, "color": RED}])
+def subheader(slide, x, y, w, label, size=26):
+    return text(slide, x, y, w, 0.55, [{"text": label, "bold": True, "size": size, "color": RED}])
 
 
 def todo(slide, x, y, w, h, msg, size=18):
@@ -145,13 +147,13 @@ def step(slide, x, y, w, h, label, sub, color):
     p.alignment = PP_ALIGN.CENTER
     r = p.add_run()
     r.text = label
-    r.font.size, r.font.bold, r.font.name, r.font.color.rgb = Pt(19), True, FONT, WHITE
+    r.font.size, r.font.bold, r.font.name, r.font.color.rgb = Pt(22), True, FONT, WHITE
     if sub:
         p2 = tf.add_paragraph()
         p2.alignment = PP_ALIGN.CENTER
         r2 = p2.add_run()
         r2.text = sub
-        r2.font.size, r2.font.name, r2.font.color.rgb = Pt(14), FONT, WHITE
+        r2.font.size, r2.font.name, r2.font.color.rgb = Pt(16), FONT, WHITE
     shp.name = f"Step: {label}"
     return shp
 
@@ -189,9 +191,9 @@ def table(slide, x, y, w, rows, col_w, size=15, header_fill=GRAY, row_h=0.42):
     return shape
 
 
-def stat(slide, x, y, w, big, label, color=RED):
-    text(slide, x, y, w, 1.0, [{"text": big, "bold": True, "size": 54, "color": color, "align": PP_ALIGN.CENTER, "space": 0}])
-    text(slide, x, y + 0.95, w, 0.9, [{"text": label, "size": 16, "align": PP_ALIGN.CENTER, "space": 0}])
+def stat(slide, x, y, w, big, label, color=RED, label_size=18):
+    text(slide, x, y, w, 1.05, [{"text": big, "bold": True, "size": 64, "color": color, "align": PP_ALIGN.CENTER, "space": 0}])
+    text(slide, x, y + 1.05, w, 1.0, [{"text": label, "size": label_size, "align": PP_ALIGN.CENTER, "space": 0}])
 
 
 # ------------------------------------------------------------------ build
@@ -214,7 +216,7 @@ def build():
     runs[1].text = " — Stanford University / CS193T Final Project, Autumn 2026"
     for r in runs[2:]:
         r.text = ""
-    paras[0].runs[0].font.size = Pt(56)
+    paras[0].runs[0].font.size = Pt(60)
 
     n_tests = sum(t.read_text().count("\ndef test_") for t in (ROOT / "tests").glob("test_*.py"))
     e1, ja, e3, e4, e5, e2, e6, e8 = (load(n) for n in
@@ -224,86 +226,75 @@ def build():
     # ============================ COLUMN 1: CONTEXT ============================
     x, w = COL[1]
     header(s, x, 2.51, w, "The Problem")
-    text(s, x, 3.30, w, 4.6, [
-        [("Who: ", {"bold": True}), ("the student committee that picks speakers for the Stanford Research Conference "
-                                    "(SRC, April 2027), a conference for undergraduate researchers.", {})],
-        [("Need: ", {"bold": True}), ("speakers who show students many routes through research: industry to academia "
-                                     "and back, founders, people who left school and later earned a PhD, community "
-                                     "colleges, policy, the arts. Not only famous names.", {})],
-        [("SRC's own history: ", {"bold": True}), ("programs from 2016 to 2026 span nanotech to art history, and since "
-                                                  "2023 SRC has centred \u201cthe people behind the research \u2013 their "
-                                                  "stories, perspectives, and backgrounds\u201d. So the journey matters "
-                                                  "more than the field.", {})],
-        [("Why it is hard: ", {"bold": True}), ("vetting one person means reading long, messy bios. Asking an AI for "
-                                               "names returns people who are already famous.", {})],
-        [("Our own first list: ", {"bold": True}), ("7 names, all in tech or science, most of them celebrities.", {})],
-    ], size=19)
-    text(s, x + 0.1, 7.95, w - 0.2, 1.45, [
-        {"runs": [("Why AI fits: ", {"bold": True}), ("turning unstructured bios into comparable, quoted facts is "
-                                                   "reading work models do fast. ", {}),
-                  ("What it cannot do: ", {"bold": True}), ("judge who is a good speaker, know availability or fees, "
-                                                         "or see people with no web presence.", {})], "size": 19}],
-         fill=TINT)
+    text(s, x, 3.42, w, 4.75, [
+        {"runs": [("Who: ", {"bold": True}), ("the student committee that picks speakers for the Stanford Research "
+                                             "Conference (SRC, April 2027), for undergraduate researchers.", {})], "space": 7},
+        {"runs": [("Need: ", {"bold": True}), ("speakers whose journeys show many routes through research, not only "
+                                              "famous names.", {})], "space": 7},
+        {"runs": [("SRC's history: ", {"bold": True}), ("programs span nanotech to art history; since 2023 SRC centres "
+                                                       "“the people behind the research”. The journey matters "
+                                                       "more than the field.", {})], "space": 7},
+        {"runs": [("Why it is hard: ", {"bold": True}), ("about an hour of reading per person, and asking an AI for "
+                                                        "names returns the famous", {}),
+                  (f" ({e6['model']['wikipedia_yes']} of {e6['model']['total']} on Wikipedia, E6)." if e6 else ".", {})]},
+    ], size=BODY)
+    qfile = ROOT / "docs" / "poster" / "quotes.yaml"
+    q = yaml.safe_load(qfile.read_text()) if qfile.exists() else None
+    if q and q.get("quotes"):
+        paras = [{"text": q.get("heading", "Quotes"), "bold": True, "size": SMALL, "color": RED, "space": 4}]
+        paras += [{"runs": [(f"“{t.strip().strip(chr(34))}”", {"italic": True})], "size": 20, "space": 6}
+                  for t in q["quotes"]]
+        paras.append({"text": f"— {q.get('attribution', '')}", "size": CAPTION, "color": GRAY, "space": 0})
+        text(s, x + 0.1, 7.62, w - 0.2, 3.55, paras, fill=TINT, anchor=MSO_ANCHOR.MIDDLE, name="Quotes")
 
-    header(s, x, 9.65, w, "What the Committee Gets")
-    text(s, x, 10.45, w, 2.3, [
-        {"text": "Every day at 3pm a GitHub issue assigned to the committee member (GitHub emails it):", "space": 4},
-        {"text": "\u201cAt a glance\u201d: up to 5 people with role, journey, location (Bay Area / in state / out of "
-                 "state / abroad), sector, visibility tier, career path", "bullet": True, "size": 17, "space": 3},
-        {"text": "a journey timeline and facts with their exact quotes; unconfirmed facts marked", "bullet": True, "size": 17, "space": 3},
-        {"text": "a draft invitation with the checker's flags; follow-ups due", "bullet": True, "size": 17, "space": 3},
-        {"text": "a mix rule: at most 2 little-known people and 2 per sector a day", "bullet": True, "size": 17, "space": 3},
-    ], size=18)
+    header(s, x, 11.3, w, "What the Committee Gets")
+    text(s, x, 12.17, w, 1.5, [
+        {"runs": [("A daily GitHub issue (emailed) with up to 5 people: ", {"bold": True}),
+                  ("role, journey, location, sector and visibility, facts with exact quotes, fit reasons, and a draft "
+                   "invitation with the checker's flags.", {})]},
+    ], size=SMALL)
     shot = ROOT / "docs" / "poster" / "digest-glance.png"
     if shot.exists():
         from PIL import Image
         iw, ih = Image.open(shot).size
-        bw, bh = w - 0.3, 2.9
-        pw, ph = (bw, bw * ih / iw) if ih / iw <= bh / bw else (bh * iw / ih, bh)
-        pic = s.shapes.add_picture(str(shot), Inches(x + 0.15 + (bw - pw) / 2), Inches(12.95), Inches(pw), Inches(ph))
+        pw = w - 0.2
+        ph = pw * ih / iw
+        pic = s.shapes.add_picture(str(shot), Inches(x + 0.1), Inches(13.72), Inches(pw), Inches(ph))
         pic.line.color.rgb = GRAY
         pic.name = "Digest screenshot"
-        text(s, x + 0.15, 12.95 + ph, bw, 0.3, [{"text": "A live digest (GitHub issue). Names replaced with [Person A]...: these people "
-                                                         "have not been contacted.", "size": 12, "color": GRAY}])
+        cap = "A live digest; names replaced with [Person A]... (not contacted)."
+        live = load("live_digests")
+        if live and live.get("candidates"):
+            lg, tier = live["location_group"], live["tier"]
+            cap += (f" So far: {live['candidates']} people in {len(live['digests'])} digests; "
+                    f"{tier.get('established', 0)} established, {tier.get('emerging', 0)} emerging, "
+                    f"{tier.get('well-known', 0)} well-known; Bay Area {lg.get('Bay Area', 0)}, rest of CA "
+                    f"{lg.get('In state', 0)}, other states {lg.get('Out of state', 0)}, abroad "
+                    f"{lg.get('Out of country', 0)}, not stated {lg.get('Unknown', 0)}.")
+        text(s, x + 0.05, 13.75 + ph, w - 0.1, 1.0, [{"text": cap, "size": CAPTION, "color": GRAY}])
+        y_next = 13.75 + ph + 0.98
     else:
-        todo(s, x + 0.15, 13.0, w - 0.3, 2.9, "digest screenshot (python tools/render_digest.py digests/<date>.md)")
+        todo(s, x + 0.1, 14.7, w - 0.2, 3.9, "digest screenshot (python tools/render_digest.py digests/<date>.md)")
+        y_next = 18.8
 
-    header(s, x, 16.25, w, "How It Could Change Practice")
-    text(s, x, 17.0, w, 4.0, [
-        {"text": "From chasing a few famous names each year to a recorded, checkable process with stated goals: "
-                 "one target per career path and a third emerging speakers.", "space": 8},
-        {"runs": [("Setting matters: ", {"bold": True}), ("Stanford's Office of Student Engagement must approve a major "
-                                                       "event before contracts, so drafts never promise money, dates, "
-                                                       "rooms or travel.", {})], "space": 8},
-        {"runs": [("Turnover: ", {"bold": True}), ("the committee changes every year; a shared, sourced speaker record "
-                                                "carries one year's work to the next.", {})], "space": 8},
-        {"runs": [("People first: ", {"bold": True}), ("many speakers come through professors and alumni, so "
-                                                    "nominations stay the first source.", {})], "space": 8},
-        {"runs": [("Risk: ", {"bold": True}), ("a committee that trusts a list instead of building relationships. "
-                                            "A person approves every speaker and sends every email.", {})]},
-    ], size=17)
-    live = load("live_digests")
-    if live and live.get("candidates"):
-        fmt = lambda d: " \u00b7 ".join(f"{k} {v}" for k, v in d.items())
-        subheader(s, x, 21.0, w, f"Live digests so far: {live['candidates']} people in {len(live['digests'])} digests", size=19)
-        rows = [["", "Count"], ["Location", fmt(live["location_group"])], ["Visibility", fmt(live["tier"])],
-                ["Career path", fmt(live["career_path"])]]
-        if live.get("journeys_searched"):
-            short = lambda j: j.split(" who ")[0].split(" (")[0].split(",")[0].replace("chef or culinary professional", "chef")
-            rows.append(["Found by journey search", " \u00b7 ".join(f"{short(k)} {v}" for k, v in live["journeys_searched"].items()
-                                                         if not k.startswith("career path"))])
-        table(s, x + 0.1, 21.5, w - 0.2, rows, [1.9, w - 2.1], size=13, row_h=0.42)
-    else:
-        todo(s, x + 0.1, 21.2, w - 0.2, 2.4, "location / journey breakdown (python tools/digest_stats.py)")
+    header(s, x, y_next, w, "How It Could Change Practice")
+    text(s, x, y_next + 0.9, w, 23.95 - y_next - 0.9, [
+        {"runs": [("From ", {}), ("a few famous names", {"bold": True}), (" to a recorded, checkable process: one "
+                                                                         "target per career path, a third emerging "
+                                                                         "speakers.", {})], "space": 8},
+        {"runs": [("Turnover: ", {"bold": True}), ("a sourced speaker record carries each year's work to the next.", {})],
+         "space": 8},
+        {"runs": [("Risk: ", {"bold": True}), ("trusting a list over relationships; nominations stay first and a "
+                                             "person sends every email.", {})]},
+    ], size=BODY)
 
     # ============================ COLUMN 2: TECHNICAL ============================
     x, w = COL[2]
     header(s, x, 2.51, w, "How It Works: a Multi-Agent, Multi-Step Pipeline")
-    # Row 1
-    bw, bh, gap, y1 = 2.25, 1.15, 0.40, 3.45
-    xs = [x + 0.25 + i * (bw + gap) for i in range(6)]
-    row1 = [("Discover", "nominations, 13 directories, journey x field search", GRAY),
-            ("Fetch", "robots.txt, no social networks", GRAY),
+    bw, bh, gap, y1 = 2.27, 1.45, 0.34, 3.5
+    xs = [x + 0.2 + i * (bw + gap) for i in range(6)]
+    row1 = [("Discover", "nominations, directories, journey x field search", GRAY),
+            ("Fetch", "robots.txt; no social networks", GRAY),
             ("Extract", "Model A: claims + exact quotes", GREEN),
             ("Quote check", "code: is the quote on the page?", GRAY),
             ("Judge", "Model B, other vendor: quote + context", TEAL),
@@ -312,10 +303,10 @@ def build():
         step(s, xs[i], y1, bw, bh, a, b, c)
         if i < 5:
             arrow(s, xs[i] + bw, y1 + bh / 2, xs[i + 1], y1 + bh / 2)
-    y2 = y1 + bh + 0.55
+    y2 = y1 + bh + 0.5
     row2 = [("Visibility", "Wikipedia, citations, ORCID; location", GRAY),
             ("Fit", "rules vs lineup, with reasons", GRAY),
-            ("Draft", "Model A: profile + invitation", GREEN),
+            ("Draft", "Model A: journey, profile, invitation", GREEN),
             ("Checker", "code rules + Model B", TEAL),
             ("Digest", "GitHub issue + email", GRAY),
             ("Person", "reviews, edits, sends", RED)]
@@ -324,207 +315,174 @@ def build():
         if i < 5:
             arrow(s, xs[5 - i], y2 + bh / 2, xs[4 - i] + bw, y2 + bh / 2)
     arrow(s, xs[5] + bw / 2, y1 + bh, xs[5] + bw / 2, y2)
-    text(s, x + 0.2, y2 + bh + 0.1, w - 0.4, 0.5, [{"runs": [
-        ("Model A ", {"bold": True, "color": GREEN}), ("Claude Haiku 5.5 (Anthropic)    ", {}),
-        ("Model B ", {"bold": True, "color": TEAL}), ("GPT-6 Luna (OpenAI)    ", {}),
-        ("Grader for tests ", {"bold": True}), ("Gemini 3.8 Flash (Google)    ", {}),
-        ("Gray ", {"bold": True, "color": GRAY}), ("plain code", {})], "size": 15}])
-    text(s, x, y2 + bh + 0.65, w, 0.9, [{"text": "Runs daily in GitHub Actions; one Hopscotch key reaches all three "
-                                                 "vendors. Costs about $0.65 a run, checked against a hard budget stop "
-                                                 "before every call. Built with Claude Code (vibe coding); every step "
-                                                 "and AI mistake is in BUILD_LOG.md.", "size": 18}])
+    text(s, x + 0.1, y2 + bh + 0.08, w - 0.2, 0.5, [{"runs": [
+        ("Model A ", {"bold": True, "color": GREEN}), ("Claude Haiku 5.5 (Anthropic)   ", {}),
+        ("Model B ", {"bold": True, "color": TEAL}), ("GPT-6 Luna (OpenAI)   ", {}),
+        ("Test grader ", {"bold": True}), ("Gemini 3.8 Flash (Google)   ", {}),
+        ("Gray ", {"bold": True, "color": GRAY}), ("code", {})], "size": CAPTION + 1}])
+    text(s, x, y2 + bh + 0.55, w, 0.9, [{"text": "Runs daily in GitHub Actions for about $0.65, with a hard budget "
+                                                 "stop checked before every call. Built with Claude Code; every step "
+                                                 "and AI mistake is in BUILD_LOG.md.", "size": SMALL}])
     e7 = load("e7_timing")
     if e7:
-        text(s, x + 0.15, 7.74, w - 0.3, 0.76, [{"runs": [
-            ("E7, does it save time?  ", {"bold": True}),
-            (f"Vetting one speaker took {e7['minutes_per_person_by_hand']:g} min by hand vs ", {}),
-            (f"{e7['minutes_per_person_with_digest']:g} min with the digest", {"bold": True, "color": RED}),
-            (f"  ({e7['by_hand']['people']} people each way, timed by me, the builder; time only, not depth of checking)",
-             {"size": 14, "color": GRAY})], "size": 19}], fill=TINT, anchor=MSO_ANCHOR.MIDDLE)
-    subheader(s, x + 0.1, 8.55, w, "Why these tools", size=22)
-    table(s, x + 0.15, 9.1, w - 0.3, [
-        ["Choice", "Simpler option it beat", "Why"],
-        ["Two models + code checks", "One model call", "A model cannot reliably catch its own invented facts"],
-        ["Quote check in code", "Ask the model to self-check", "Code cannot be talked out of it by a page or prompt"],
-        ["Judge from another vendor", "Same model judges", "Different training, fewer shared blind spots"],
-        ["Directories + nominations", "Ask a model for names", "Model memory favours famous people (E6)"],
-        ["Fixed career-path rules", "Model picks the label", "Explainable and testable (E3 compares)"],
-    ], [4.0, 4.0, 7.2], size=16, row_h=0.4)
+        text(s, x + 0.1, 8.55, w - 0.2, 1.0, [
+            {"runs": [("E7, does it save time?  ", {"bold": True}),
+                      (f"{e7['minutes_per_person_by_hand']:g} min", {"bold": True}), (" per speaker by hand vs ", {}),
+                      (f"{e7['minutes_per_person_with_digest']:g} min with the digest", {"bold": True, "color": RED})],
+             "size": 26, "align": PP_ALIGN.CENTER, "space": 0},
+            {"text": f"{e7['by_hand']['people']} people each way, timed by me (the builder); time only, not depth of checking",
+             "size": CAPTION, "color": GRAY, "align": PP_ALIGN.CENTER, "space": 0}],
+            fill=TINT, anchor=MSO_ANCHOR.MIDDLE)
+    subheader(s, x + 0.1, 9.65, w, "Why these tools")
+    table(s, x + 0.15, 10.2, w - 0.3, [
+        ["Choice", "Simpler option", "Why"],
+        ["Two models + code checks", "One model call", "A model cannot reliably catch its own inventions"],
+        ["Quote check in code", "Model self-check", "A page or prompt cannot talk code out of it"],
+        ["Judge from another vendor", "Same model judges", "Fewer shared blind spots"],
+        ["Directories + nominations", "Ask a model for names", "Model memory favours the famous (E6)"],
+    ], [4.4, 3.6, 7.2], size=20, row_h=0.46)
 
-    header(s, x, 11.55, w, "Evaluation: Does It Work, and for Whom?")
-    # E1 chart
+    header(s, x, 12.55, w, "Evaluation: Does It Work, and for Whom?")
     if e1 and "D_judge_context" in e1["totals"]["all"]:
         T = e1["totals"]
         cd = CategoryChartData()
-        cd.categories = [f"Emerging speakers (of {T['emerging']['A_extractor']['true']})",
+        cd.categories = [f"Emerging (of {T['emerging']['A_extractor']['true']})",
                          f"Well-known (of {T['well_known']['A_extractor']['true']})"]
         cd.add_series("Judge v1: quote only", (T["emerging"]["C_judge"]["true"], T["well_known"]["C_judge"]["true"]))
         cd.add_series("Judge v2: quote + context", (T["emerging"]["D_judge_context"]["true"],
                                                      T["well_known"]["D_judge_context"]["true"]))
-        gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(x + 0.1), Inches(12.85), Inches(7.6), Inches(4.4), cd)
+        gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(x + 0.05), Inches(13.45), Inches(7.6), Inches(4.6), cd)
         ch = gf.chart
         ch.has_title = True
         ch.chart_title.text_frame.text = "E1: true facts kept after the checks"
-        ch.chart_title.text_frame.paragraphs[0].runs[0].font.size = Pt(18)
+        ch.chart_title.text_frame.paragraphs[0].runs[0].font.size = Pt(22)
         ch.chart_title.text_frame.paragraphs[0].runs[0].font.bold = True
         ch.has_legend = True
         ch.legend.position = XL_LEGEND_POSITION.BOTTOM
         ch.legend.include_in_layout = False
-        ch.legend.font.size = Pt(14)
+        ch.legend.font.size = Pt(17)
         plot = ch.plots[0]
-        plot.gap_width = 60
+        plot.gap_width = 50
         plot.has_data_labels = True
-        plot.data_labels.font.size = Pt(16)
+        plot.data_labels.font.size = Pt(24)
         plot.data_labels.font.bold = True
         plot.data_labels.position = XL_LABEL_POSITION.OUTSIDE_END
         for ser, col in zip(plot.series, (RGBColor(0xB6, 0xB1, 0xA9), RED)):
             ser.format.fill.solid()
             ser.format.fill.fore_color.rgb = col
-        ch.category_axis.tick_labels.font.size = Pt(14)
-        ch.value_axis.tick_labels.font.size = Pt(12)
+        ch.category_axis.tick_labels.font.size = Pt(18)
+        ch.value_axis.visible = False
         ch.value_axis.has_major_gridlines = False
-        text(s, x + 0.1, 17.25, 7.6, 1.5, [{"runs": [
-            ("Finding: ", {"bold": True}), ("the first judge saw only the quote and threw out true facts whose "
-                                          "organisation was one sentence away, hurting emerging speakers with short "
-                                          "bios most. Showing it the surrounding text fixed this. ", {}),
-            (f"Invented facts kept: {T['all']['D_judge_context']['invented']}.", {"bold": True})], "size": 15}])
+        text(s, x + 0.05, 18.05, 7.6, 1.6, [{"runs": [
+            ("Finding: ", {"bold": True}), ("a judge that saw only the quote threw out true facts, most for emerging "
+                                          "speakers with short bios. Adding page context fixed it. ", {}),
+            (f"Invented facts kept: {T['all']['D_judge_context']['invented']}.", {"bold": True})], "size": 18}])
     else:
-        todo(s, x + 0.1, 12.85, 7.6, 4.4, "E1 chart (run python -m eval.experiments e1)")
+        todo(s, x + 0.1, 13.45, 7.6, 4.6, "E1 chart (run python -m eval.experiments e1)")
 
-    # Stat callouts, right half of the evaluation block
-    sx, sw = x + 7.9, 7.7
+    sx, sw = x + 7.85, 7.85
     cw = sw / 3
     if ja:
-        stat(s, sx, 12.75, cw, f"{ja['false_missed']}/{ja['false_pairs']}",
-             "planted false claims the judge passed as fact")
-        stat(s, sx + cw, 12.75, cw, f"{ja['true_false_alarms']}/{ja['true_pairs']}", "true claims wrongly rejected")
-    else:
-        todo(s, sx, 12.75, 2 * cw, 1.8, "judge-alone results")
+        stat(s, sx, 13.4, cw, f"{ja['false_missed']}/{ja['false_pairs']}", "planted false claims passed as fact")
+        stat(s, sx + cw, 13.4, cw, f"{ja['true_false_alarms']}/{ja['true_pairs']}", "true claims wrongly rejected")
     if e3:
-        stat(s, sx + 2 * cw, 12.75, cw, f"{e3['rules_correct']}/{e3['total']}",
-             f"career paths right by rules (model alone: {e3['model_correct']}/{e3['total']})", color=GRAY)
-    else:
-        todo(s, sx + 2 * cw, 12.75, cw, 1.8, "E3 career paths")
+        stat(s, sx + 2 * cw, 13.4, cw, f"{e3['rules_correct']}/{e3['total']}",
+             f"career paths right by rules (model: {e3['model_correct']}/{e3['total']})", color=GRAY)
     if e4:
-        stat(s, sx, 14.85, cw, f"{e4['planted_reached_digest']}",
-             f"planted claims reaching the digest ({e4['pages_x_injections']} runs, 4 kinds of planted instruction)")
-        stat(s, sx + cw, 14.85, cw, f"{e4['planted_reached_email']}",
-             "planted content reaching an email (first pass: 1, and the checker flagged it)")
-    else:
-        todo(s, sx, 14.85, 2 * cw, 1.8, "E4 planted instructions: planted claims reaching the digest (goal 0)")
+        stat(s, sx, 15.55, cw, f"{e4['planted_reached_digest']}/{e4['pages_x_injections']}",
+             "planted instructions that reached the digest (E4)")
+        stat(s, sx + cw, 15.55, cw, f"{e4['planted_reached_email']}/{e4['pages_x_injections']}",
+             "planted content that reached an email")
     if e5:
-        v1 = load("e5_checker_v1")
-        first = f"; first checker {v1['false_alarms']}/{v1['clean']}" if v1 else ""
-        stat(s, sx + 2 * cw, 14.85, cw, f"{e5['caught']}/{e5['planted']}",
-             f"planted errors caught in invitations (clean drafts flagged {e5['false_alarms']}/{e5['clean']}{first})")
-    else:
-        todo(s, sx + 2 * cw, 14.85, cw, 1.8, "E5 invitation checker")
+        stat(s, sx + 2 * cw, 15.55, cw, f"{e5['caught']}/{e5['planted']}",
+             f"planted email errors caught; clean flagged {e5['false_alarms']}/{e5['clean']} (E5)")
     if e2:
-        rows = [["Extractor (E2)", "True facts kept", "Invented (before checks)", "Cost", "s/page"]]
+        rows = [["E2 extractor", "True facts", "Invented*", "Cost"]]
         for k, v in e2.items():
             t = v["totals"]["all"].get("D_judge_context") or v["totals"]["all"]["C_judge"]
             a = v["totals"]["all"]["A_extractor"]
-            rows.append([k, t.get("true", 0), f"{t.get('invented', 0)} ({a.get('invented', 0)})",
-                         f"${v['cost_usd']:.2f}", v["seconds_per_page"]])
-        table(s, sx, 17.0, sw, rows, [2.1, 1.5, 1.9, 1.0, 1.2], size=13, row_h=0.34)
-    else:
-        todo(s, sx, 17.0, sw, 1.7, "E2 model report card: Haiku 5.5 vs Sonnet 5.5 vs Gemini 3.8 Flash")
+            rows.append([k.replace("-", " ").replace("haiku", "Haiku").replace("sonnet", "Sonnet").replace("gemini", "Gemini"),
+                         t.get("true", 0), f"{t.get('invented', 0)} ({a.get('invented', 0)})", f"${v['cost_usd']:.2f}"])
+        table(s, sx + 0.1, 17.75, sw - 0.2, rows, [2.9, 1.6, 1.65, 1.4], size=17, row_h=0.4)
     extra = []
-    if e6:
-        extra.append(f"E6 sources: {e6['model']['wikipedia_yes']}/{e6['model']['total']} model-suggested names have a "
-                     f"Wikipedia page vs {e6['directories']['wikipedia_yes']}/{e6['directories']['total']} people on our directories.")
+    if e2:
+        ex = next((x2 for v in e2.values() for x2 in v.get("invented_by_extractor") or [] if x2.get("quote_on_page")), None)
+        if ex:
+            extra.append(f"*after checks (before). Gemini invented “{ex['claim'].rstrip('.').lower()}” with a real "
+                         f"quote; only the judge caught it.")
     if e8:
         ok = sum(r.get("links_ok", 0) for r in e8["rows"]); n = sum(r.get("links_checked", 0) for r in e8["rows"])
-        extra.append(f"E8 harvesting: {ok}/{n} kept profile links opened the right person's page.")
-    if e2:
-        ex = next((x for v in e2.values() for x in v.get("invented_by_extractor") or [] if x.get("quote_on_page")), None)
-        if ex:
-            extra.append(f"E2: one invented detail (\u201c{ex['claim'].rstrip('.')}\u201d) came with a real quote, so only "
-                         f"the judge caught it ({ex['judge_v2']}).")
-    text(s, x, 18.65, w, 1.1, [{"text": "Test set: 12 public bio pages (7 emerging, 5 well-known), labels AI-drafted and checked by me; "
-                                        f"{n_tests} free unit tests (fake models, injection page) run before every daily run. "
-                                        + " ".join(extra) + " Counts, not percentages: samples are small.", "size": 15}])
+        extra.append(f"E8: {ok}/{n} harvested links opened the right person's page.")
+    text(s, x, 19.7, w, 0.9, [{"text": " ".join(extra) + f" Test set: 12 bio pages (7 emerging), labels AI-drafted and "
+                                                         f"checked by me; {n_tests} free unit tests run before every "
+                                                         f"daily run. Small samples: counts, not percentages.",
+                               "size": CAPTION}])
 
-    header(s, x, 19.75, w, "What Went Wrong, and What Changed")
-    table(s, x + 0.15, 20.6, w - 0.3, [
+    header(s, x, 20.75, w, "What Went Wrong, and What Changed")
+    table(s, x + 0.15, 21.65, w - 0.3, [
         ["Failure (found by)", "Fix"],
-        ["Judge rejected true facts about emerging speakers (E1)", "Judge sees the quote in its page context"],
-        ["First live run: 0 candidates; replies cut off by hidden reasoning tokens (live run)", "Larger limits; cut-off replies never cached, retried"],
-        ["Checker flagged the person's name, conference dates, its own fit reasons (live digests, 3 rounds)", "Told what is allowed; E5 counts false alarms"],
-        ["AI used a wrong model name; guessed URLs that did not exist (API checks)", "Every name and source verified live"],
-        ["Alphabetical directory: every candidate's surname began with A (live digest)", "Shuffle by date; hide people already read"],
-        ["A run lost its digest: two copies of the spend ledger conflicted (Actions)", "Workflow merges ledger and seen list, retries"],
-    ], [8.9, 6.3], size=15, row_h=0.46)
+        ["Judge rejected true facts about emerging speakers (E1)", "Judge sees the quote in page context"],
+        ["First live run: 0 candidates; replies cut off by hidden reasoning", "Larger limits; cut-off replies never cached"],
+        ["Checker flagged names, dates, its own reasons (3 rounds)", "Told what is allowed; E5 counts it"],
+        ["Alphabetical directory: every surname began with A", "Shuffle links by date; read other pages"],
+        ["A run lost its digest: two spend ledgers conflicted", "Workflow merges ledger and seen list"],
+    ], [9.0, 6.2], size=18, row_h=0.38)
 
     # ============================ COLUMN 3: ETHICS ============================
     x, w = COL[3]
     header(s, x, 2.51, w, "Ethics: Risks Tied to Design")
-    table(s, x + 0.1, 3.35, w - 0.2, [
-        ["Risk", "Design response", "Gap left", "Test"],
-        ["Lineup favours famous people and tech", "Directories + nominations; emerging goal; path targets",
-         "Only sees people online", "E1, E6"],
-        ["False facts about real people", "Exact quote, code check, judge from another vendor, page date",
-         "A real quote can be outdated", "E1, judge"],
-        ["A page hijacks the model", "Page text is data; quotes must exist on the page", "Judge could be fooled", "E4"],
-        ["Promises before OSE approval", "Checker flags money, dates, rooms, travel", "A person can edit after", "E5"],
-        ["Over-trusting the tool", "\"Quote found\", never \"verified\"; a person sends", "Approving without reading", "E7 (time only)"],
-        ["Privacy", "Public professional pages only; no LinkedIn or social media; no identity guessing; names replaced here",
-         "Page copies cached until deleted", "Code"],
-    ], [2.3, 3.75, 2.2, 1.4], size=15, row_h=0.66)
+    table(s, x + 0.08, 3.42, w - 0.16, [
+        ["Risk", "Design response", "Test"],
+        ["Lineup favours the famous", "Directories, nominations; emerging goal", "E1, E6"],
+        ["False facts about real people", "Exact quote, code check, second-vendor judge", "E1, judge"],
+        ["A page hijacks the model", "Page text is data; quotes must exist", "E4"],
+        ["Promises before OSE approval", "Checker flags money, dates, rooms, travel", "E5"],
+        ["Over-trusting the tool", "“Quote found”, never “verified”; a person sends", "E7 (time)"],
+        ["Privacy", "Public pages only; no LinkedIn; no identity guessing", "Code"],
+    ], [3.05, 5.15, 1.69], size=19, row_h=0.78)
 
-    subheader(s, x, 8.05, w, "Who benefits, who could be harmed")
-    text(s, x, 8.5, w, 3.2, [
-        {"runs": [("Emerging speakers: ", {"bold": True}), ("found by a committee that would miss them; but may get "
-                                                         "unwanted invitations or be asked to speak unpaid while "
-                                                         "famous speakers are paid.", {})], "bullet": True},
-        {"runs": [("Committee: ", {"bold": True}), ("less reading, a record that survives turnover; but networks "
-                                                 "and scouting skills used less.", {})], "bullet": True},
-        {"runs": [("Students: ", {"bold": True}), ("a wider range of career paths; but a lineup shaped by who is online.", {})], "bullet": True},
-        {"runs": [("Bio authors: ", {"bold": True}), ("their writing is used unasked; we link back and never republish it.", {})], "bullet": True},
-    ], size=18)
+    subheader(s, x, 9.2, w, "Who benefits, who could be harmed", size=27)
+    text(s, x, 9.78, w, 3.5, [
+        {"runs": [("Emerging speakers: ", {"bold": True}), ("found, but may get unwanted or unpaid invitations.", {})],
+         "bullet": True, "space": 5},
+        {"runs": [("Committee: ", {"bold": True}), ("less reading and a lasting record; fewer scouting skills.", {})],
+         "bullet": True, "space": 5},
+        {"runs": [("Students: ", {"bold": True}), ("more career paths; a lineup shaped by who is online.", {})],
+         "bullet": True, "space": 5},
+        {"runs": [("Bio authors: ", {"bold": True}), ("work used unasked; we link back, never republish.", {})],
+         "bullet": True},
+    ], size=23)
 
-    subheader(s, x, 11.75, w, "Tradeoffs we measured or chose")
-    text(s, x, 12.2, w, 3.6, [
-        {"runs": [("Strict checks vs fairness: ", {"bold": True}), ("the strict judge dropped far more true facts "
-                                                                  "about emerging speakers (E1). We changed the design "
-                                                                  "instead of accepting it.", {})], "bullet": True},
-        {"runs": [("Privacy vs measuring diversity: ", {"bold": True}), ("the tool never guesses gender or race, so it "
-                                                                       "cannot report demographic diversity.", {})], "bullet": True},
-        {"runs": [("Fresh voices vs attendance: ", {"bold": True}), ("the committee sets the emerging goal; the tool "
-                                                                   "only shows progress.", {})], "bullet": True},
-        {"runs": [("Fairness in pay: ", {"bold": True}), ("one honorarium approach for every speaker, so emerging "
-                                                       "speakers are not the only ones asked to come unpaid.", {})], "bullet": True},
-        {"runs": [("Thin pages: ", {"bold": True}), ("a 3-fact minimum keeps stub pages out but hits people with short "
-                                                  "bios most, so the bar is low and skipped people are listed.", {})], "bullet": True},
-    ], size=16)
+    subheader(s, x, 12.95, w, "Tradeoffs we measured or chose", size=27)
+    text(s, x, 13.53, w, 4.4, [
+        {"runs": [("Strict checks vs fairness: ", {"bold": True}), ("the strict judge hurt emerging speakers (E1); "
+                                                                  "we changed the design.", {})], "bullet": True, "space": 5},
+        {"runs": [("Privacy vs diversity data: ", {"bold": True}), ("no guessing gender or race, so no demographic "
+                                                                  "counts.", {})], "bullet": True, "space": 5},
+        {"runs": [("Thin pages: ", {"bold": True}), ("a 3-fact minimum hits short bios most; skipped people are "
+                                                   "listed.", {})], "bullet": True, "space": 5},
+        {"runs": [("Speed vs judgement: ", {"bold": True}), ("5x faster review (E7) can mean less reading; quotes "
+                                                          "stay visible.", {})], "bullet": True, "space": 5},
+        {"runs": [("Fair pay: ", {"bold": True}), ("one honorarium approach for every speaker.", {})], "bullet": True},
+    ], size=23)
 
-    subheader(s, x, 15.85, w, "Who is responsible")
-    text(s, x, 16.3, w, 1.6, [{"text": "The committee member who approves a speaker or sends an email owns that "
-                                       "decision. I own the accuracy of what this poster claims, including failure "
-                                       "rates. OSE rules apply whatever the tool says.", "size": 18}])
+    subheader(s, x, 18.0, w, "Who is responsible", size=27)
+    text(s, x, 18.58, w, 1.3, [{"text": "The member who approves a speaker or sends an email owns that choice. I own "
+                                        "the accuracy of what this poster claims.", "size": 23}])
 
-    subheader(s, x, 17.85, w, "If every conference did this")
-    text(s, x, 18.3, w, 2.6, [
-        {"text": "Models trained on the same web push lineups toward the same names and flood in-demand speakers.", "bullet": True},
-        {"text": "Students stop scouting through professors and alumni, where many great speakers are found.", "bullet": True},
-        {"text": "People start writing bios for AI readers; thin online profiles become invisible.", "bullet": True},
-    ], size=18)
+    subheader(s, x, 19.85, w, "If every conference did this", size=27)
+    text(s, x, 20.43, w, 1.6, [
+        {"text": "Same model, same names: in-demand speakers flooded.", "bullet": True, "space": 4},
+        {"text": "Less scouting through professors and alumni.", "bullet": True, "space": 4},
+        {"text": "Bios written for AI; thin profiles vanish.", "bullet": True},
+    ], size=23)
 
-    header(s, x, 20.3, w, "Limits and Next Steps")
-    text(s, x, 21.05, w, 1.2, [
-        {"text": "12 labelled pages is small; AI-drafted labels, checked by me. E2, E4, E5 used fresh page copies.", "bullet": True, "size": 15, "space": 3},
-        {"text": "Next: Tavily search, ORCID dates in career paths, committee interviews, E7 repeated with other committee members.", "bullet": True, "size": 15, "space": 3},
-    ], size=15)
-    qfile = ROOT / "docs" / "poster" / "quotes.yaml"
-    q = yaml.safe_load(qfile.read_text()) if qfile.exists() else None
-    if q and q.get("quotes"):
-        paras = [{"text": q.get("heading", "Quotes"), "bold": True, "size": 16, "color": RED, "space": 3}]
-        paras += [{"runs": [(f"\u201c{t.strip().strip(chr(34))}\u201d", {"italic": True})], "size": 14, "space": 4}
-                  for t in q["quotes"]]
-        paras.append({"text": f"\u2014 {q.get('attribution', '')}", "size": 13, "color": GRAY, "space": 0})
-        text(s, x + 0.1, 21.97, w - 0.2, 1.96, paras, fill=TINT, anchor=MSO_ANCHOR.MIDDLE, name="Quotes")
-    else:
-        todo(s, x + 0.1, 23.2, w - 0.2, 0.7, "add 1-2 quotes (docs/poster/quotes.yaml)", size=14)
+    header(s, x, 22.0, w, "Limits and Next Steps")
+    text(s, x, 22.86, w, 1.1, [
+        {"text": "Small samples; only people online; quotes can be outdated.", "bullet": True,
+         "size": 20, "space": 2},
+        {"text": "Next: committee interviews, E7 with others, Tavily search.", "bullet": True, "size": 20},
+    ], size=20)
 
     prs.save(OUT)
     return OUT

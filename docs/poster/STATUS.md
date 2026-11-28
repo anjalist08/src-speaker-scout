@@ -5,7 +5,8 @@
 - Editable file: [`src-speaker-scout-poster.pptx`](src-speaker-scout-poster.pptx) (Template A, 36 x 24 in; opens in PowerPoint, Keynote, Google Slides)
 - Print file: [`src-speaker-scout-poster.pdf`](src-speaker-scout-poster.pdf) (exported with LibreOffice; check fonts once in PowerPoint before printing)
 - Regenerate from the latest results: `python poster/build_poster.py --render` (numbers come from `eval/results/`)
-- Digest screenshot: `python tools/render_digest.py digests/<date>.md` (names become [Person A], [Person B]...), then rebuild
+- Digest screenshot: `python tools/render_digest.py digests/<date>.md --width 520 --people 2` (names become [Person A], [Person B]...; narrow width so its text prints at about 18 pt), then rebuild
+- Type scale for a 36 x 24 in print read from 1-2 m: title 60 pt, section headers 40, body 20-23, tables 18-20, headline numbers 64, captions and footnotes 16 minimum
 - Live-digest counts: `python tools/digest_stats.py`, then rebuild
 
 ## Done
