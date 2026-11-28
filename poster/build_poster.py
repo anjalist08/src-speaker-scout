@@ -426,7 +426,7 @@ def build():
     card(s, gx[2], cy + h2 + 0.14, gw[2], h2, "Wikipedia \u00b7 Semantic Scholar \u00b7 ORCID",
          "visibility tier, citation counts, job timelines", TINT, INK, title_size=13, border=GRAY)
     card(s, gx[3], cy, gw[3], h2, "Python", "httpx, trafilatura, rapidfuzz: fetch pages, pull text, match quotes; "
-                                           "51 pytest tests", TINT, INK, border=GRAY)
+                                           f"{n_tests} pytest tests", TINT, INK, border=GRAY)
     card(s, gx[3], cy + h2 + 0.14, gw[3], h2, "Playwright \u00b7 python-pptx",
          "the digest screenshot, and this poster built from the result files", TINT, INK, title_size=13, border=GRAY)
 
@@ -537,19 +537,23 @@ def build():
          "Shuffle links by date; read other pages"),
         ("A run lost its digest: two copies of the spend ledger conflicted", "GitHub Actions",
          "Workflow merges the two copies"),
+        ("Same-day runs read only academic directories: their dates tied", "extra live runs",
+         "Rotate by time; one industry directory per run"),
+        ("Pages listing \u201cLaw, Debra\u201d were rejected: name not found", "extra live runs",
+         "Name check accepts surname first"),
     ]
     PROB, FIX = RGBColor(0xF6, 0xE1, 0xE1), RGBColor(0xDF, 0xEE, 0xE9)
-    lw, gapx, gapy, y0 = (w - 0.3 - 2 * 0.15) / 3, 0.15, 0.14, 20.22
+    lw, gapx, gapy, y0 = (w - 0.3 - 3 * 0.12) / 4, 0.12, 0.14, 20.22
     top_h, fix_h = 1.02, 0.7
     for i, (prob, found, fix) in enumerate(lessons):
-        lx = x + 0.15 + (i % 3) * (lw + gapx)
-        ly = y0 + (i // 3) * (top_h + fix_h + 0.04 + gapy)
+        lx = x + 0.15 + (i % 4) * (lw + gapx)
+        ly = y0 + (i // 4) * (top_h + fix_h + 0.04 + gapy)
         t = text(s, lx, ly, lw, top_h, [
-            {"runs": [("Problem: ", {"bold": True, "color": RED}), (prob, {})], "size": 16, "space": 2},
-            {"text": f"found by: {found}", "size": 13, "color": GRAY}], fill=PROB, anchor=MSO_ANCHOR.MIDDLE)
+            {"runs": [("Problem: ", {"bold": True, "color": RED}), (prob, {})], "size": 14, "space": 2},
+            {"text": f"found by: {found}", "size": 12, "color": GRAY}], fill=PROB, anchor=MSO_ANCHOR.MIDDLE)
         t.name = f"Lesson {i + 1}: problem"
         f = text(s, lx, ly + top_h + 0.04, lw, fix_h, [
-            {"runs": [("Fix: ", {"bold": True, "color": GREEN}), (fix, {"bold": True})], "size": 15}],
+            {"runs": [("Fix: ", {"bold": True, "color": GREEN}), (fix, {"bold": True})], "size": 14}],
             fill=FIX, anchor=MSO_ANCHOR.MIDDLE)
         f.name = f"Lesson {i + 1}: fix"
 

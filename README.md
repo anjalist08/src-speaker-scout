@@ -50,6 +50,9 @@ about an hour of Googling per person, more than 50 emails sent "blindly", and mo
    unsupported facts and any promise of money, dates, rooms or travel.
 9. **Mix rules** (`config/goals.yaml`, `digest_mix`): at most 2 emerging people and 2 per sector per digest (others
    are held for a later day), and pages with fewer than 3 checked facts are left out and listed in the run notes.
+   If the caps leave a digest with fewer than 5 people, it is topped up from the people they held back, best fit
+   first, and the run notes say so. Each run reads 3 directories of different kinds, always including one industry
+   lab; long alphabetical directories are read a different page each time (`pages:` in `data/sources.yaml`).
 10. **Follow-ups**: one polite follow-up after 7 days without reply; suggestions after scheduling declines;
    how many more invitations are needed at the current acceptance rate.
 11. **Digest** as a GitHub issue assigned to the owner (GitHub emails it), optional SMTP email, and a copy in
@@ -126,7 +129,7 @@ Locally:
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                         # 51 tests, free, no network
+python -m pytest -q                         # 53 tests, free, no network
 python -m scout status                      # spend against the stops, lineup coverage
 python -m scout run --force --no-notify     # a real run (needs the API keys in the environment)
 python -m eval.experiments e1               # rubric experiments; results in eval/results/
@@ -192,6 +195,9 @@ nominations central and a person in charge of every choice pushes the other way.
 - Test samples are small (12 labelled pages). The labels were drafted with AI help and then checked by the owner against every page.
 - Some sites refuse automated readers or build pages with JavaScript; those people are missed.
 - Directories that list names without profile links (e.g. Sloan, HHMI fellow lists) yield nobody (E8).
+- Many bio pages do not say where the person is based: location was "not stated" for 21 of the first 50 people.
+- University pages are easier to find and read than company pages, so academics still make up the largest group
+  (18 of 50; industry 15).
 - Career-path rules are explainable but slightly less accurate than asking the model (E3: 8/12 vs 9/12).
 
 ## How AI was used to build it
@@ -203,4 +209,7 @@ live run exposed, a page extractor that dropped names, a judge that hurt emergin
 rounds of fixes), guessed URLs that did not exist, an experiment scorer that counted real Nobel Prizes as planted
 ones. Two failures came from the system rather than a model: a GitHub Actions run lost its digest when two copies
 of the spend ledger conflicted (the workflow now merges them), and an alphabetical directory made every candidate's
-surname start with A (links are now shuffled by date).
+surname start with A (links are now shuffled by date, and paged directories read a different page each run). The
+extra runs on Nov 28 exposed two more: directories were rotated by date only, so same-day runs all read the same
+academic directories (now rotated by time, with one industry directory per run), and pages that list names surname
+first ("Law, Debra") were rejected (the name check now accepts that order).

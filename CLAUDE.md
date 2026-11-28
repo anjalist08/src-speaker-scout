@@ -105,7 +105,10 @@ Every day a GitHub Action (`.github/workflows/scout.yml`, cron `7 22,23 * * *` U
   `min_verified_facts: 3` and `max_page_age_years: 15` (a warning, not a skip); `pathway_targets` restored (had been
   deleted by accident); checker v3 (allowed: committee's own reasons, journey order, placeholders, formats); forced
   extra runs write `<date>-2.md`; `tools/render_digest.py` (screenshot, names shown as [Person A], [Person B]...), `tools/digest_stats.py`.
-- **Tests:** 51 zero-cost tests (`python -m pytest -q`), run before every daily run.
+- **Tests:** 53 zero-cost tests (`python -m pytest -q`), run before every daily run.
+- **New during the Nov 28 extra runs:** short digests topped up to 5 from held-back people; directories rotated by
+  time with one per kind and always one industry lab; Google Research `pages: 120`, page chosen by the hour; name
+  check accepts surname-first names.
 - **Experiments** (summary in `eval/results/summary.md`; all done):
   - E1: judge v1 kept 27/55 true facts for emerging vs 49/67 well-known; judge v2 (context) 52/55 and 66/67; 0 invented.
   - Judge alone: 24 planted false claims, 0 passed as fact; 1/24 false alarm. E3: rules 8/12, model alone 9/12.

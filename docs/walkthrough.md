@@ -77,6 +77,10 @@ grades its own work.
   page is current" and takes 1 fit point off. A warning, not a skip: skipping dropped 3 current staff profiles whose
   facts only mentioned degree years.
 - People over a cap are **held** for a later digest (not marked seen); thin pages are marked seen.
+- **At least 5 per digest:** if the caps leave a digest short, the held-back people are added (best fit first) and
+  the run notes say who and why.
+- **Directories:** 3 per run, each of a different kind and always one industry lab; paged directories read a
+  different page each run; names written surname first ("Law, Debra") are accepted.
 
 ## Visibility tiers
 
@@ -158,7 +162,7 @@ candidate's surname start with A.
 ## Try it
 
 ```bash
-python -m pytest -q                 # 51 tests, free, no network
+python -m pytest -q                 # 53 tests, free, no network
 python -m scout status              # spend and lineup coverage
 python -m scout run --force --no-notify --pages 3   # a small real run (needs the API keys)
 python -m eval.experiments summary  # rebuild eval/results/summary.md from the saved results
