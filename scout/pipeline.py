@@ -46,7 +46,8 @@ def assess(llm, fetcher, cand, rows, goals, use_enrich=True, enrich_client=None)
 
     quote_ok = [c for c in ex["claims"] if quote_found(c["quote"], page["text"])]
     no_quote = [c for c in ex["claims"] if c not in quote_ok]
-    labels = judge.judge(llm, quote_ok)
+    title = page["text"].split("\n", 1)[0]
+    labels = judge.judge(llm, quote_ok, page["text"], title)
     for c in quote_ok:
         c["label"], c["why"] = labels.get(c["id"], ("unsupported", "judge gave no label"))
     verified = [c for c in quote_ok if c["label"] == "supported"]

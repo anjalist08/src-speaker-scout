@@ -150,6 +150,27 @@ Times are Pacific. PR links point to https://github.com/anjalist08/src-speaker-s
   A-names. Noted as a sampling bias to fix (rotate or shuffle by date) if time allows.
 - **Tests:** 32 pass.
 
+### 15. E1 on the 12 labelled pages, and a redesign of the judge
+- **Test (E1):** Claude Haiku 5.5 extracts claims from each labelled page; setups A (extractor alone), B (+ quote
+  check), C (+ judge). Gemini 3.8 Flash (a third vendor) grades every claim against the labels and the page.
+- **Result, judge v1 (quote only):** 122 claims, all graded true, 0 invented; the quote check dropped none; the
+  judge dropped 49 true claims, and **far more for emerging speakers: kept 24 of 55 (vs 49 of 67 for well-known)**.
+  Cost $0.07.
+- **Why:** almost every rejection was "partial": the judge saw only the quote, so a true fact whose organisation
+  or title was one sentence away (or in the page title) was rejected, e.g. "HR Director at Airfix" ("the quote does
+  not name Airfix"), "Curator of European Art" ("does not name the Hood Museum"). Short bios rely on context more,
+  so the strict check quietly worked against the tool's own goal of finding emerging speakers. It also broke career
+  paths: losing the Airfix fact turned Carol McCallum's "Industry to academia" into "Academia".
+- **Decision:** judge v2 sees each quote with ~300 characters of surrounding page text and the page title, and is
+  told that an instruction on the page is not a fact. Kept v1 in E1 for the before/after comparison.
+- **Result, judge v2:** kept **118 of 122** true claims; **emerging 52 of 55** (was 27), well-known 66 of 67 (was 49);
+  still 0 invented. (v1 counts moved from 24 to 27 between runs: the v1 prompt wording changed slightly; a reminder
+  that model results vary run to run.)
+- **Honest caveat:** on these real pages the extractor invented nothing, so E1 alone does not show the checks are
+  needed. That evidence must come from planted false claims (judge-alone) and planted instructions (E4).
+  The grader called every claim true, so a grader sanity check on planted false claims was added.
+- **Tests:** 33 pass (new: context window test).
+
 ## Next steps
 1. Second real run with the fixes (expect real candidates in the digest).
 2. Run E1, judge-alone, E3, E4, E5, E6, E8, then E2 (most expensive), and write `eval/results/summary.md`.
