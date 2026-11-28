@@ -261,7 +261,7 @@ def build():
         pic = s.shapes.add_picture(str(shot), Inches(x + 0.15 + (bw - pw) / 2), Inches(12.95), Inches(pw), Inches(ph))
         pic.line.color.rgb = GRAY
         pic.name = "Digest screenshot"
-        text(s, x + 0.15, 12.95 + ph, bw, 0.3, [{"text": "A live digest (GitHub issue). Names blurred: these people "
+        text(s, x + 0.15, 12.95 + ph, bw, 0.3, [{"text": "A live digest (GitHub issue). Names replaced with [Person A]...: these people "
                                                          "have not been contacted.", "size": 12, "color": GRAY}])
     else:
         todo(s, x + 0.15, 13.0, w - 0.3, 2.9, "digest screenshot (python tools/render_digest.py digests/<date>.md)")
@@ -458,7 +458,7 @@ def build():
         ["A page hijacks the model", "Page text is data; quotes must exist on the page", "Judge could be fooled", "E4"],
         ["Promises before OSE approval", "Checker flags money, dates, rooms, travel", "A person can edit after", "E5"],
         ["Over-trusting the tool", "\"Quote found\", never \"verified\"; a person sends", "Approving without reading", "E7 (todo)"],
-        ["Privacy", "Public professional pages only; no LinkedIn or social media; no identity guessing; names blurred here",
+        ["Privacy", "Public professional pages only; no LinkedIn or social media; no identity guessing; names replaced here",
          "Page copies cached until deleted", "Code"],
     ], [2.3, 3.75, 2.2, 1.4], size=15, row_h=0.66)
 

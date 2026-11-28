@@ -5,13 +5,13 @@
 - Editable file: [`src-speaker-scout-poster.pptx`](src-speaker-scout-poster.pptx) (Template A, 36 x 24 in; opens in PowerPoint, Keynote, Google Slides)
 - Print file: [`src-speaker-scout-poster.pdf`](src-speaker-scout-poster.pdf) (exported with LibreOffice; check fonts once in PowerPoint before printing)
 - Regenerate from the latest results: `python poster/build_poster.py --render` (numbers come from `eval/results/`)
-- Digest screenshot: `python tools/render_digest.py digests/<date>.md` (names blurred), then rebuild
+- Digest screenshot: `python tools/render_digest.py digests/<date>.md` (names become [Person A], [Person B]...), then rebuild
 - Live-digest counts: `python tools/digest_stats.py`, then rebuild
 
 ## Done
 - [x] Title, author, Stanford seal (Template A)
 - [x] **Context**: the problem, users, SRC's own history (2016-2026 programs; "the people behind the research"), why AI fits, what it cannot do; what the committee gets; how it could change practice
-- [x] **Digest screenshot**: the "At a glance" list from the latest live digest, names blurred
+- [x] **Digest screenshot**: the "At a glance" list from the latest live digest (run 6), names replaced with [Person A]...[Person E] (owner's choice)
 - [x] **Live digests so far**: location, visibility tier and career path counts over all committed digests
 - [x] **Technical**: 12-step multi-agent pipeline diagram (3 vendors, code vs model); "why these tools" table
 - [x] **E1** before/after chart: true facts kept for emerging vs well-known speakers (judge v1 vs v2)
@@ -26,6 +26,5 @@
 
 ## Owner to do
 - [ ] 1-2 quotes from committee members (replaces the orange box at the bottom right)
-- [ ] Approve the digest screenshot (names are blurred, but job titles can still identify people; swap or remove if you prefer)
 - [ ] E7 minutes per speaker by hand vs with the tool (needs a person; stays under next steps if not done)
 - [ ] Open the .pptx once in PowerPoint or Google Slides to check fonts before printing

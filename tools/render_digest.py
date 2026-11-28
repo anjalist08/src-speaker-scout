@@ -1,11 +1,12 @@
 """Renders a digest (digests/*.md) as a GitHub-style page and screenshots it for the poster and README.
 
-    python tools/render_digest.py digests/2026-11-28.md            # names and links blurred (default)
+    python tools/render_digest.py digests/2026-11-28.md            # names as [Person A], [Person B]... (default)
     python tools/render_digest.py digests/2026-11-28.md --no-redact
 
 Writes docs/poster/digest-glance.png (the "At a glance" list) and docs/poster/digest-card.png (the first
-candidate's details). Names, bio links and email salutations are blurred by default: the people in a digest have not
-been contacted and have not agreed to appear on a public poster (see BUILD_LOG.md entry 29).
+candidate's details). By default each candidate's name becomes [Person A], [Person B], ... and links are removed:
+the people in a digest have not been contacted and have not agreed to appear on a public poster (BUILD_LOG.md
+entries 28 and 31; the owner chose labels over blurring).
 Needs `pip install markdown` and Node with Playwright (preinstalled in the cloud environment).
 """
 import argparse
@@ -42,7 +43,6 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", 
 .md a { color: #0969da; text-decoration: none; }
 .md details { margin: 6px 0; } .md summary { cursor: pointer; color: #0969da; }
 .md code { background: #eff1f3; border-radius: 4px; padding: .1em .3em; font-size: 85%; }
-.redact { filter: blur(5px); }
 """
 
 
@@ -50,15 +50,25 @@ def to_html(md_text, redact):
     md_text = md_text.replace("<details>", '<details open markdown="1">')
     body = markdown.markdown(md_text, extensions=["tables", "md_in_html", "sane_lists"])
     if redact:
-        # every candidate name (from "### N. Name:" headings and the glance list), and each part of it, is blurred
-        names = set(re.findall(r"^### \d+\. ([^:\n]+):", md_text, re.M)) | set(re.findall(r"^\d+\. \*\*([^*]+)\*\*", md_text, re.M))
-        parts = {n.strip() for n in names} | {w for n in names for w in n.split() if len(w) > 2 and w[0].isupper()}
-        if parts:
-            pat = re.compile(r"(?<![\w-])(" + "|".join(re.escape(w) for w in sorted(parts, key=len, reverse=True)) + r")(?![\w-])")
+        # each candidate becomes [Person A], [Person B], ... in digest order; every mention of their full name or a
+        # part of it (e.g. "Dr. Black") is replaced in the page text, never inside tags; links are removed
+        order = re.findall(r"^\d+\. \*\*([^*]+)\*\*", md_text, re.M) or re.findall(r"^### \d+\. ([^:\n]+):", md_text, re.M)
+        label, names = {}, list(dict.fromkeys(n.strip() for n in order))
+        for i, n in enumerate(names):
+            tag = f"[Person {chr(65 + i)}]"
+            label.setdefault(n, tag)
+        for i, n in enumerate(names):  # parts after full names, so a shared surname goes to the first person only
+            for w in n.split():
+                if len(w) > 2 and w[0].isupper():
+                    label.setdefault(w.strip(".,"), f"[Person {chr(65 + i)}]")
+        if label:
+            pat = re.compile(r"(?<![\w-])(" + "|".join(re.escape(w) for w in sorted(label, key=len, reverse=True))
+                             + r")(?:'s)?(?![\w-])")
+            sub = lambda m: label[m.group(1)] + ("'s" if m.group(0).endswith("'s") else "")
             pieces = re.split(r"(<[^>]+>)", body)  # tags at odd positions, text at even positions
-            body = "".join(x if i % 2 else pat.sub(r'<span class="redact">\1</span>', x) for i, x in enumerate(pieces))
-        body = re.sub(r"(<strong>bio page:</strong> )(https?://\S+?)(?=\s|<|\()", r'\1<span class="redact">\2</span>', body)
-        body = re.sub(r"(<a [^>]*>)(.*?)(</a>)", r'\1<span class="redact">\2</span>\3', body)
+            body = "".join(x if i % 2 else pat.sub(sub, x) for i, x in enumerate(pieces))
+        body = re.sub(r"(<strong>bio page:</strong> )(https?://\S+?)(?=\s|<|\()", r"\1[link removed]", body)
+        body = re.sub(r"<a [^>]*>.*?</a>", "[link removed]", body)
     title = re.search(r"^# (.+)$", md_text, re.M)
     return (f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body><div class='issue'>"
             f"<div class='bar'><h1>{title.group(1) if title else 'Speaker digest'} <span class='num'>#issue</span></h1></div>"

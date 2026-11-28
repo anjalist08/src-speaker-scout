@@ -468,8 +468,19 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
 - README results section written; walkthrough updated with E2/E4/E5 answers and the dated-page warning.
 - **Tests:** 51 pass (new: dated pages get a warning, not a skip).
 
+## Session 2, Saturday morning (owner back)
+
+### 31. Digest screenshot: [Person A] labels instead of blurring
+- **Asked:** keep the digest screenshot on the poster, but show names as [Person A], [Person B]... instead of blurring.
+- **Done:** `tools/render_digest.py` now gives each candidate a letter in digest order and replaces every mention of
+  their full name or a part of it (e.g. "Dr. Black", possessives) in the page text, never inside HTML tags; bio links
+  and other links become "[link removed]". Re-rendered from run 6's digest (`digests/2026-11-28-2.md`), checked the
+  image (5 labels, no names left), rebuilt the poster and PDF; caption, ethics table, README, walkthrough, STATUS and
+  CLAUDE.md updated. The screenshot approval item is closed (owner decided).
+- **Tests:** 51 pass.
+
 ## Next steps
-1. Owner: committee quotes for the poster; approve the digest screenshot; E7 timing test; rehearse the talk.
+1. Owner: committee quotes for the poster; E7 timing test; rehearse the talk.
 2. Watch the scheduled 3pm runs (Sun Nov 29, Mon Nov 30) for the new rules working live (dated-page warnings,
    paged directories, checker v3 in a real digest).
 3. Later: Tavily search; ORCID dates in career paths; a public copy of the repo without `data/`, `digests/` and issues.
