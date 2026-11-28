@@ -325,6 +325,54 @@ Times are Pacific. PR links point to https://github.com/anjalist08/src-speaker-s
   spend, ledger merging, environment notes, status and results of every experiment, ordered to-do list, roadblocks,
   ethics points. Older sections (original to-do list, laptop timeline) removed or marked superseded.
 
+## Session 2: Sat Nov 28, 2026, overnight (Claude Code cloud session; owner asleep)
+
+Owner's instructions: work through the CLAUDE.md to-do list alone (E2, re-score E4, re-run E5, check the latest
+digest, poster, README, walkthrough), decide at every roadblock and log it, commit and merge often, and write
+`docs/overnight-report.md`.
+
+### 27. New machine; run 4 lost its commit; fixes from reviewing digest #21
+- **Roadblock: fresh container.** Python packages were missing (`httpx`, `rapidfuzz`), so the tests could not even
+  load. Installed `requirements.txt` (plus `python-pptx` and `matplotlib` for the poster); 41 tests pass.
+  `data/cache/` (gitignored) is empty on a new machine, so experiment pages are fetched again and cached model calls
+  are paid again. **Decision:** accept it (a few dollars of Hopscotch at most). Caveat for the poster: E2/E4/E5 in
+  this session use fresh page copies, which may differ slightly from the copies E1 used on Saturday.
+- **Started E2, E4, E5** in one background process (`python -m eval.experiments e2 e4 e5`), so only one process
+  writes the spend ledger.
+- **Roadblock: Actions run 4 failed at the very end**
+  (https://github.com/anjalist08/src-speaker-scout/actions/runs/46124727533). It opened issue #21 (4 candidates,
+  owner emailed) but then `git pull --rebase` hit a conflict in `runs/spend.json`, because a PR merged into main
+  during the run had also changed the ledger. So `digests/2026-11-28.md`, `data/seen.json` and
+  `runs/2026-11-28.json` were never committed, and those 4 people could have been suggested again.
+  **Decisions:**
+  - Workflow commit step rewritten: remember the ledger and seen list at checkout; after the run, keep the run's new
+    files, reset to the latest main, merge the ledger with `tools/merge_ledger.py` (base + both increases) and the
+    seen list with the new `tools/merge_seen.py` (union; later harvest date), commit and push, retrying 4 times.
+    Tested on a simulated race in a scratch git repo (main changed the ledger and README during the "run"): ledger
+    1.3 + 0.1 = 1.4 as expected, seen lists merged, README kept.
+  - Restored from issue #21 by hand: the 4 people's names and page URLs (and 2 pages that failed to load) in
+    `data/seen.json`, the 3 directories' harvest date, and a short record `digests/2026-11-28.md` pointing to the
+    issue, which holds the full digest. `runs/2026-11-28.json` could not be recovered (its spend was already merged
+    into the ledger in entry 22).
+- **Reviewed digest #21** (the latest live digest; made with the code before journeys, so it has no journey
+  timeline yet). Problems and decisions:
+  - **Alphabetical bias, now real:** all 4 candidates and 7 held-back people from Microsoft Research had surnames
+    starting with A (Aazami, Abbasloo, Abdali, Abdulhamid, Abou El-khir, Abraham, Acar, Adada, Adams, Adediwura).
+    The harvester always took the first 15 people on the page. **Fix:** links already read are hidden from the
+    harvester and the rest are shuffled with the date as seed (instruction: take people in link-list order).
+  - **Stub pages take slots:** Ashkan Aazami's page gave 2 checked facts (name and title); career path "Other", fit
+    +1. **Decision:** `digest_mix.min_verified_facts: 3`; thinner pages are left out, listed in the run notes and
+    marked seen. Tradeoff noted for the ethics section: very short pages more often belong to less-known people, so
+    the bar is kept low (3) and the person can still be opened by hand from the run notes.
+  - Role text "Ashkan Aazami's current role is ..." is now cleaned to the job title.
+  - **Checker still over-flags (third time):** it flagged the committee's own rule-based reasons ("established track
+    record without being famous", "teaching university") and plain restatements of facts. **Fix:** the checker is
+    given the committee's own assessment (fit reasons, tier, institution type, path label) and told not to flag it
+    or a verified fact restated in other words. E5 below measures the session-1 checker; it is run again after this
+    change.
+- **Tests:** 44 pass (new: thin pages left out and marked seen; harvester hides seen links and shuffles by seed;
+  seen-list merge).
+
 ## Next steps
 1. Second real run with the fixes (expect real candidates in the digest).
 2. Run E1, judge-alone, E3, E4, E5, E6, E8, then E2 (most expensive), and write `eval/results/summary.md`.

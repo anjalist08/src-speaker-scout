@@ -15,6 +15,8 @@ digest_mix:
                             # the rest are established people who are not famous
   max_per_sector: 2         # at most this many people per current sector (academia, industry, startup,
                             # government, nonprofit) per digest, so each digest spans different walks of life
+  min_verified_facts: 3     # people whose page gives fewer checked facts are left out (the run notes list them),
+                            # so a digest slot is not spent on a stub page (e.g. name and job title only)
 
 # Who to look for. Each search pairs one JOURNEY (the main thing: how their career moved) with one FIELD.
 # Each run takes the next journeys in turn and pairs them with rotating fields, so the pairings change daily.

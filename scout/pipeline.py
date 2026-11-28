@@ -59,6 +59,7 @@ def assess(llm, fetcher, cand, rows, goals, use_enrich=True, enrich_client=None)
     talks = sum(1 for c in verified if "talk" in c["tags"])
     current = next((c["claim"] for c in verified if "current" in c["tags"]), "")
     current = re.sub(r"^(current(ly)?( role)?:?\s*)", "", current, flags=re.I).strip()
+    current = re.sub(r"^.{0,80}?\b(current role|currently)( is| works as)?:?\s+", "", current, flags=re.I).strip()
 
     wiki = cites = orcid = None
     if use_enrich:
@@ -157,7 +158,7 @@ def run(cfg, llm, searcher, fetcher, today=None, use_enrich=True, enrich_client=
             if not page:
                 harvest_log.append({"name": d["name"], "url": d["url"], "found": 0, "note": "could not fetch"})
                 continue
-            people, dropped = discover.harvest(llm, page)
+            people, dropped = discover.harvest(llm, page, skip_urls=set(seen.get("urls", [])), seed=today.toordinal())
             harvest_log.append({"name": d["name"], "url": d["url"], "found": len(people), "dropped": len(dropped)})
             dir_people += [{**p, "source": "directory", "source_label": f"directory: {d['name']}"} for p in people]
     except BudgetExceeded as e:
@@ -200,6 +201,13 @@ def run(cfg, llm, searcher, fetcher, today=None, use_enrich=True, enrich_client=
             if "skip" in c:
                 skipped.append(c)
                 seen.setdefault("urls", []).append(cand["url"])  # a definite "no": do not read it again
+                continue
+            min_facts = (goals.get("digest_mix") or {}).get("min_verified_facts") or 0
+            if len(c["verified"]) < min_facts:
+                skipped.append({"skip": f"{c['name']}: only {len(c['verified'])} checked fact(s) on their page "
+                                        f"(digest needs {min_facts}); open the page by hand if interested",
+                                "url": cand["url"]})
+                seen.setdefault("urls", []).append(cand["url"])  # a thin page: do not pay to read it again
                 continue
             cap = (goals.get("digest_mix") or {}).get("emerging_max")
             if c["emerging"] and cap is not None and sum(r["emerging"] for r in results) >= cap:
