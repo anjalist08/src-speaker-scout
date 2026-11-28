@@ -204,6 +204,17 @@ Times are Pacific. PR links point to https://github.com/anjalist08/src-speaker-s
 - Experiments still running locally, one after another: E4 (planted instructions), E5 (invitation checker),
   E6 (sources), E8 (directory harvesting), E2 (extractor models).
 
+### 19. Provider outage stopped E4; retries added
+- **What happened:** partway through E4, Hopscotch returned **503** for the judge model ("the published pricing
+  for openai-main/gpt-6-luna cannot be read ... a fault on our side"). The whole experiment batch stopped.
+  The model worked again a few minutes later.
+- **Fixes:** every model call is retried after a temporary provider fault (5xx or dropped connection), waiting 5 s
+  then 20 s; client errors (4xx) still fail at once; each retry is logged. In the experiment runner one failing
+  experiment no longer stops the others. New test: a 503 is retried and then succeeds. 35 tests pass.
+- **Decision:** a 5xx is the provider's fault and is not billed, so retries do not touch the budget stop logic.
+- Restarted E4, E5, E6, E8, E2 (already-answered calls come from the cache, so nothing is paid twice).
+- The second GitHub Actions run is still in progress at the time of writing.
+
 ## Next steps
 1. Second real run with the fixes (expect real candidates in the digest).
 2. Run E1, judge-alone, E3, E4, E5, E6, E8, then E2 (most expensive), and write `eval/results/summary.md`.
