@@ -171,7 +171,8 @@ def run(cfg, llm, searcher, fetcher, today=None, use_enrich=True, enrich_client=
     if searcher.name != "none" and caps["queries"] > 0:
         try:
             queries = discover.plan_queries(llm, gaps, fields_have, caps["queries"],
-                                            goals.get("lenses") or [], today.toordinal())
+                                            goals.get("journeys") or goals.get("lenses") or [], today.toordinal(),
+                                            goals.get("fields") or [])
         except BudgetExceeded as e:
             queries = []
             notes.append(f"Budget stop while planning searches: {e}")

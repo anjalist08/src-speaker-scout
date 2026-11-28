@@ -105,3 +105,11 @@ def test_email_skips_quietly_and_sends_when_configured():
 
     env = {"SMTP_USER": "me@example.com", "SMTP_PASSWORD": "app-pass", "EMAIL_TO": "me@example.com"}
     assert notify.send_email("s", "b", env=env, smtp_factory=SMTP) and sent == ["me@example.com", "me@example.com"]
+
+
+def test_journey_field_pairs_change_daily():
+    journeys, fields = ["j0", "j1", "j2", "j3"], ["f0", "f1", "f2", "f3", "f4", "f5", "f6"]
+    day0 = discover.pick_pairs(journeys, fields, 2, 0)
+    day1 = discover.pick_pairs(journeys, fields, 2, 1)
+    assert [j for j, _ in day0] == ["j0", "j1"] and [j for j, _ in day1] == ["j2", "j3"]
+    assert day0 != day1 and all(f in fields for _, f in day0 + day1)

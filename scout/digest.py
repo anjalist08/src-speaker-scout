@@ -20,7 +20,9 @@ def glance(i, c):
     """One line per person: name, role and organisation, where they are, how visible, career path."""
     role = c.get("current_role") or "role not stated"
     where = (c.get("location_text") or "").split(" (from")[0]
-    return (f"{i}. **{c['name']}**: {role}  \n"
+    journey = ((c.get("draft") or {}).get("journey") or "").strip()
+    journey = (journey[:110] + "...") if len(journey) > 110 else journey
+    return (f"{i}. **{c['name']}**: {role}  \n" + (f"   *{journey}*  \n" if journey else "") +
             f"   {where or 'location unknown'} · {c.get('sector', '')} · {c.get('tier', '')} · {c['pathway']}")
 
 
@@ -39,7 +41,8 @@ def candidate_md(i, c):
     ]
     d = c.get("draft") or {}
     if d:
-        out += ["", f"**What they do.** {d['what_they_do']}", "",
+        out += ["", f"**Journey.** {d.get('journey') or 'not stated'}", "",
+                f"**What they do.** {d['what_they_do']}", "",
                 f"**Why they fit.** {d['why_fit']}", "",
                 f"**With the current lineup.** {d['fits_with_lineup']}  *Suggested role: {d['suggested_role']}.*"]
     out += ["", f"<details><summary>Facts: {len(c['verified'])} quote found and confirmed, "
