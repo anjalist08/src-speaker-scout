@@ -10,6 +10,8 @@ import copy
 import json
 import pathlib
 
+import yaml
+
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
@@ -508,12 +510,21 @@ def build():
         {"text": "People start writing bios for AI readers; thin online profiles become invisible.", "bullet": True},
     ], size=18)
 
-    header(s, x, 20.95, w, "Limits and Next Steps")
-    text(s, x, 21.7, w, 1.5, [
-        {"text": "12 labelled pages is small; AI-drafted labels, checked by me. E2, E4, E5 used fresh page copies.", "bullet": True, "size": 17},
-        {"text": "Next: Tavily search, ORCID dates in career paths, committee interviews, E7 repeated with other committee members.", "bullet": True, "size": 17},
+    header(s, x, 20.3, w, "Limits and Next Steps")
+    text(s, x, 21.05, w, 1.2, [
+        {"text": "12 labelled pages is small; AI-drafted labels, checked by me. E2, E4, E5 used fresh page copies.", "bullet": True, "size": 15, "space": 3},
+        {"text": "Next: Tavily search, ORCID dates in career paths, committee interviews, E7 repeated with other committee members.", "bullet": True, "size": 15, "space": 3},
     ], size=15)
-    todo(s, x + 0.1, 23.2, w - 0.2, 0.7, "add 1-2 quotes from committee interviews", size=14)
+    qfile = ROOT / "docs" / "poster" / "quotes.yaml"
+    q = yaml.safe_load(qfile.read_text()) if qfile.exists() else None
+    if q and q.get("quotes"):
+        paras = [{"text": q.get("heading", "Quotes"), "bold": True, "size": 16, "color": RED, "space": 3}]
+        paras += [{"runs": [(f"\u201c{t.strip().strip(chr(34))}\u201d", {"italic": True})], "size": 14, "space": 4}
+                  for t in q["quotes"]]
+        paras.append({"text": f"\u2014 {q.get('attribution', '')}", "size": 13, "color": GRAY, "space": 0})
+        text(s, x + 0.1, 21.97, w - 0.2, 1.96, paras, fill=TINT, anchor=MSO_ANCHOR.MIDDLE, name="Quotes")
+    else:
+        todo(s, x + 0.1, 23.2, w - 0.2, 0.7, "add 1-2 quotes (docs/poster/quotes.yaml)", size=14)
 
     prs.save(OUT)
     return OUT

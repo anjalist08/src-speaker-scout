@@ -1,0 +1,10 @@
+# Quotes shown on the poster (bottom right). Edit freely, then run: python poster/build_poster.py --render
+# Only real words from real people, labelled honestly. Committee interviews are still a next step.
+heading: From my own experience
+attribution: Anjali Sharma-Tiwari (builder), from finding speakers for a student club
+quotes:
+  - "It was difficult to find people with good availability, so I was throwing darts blindly, emailing over 50
+    people. Googling on my own was slow: it took about an hour to find one person and look into their background,
+    and more often than not I got no reply."
+  - "I would have wanted a tool that could alert me to speakers in my area, in certain fields, with a certain amount
+    of career experience."

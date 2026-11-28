@@ -15,7 +15,8 @@ students many routes through research: people who moved from industry into acade
 companies, or left school and later earned a PhD, and people from community colleges, policy, the arts and
 industry, not just the best-known names. Finding and checking such people takes hours of reading, and asking an AI
 for names mostly returns people who are already famous. The committee's own first list had 7 names, all in tech
-or science and most of them celebrities. Past SRC programs (2016 to 2026) span nanotech to art history, and since
+or science and most of them celebrities. From the builder's own experience finding speakers for a student club:
+about an hour of Googling per person, more than 50 emails sent "blindly", and most went unanswered. Past SRC programs (2016 to 2026) span nanotech to art history, and since
 2023 the conference has centred "the people behind the research - their stories, perspectives, and backgrounds"
 ([`docs/src-history.md`](docs/src-history.md)), so a speaker's **journey** matters more than their field.
 

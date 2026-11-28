@@ -23,8 +23,8 @@
 - [x] "What went wrong" table: 6 failures found by tests or live runs, and the fixes
 - [x] **Ethics**: risk / design response / gap / test table; who benefits and who is harmed; tradeoffs (incl. thin pages); responsibility; if every conference did this; limits and next steps
 - [x] **E7** timing: 37 min per speaker by hand vs 7.5 with the digest (2 each, timed by the owner)
+- [x] **Quotes**: the owner's own experience finding speakers for a student club (`docs/poster/quotes.yaml`), labelled as the builder; committee interviews stay a next step
 - [x] PDF export
 
 ## Owner to do
-- [ ] 1-2 quotes from committee members (replaces the orange box at the bottom right)
 - [ ] Open the .pptx once in PowerPoint or Google Slides to check fonts before printing
