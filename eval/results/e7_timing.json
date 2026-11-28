@@ -1,0 +1,13 @@
+{
+  "question": "Minutes to vet a possible speaker: by hand vs with the digest",
+  "by_hand": {"people": 2, "minutes": 74,
+              "task": "find the person, read their pages, find 3 good facts, learn their career path, decide whether to invite"},
+  "with_digest": {"people": 2, "minutes": 15,
+                  "task": "read the digest profile (facts with quotes, journey, fit reasons) and decide whether to invite"},
+  "minutes_per_person_by_hand": 37.0,
+  "minutes_per_person_with_digest": 7.5,
+  "timed_by": "the owner (who built the tool)",
+  "date": "2026-11-28",
+  "caveats": ["2 people per method", "timed by the builder, who knows the tool well",
+              "measures time only, not how carefully facts were checked or whether the decisions differ"]
+}

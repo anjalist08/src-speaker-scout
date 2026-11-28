@@ -479,8 +479,21 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
   CLAUDE.md updated. The screenshot approval item is closed (owner decided).
 - **Tests:** 51 pass.
 
+### 32. E7: the timing test
+- **Owner's result:** by hand, 74 minutes for 2 people (find them, read their pages, find 3 good facts, learn their
+  career path, decide whether to invite); with the digest, 15 minutes for 2 profiles (read and decide).
+  **37 vs 7.5 minutes per speaker, about 5 times faster.**
+- **Decision on how to report it:** saved as `eval/results/e7_timing.json` with its caveats (2 people per method;
+  timed by the builder, who knows the tool; measures time only, not how carefully facts were checked or whether the
+  decisions would differ). Assumed the owner did the timing; to be corrected if a committee member did.
+- **Poster:** E7 strip under the pipeline description ("37 min by hand vs 7.5 min with the digest"); the ethics table
+  marks E7 as "time only" for the over-trust risk (faster review can mean less reading); Limits now say "E7 repeated
+  with other committee members"; the bottom TODO box now asks only for committee quotes. README results, walkthrough
+  (with the honest caveats to say aloud), STATUS, CLAUDE.md and `eval/results/summary.md` updated.
+- **Tests:** 51 pass.
+
 ## Next steps
-1. Owner: committee quotes for the poster; E7 timing test; rehearse the talk.
+1. Owner: committee quotes for the poster; rehearse the talk.
 2. Watch the scheduled 3pm runs (Sun Nov 29, Mon Nov 30) for the new rules working live (dated-page warnings,
    paged directories, checker v3 in a real digest).
 3. Later: Tavily search; ORCID dates in career paths; a public copy of the repo without `data/`, `digests/` and issues.

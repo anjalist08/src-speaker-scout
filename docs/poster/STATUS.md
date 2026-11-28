@@ -22,9 +22,9 @@
 - [x] **E2** model report card: Haiku 5.5 vs Sonnet 5.5 vs Gemini 3.8 Flash
 - [x] "What went wrong" table: 6 failures found by tests or live runs, and the fixes
 - [x] **Ethics**: risk / design response / gap / test table; who benefits and who is harmed; tradeoffs (incl. thin pages); responsibility; if every conference did this; limits and next steps
+- [x] **E7** timing: 37 min per speaker by hand vs 7.5 with the digest (2 each, timed by the owner)
 - [x] PDF export
 
 ## Owner to do
 - [ ] 1-2 quotes from committee members (replaces the orange box at the bottom right)
-- [ ] E7 minutes per speaker by hand vs with the tool (needs a person; stays under next steps if not done)
 - [ ] Open the .pptx once in PowerPoint or Google Slides to check fonts before printing

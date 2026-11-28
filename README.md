@@ -104,7 +104,12 @@ without links (Sloan, HHMI) yield nobody.
 in state 2, out of state 6, out of country 1, location not stated 6. Journey searches found chefs turned food
 scientists, athletes turned scientists, a national-lab manager and a pharma scientist.
 
-Not done: **E7** (minutes to vet a speaker by hand vs with the digest) needs a committee member's time.
+**E7, does it save time?** Vetting a possible speaker (find them, read their pages, note 3 good facts and their
+career path, decide whether to invite) took **74 minutes for 2 people by hand (37 each)** and **15 minutes for 2
+people with the digest (7.5 each)**, about 5 times faster. Caveats: 2 people per method, timed by the builder (who
+knows the tool), and it measures time, not how carefully the facts were checked. Repeating it with other committee
+members is a next step. The speed-up is also a risk: a reviewer who no longer reads the page can over-trust the
+digest, which is why every fact shows its quote and a person approves every speaker.
 
 ## Run it
 

@@ -69,6 +69,12 @@ Same 12 pages, same quote check and judge v2, graded by Gemini 3.8 Flash. Cost i
 - Earlier, first checker (flagged the conference's own April 2027 and formats): caught 10/10, false alarms 9/10 (old design: the clean drafts were only 6 distinct emails).
 - Earlier, second checker (told the conference details; flagged the journey's order): caught 10/10, false alarms 8/10 (old design: the clean drafts were only 6 distinct emails).
 
+## E7: does it save time? (timed by hand)
+
+- By hand: 74 minutes for 2 people (**37 min each**): find the person, read their pages, find 3 good facts, learn their career path, decide whether to invite.
+- With the digest: 15 minutes for 2 people (**7.5 min each**): read the digest profile (facts with quotes, journey, fit reasons) and decide whether to invite.
+- Timed by the owner (who built the tool). Caveats: 2 people per method; timed by the builder, who knows the tool well; measures time only, not how carefully facts were checked or whether the decisions differ.
+
 ## E6: where candidates come from
 
 - Model suggestions: 16/20 have a Wikipedia page.

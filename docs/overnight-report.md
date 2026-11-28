@@ -29,7 +29,7 @@ For Anjali, for the morning. Everything here is also in `BUILD_LOG.md` (entries 
    run `python poster/build_poster.py --render`, or ask me to.
 3. ~~**Approve the digest screenshot on the poster**~~ Done Saturday morning: you chose [Person A], [Person B]... labels instead of blurring.  (`docs/poster/digest-glance.png`, from #29). I blurred the names
    because these people have not been contacted, but job titles can still identify someone. Keep it, swap it, or drop it.
-4. **E7 timing test** (minutes to vet one speaker by hand vs with the digest). It needs a person; if it is not done,
+4. ~~**E7 timing test**~~ Done Saturday: 37 min per speaker by hand vs 7.5 with the digest.  (minutes to vet one speaker by hand vs with the digest). It needs a person; if it is not done,
    the poster keeps it under "next steps".
 5. **Rehearse the 3 to 5 minute talk** with the poster and `docs/walkthrough.md`. The walkthrough lists the questions
    a TA is likely to ask, with the measured answers.
