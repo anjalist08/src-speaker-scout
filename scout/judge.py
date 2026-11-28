@@ -19,7 +19,7 @@ def judge(llm, claims):
         'Return {"labels": [{"id": 0, "label": "supported", "why": "short reason"}]}.\n'
         + json.dumps(items, ensure_ascii=False)
     )
-    data = llm.json("judge", SYSTEM, user, max_tokens=1500)
+    data = llm.json("judge", SYSTEM, user, max_tokens=4000)
     out = {}
     for row in data.get("labels") or []:
         if isinstance(row, dict) and "id" in row:

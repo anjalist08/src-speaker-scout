@@ -55,4 +55,4 @@ def normalize(data: dict) -> dict:
 
 
 def extract(llm, page_text: str, url: str) -> dict:
-    return normalize(llm.json("extract", SYSTEM, build_prompt(page_text, url), max_tokens=2500))
+    return normalize(llm.json("extract", SYSTEM, build_prompt(page_text, url), max_tokens=6000))

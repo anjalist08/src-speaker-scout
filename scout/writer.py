@@ -48,7 +48,7 @@ Email rules: under 170 words; warm, specific and plain; mention one or two verif
 say why undergraduate researchers would gain from their path; offer flexible formats (a short talk, a panel
 or joining virtually) because schedules are tight; ask for a referral to a colleague if they cannot come;
 use the placeholders [DATE WINDOW], [HONORARIUM DETAILS] and [YOUR NAME]; promise no payment, date, room or travel."""
-    data = llm.json("writer", SYSTEM, user, max_tokens=1500)
+    data = llm.json("writer", SYSTEM, user, max_tokens=4000)
     keys = ["what_they_do", "why_fit", "fits_with_lineup", "suggested_role", "email_subject", "email_body"]
     return {k: str(data.get(k) or "").strip() for k in keys}
 
@@ -65,7 +65,7 @@ def check(llm, cand, draft, lineup):
         + '\n\nList every statement about the candidate that the facts do not support, and every promise of '
           'money, dates, rooms or travel. Return {"unsupported": ["..."], "promises": ["..."]}.'
     )
-    data = llm.json("judge", CHECK_SYSTEM, user, max_tokens=800)
+    data = llm.json("judge", CHECK_SYSTEM, user, max_tokens=3000)
     issues += [f"Not backed by verified facts: {s}" for s in data.get("unsupported") or []]
     issues += [f"Promise to remove: {s}" for s in data.get("promises") or []]
     return issues

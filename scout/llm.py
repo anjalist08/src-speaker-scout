@@ -23,6 +23,8 @@ PRICES = {
     "openai-main/gpt-6-luna": (0.10, 0.50),
     "anthropic/claude-sonnet-5-5": (2.00, 10.00),
     "gpt-6-luna": (0.50, 2.00),  # OpenAI direct: pessimistic
+    "google-aistudio/gemini-3.8-flash": (0.825, 4.125),  # upper end of the listed range
+    "atlas-cloud/deepseek-v4.1-flash": (0.30, 1.20),      # upper end of the listed range
 }
 DEFAULT_PRICE = (10.00, 50.00)  # unknown models are priced like the most expensive ones
 # OpenAI web search: billed per search call, and the pages it reads are billed as input tokens.
@@ -32,6 +34,10 @@ CHARS_PER_TOKEN = 3  # pessimistic: real text is closer to 4 characters per toke
 
 
 class BudgetExceeded(RuntimeError):
+    pass
+
+
+class TruncatedReply(RuntimeError):
     pass
 
 
@@ -51,6 +57,15 @@ def price(model):
 def worst_case_usd(model, prompt_chars, max_tokens):
     pin, pout = price(model)
     return (prompt_chars / CHARS_PER_TOKEN * pin + max_tokens * pout) / 1e6
+
+
+def billed_tokens(usage):
+    """(input, output) tokens to bill. Some reasoning models report their thinking tokens outside
+    completion_tokens; total_tokens still includes them, so output = max(completion, total - prompt)."""
+    tin = getattr(usage, "prompt_tokens", 0) or 0
+    tout = getattr(usage, "completion_tokens", 0) or 0
+    total = getattr(usage, "total_tokens", 0) or 0
+    return tin, max(tout, total - tin)
 
 
 def today():
@@ -133,7 +148,7 @@ class LLM:
     def chat(self, role, system, user, max_tokens=1500) -> str:
         spec = self.models[role]
         provider, model = spec.split(":", 1)
-        key = hashlib.sha256(f"{spec}\n{system}\n{user}".encode()).hexdigest()[:32]
+        key = hashlib.sha256(f"{spec}\n{max_tokens}\n{system}\n{user}".encode()).hexdigest()[:32]
         cached = self.cache_dir / f"{key}.json"
         if cached.exists():
             return json.loads(cached.read_text())["text"]
@@ -151,19 +166,24 @@ class LLM:
                 raise
             r = self.client(provider).chat.completions.create(model=model, messages=messages, max_tokens=max_tokens)
         text = r.choices[0].message.content or ""
-        tin = getattr(r.usage, "prompt_tokens", 0) or 0
-        tout = getattr(r.usage, "completion_tokens", 0) or 0
+        tin, tout = billed_tokens(r.usage)
         pin, pout = price(model)
         usd = (tin * pin + tout * pout) / 1e6
         self.add_spend(provider, usd)
         self.log(role=role, model=spec, tokens_in=tin, tokens_out=tout, usd=round(usd, 6),
                  seconds=round(time.time() - started, 2))
+        if getattr(r.choices[0], "finish_reason", None) == "length":
+            # Cut off (some models spend hidden reasoning tokens first). Do not cache a partial reply.
+            raise TruncatedReply(f"{spec} hit max_tokens={max_tokens} before finishing ({role})")
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         cached.write_text(json.dumps({"text": text}))
         return text
 
     def json(self, role, system, user, max_tokens=1500):
-        text = self.chat(role, system, user, max_tokens)
+        try:
+            text = self.chat(role, system, user, max_tokens)
+        except TruncatedReply:
+            text = self.chat(role, system, user, max_tokens * 2)  # one retry with more room
         try:
             return parse_json(text)
         except (ValueError, json.JSONDecodeError):

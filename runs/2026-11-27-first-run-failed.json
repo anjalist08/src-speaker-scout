@@ -1,0 +1,87 @@
+{
+  "date": "2026-11-27",
+  "pages_fetched": 12,
+  "candidates_considered": 56,
+  "seconds": 447.7,
+  "spend_run": {
+    "hopscotch": 0.0311,
+    "openai": 0.4595
+  },
+  "spend_total": {
+    "hopscotch": 0.031125,
+    "openai": 0.984893
+  },
+  "search_backend": "openai",
+  "notes": [],
+  "candidates": [],
+  "skipped": [
+    {
+      "skip": "extracted name 'Aaron Leblanc' is not on the page",
+      "url": "https://theconversation.com/profiles/aaron-leblanc-1006016"
+    },
+    {
+      "skip": "error: ValueError: no JSON object in model reply",
+      "url": "https://www.worwic.edu/News-Events/News/2025/faculty-spotlight"
+    },
+    {
+      "skip": "extracted name 'Abigail Easter' is not on the page",
+      "url": "https://theconversation.com/profiles/abigail-easter-1196562"
+    },
+    {
+      "skip": "error: ValueError: no JSON object in model reply",
+      "url": "https://www.arapahoe.edu/blog/acc-faculty-spotlight-rachel-harrison?page=1"
+    },
+    {
+      "skip": "error: ValueError: no JSON object in model reply",
+      "url": "https://theconversation.com/profiles/adam-bertscher-1185803"
+    },
+    {
+      "skip": "error: ValueError: no JSON object in model reply",
+      "url": "https://www.kccd.edu/news/2025/0423-faculty-spotlight-alexandria-rockey.html"
+    },
+    {
+      "skip": "error: ValueError: no JSON object in model reply",
+      "url": "https://theconversation.com/profiles/adam-elliott-cooper-191249"
+    },
+    {
+      "skip": "error: ValueError: no JSON object in model reply",
+      "url": "https://www.qcc.cuny.edu/english/faculty/clane.html"
+    },
+    {
+      "skip": "extracted name 'Adam Perkins' is not on the page",
+      "url": "https://theconversation.com/profiles/adam-perkins-203248"
+    },
+    {
+      "skip": "page could not be fetched or had almost no text",
+      "url": "https://www.bcc.cuny.edu/employees/carlson-eric"
+    },
+    {
+      "skip": "error: ValueError: no JSON object in model reply",
+      "url": "https://theconversation.com/profiles/adelene-buckland-2223652"
+    },
+    {
+      "skip": "error: ValueError: no JSON object in model reply",
+      "url": "https://www.michaelrubin.org/about"
+    }
+  ],
+  "harvest": [
+    {
+      "name": "Nature Careers columns",
+      "url": "https://www.nature.com/nature/articles?type=career-column",
+      "found": 0,
+      "dropped": 0
+    },
+    {
+      "name": "The Conversation, Stanford authors",
+      "url": "https://theconversation.com/institutions/stanford-university-1196/authors",
+      "found": 15,
+      "dropped": 0
+    },
+    {
+      "name": "Stanford English lecturers",
+      "url": "https://english.stanford.edu/people/lecturers",
+      "found": 15,
+      "dropped": 0
+    }
+  ]
+}
