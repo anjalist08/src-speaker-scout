@@ -85,6 +85,18 @@ def assess(llm, fetcher, cand, rows, goals, use_enrich=True, enrich_client=None)
     return c
 
 
+def newest_year(claims, this_year):
+    """The latest year (1950 to this year) mentioned in checked claims or their quotes, or None. Used to spot
+    pages that are decades old (run 5 suggested someone from a 1986 hall-of-fame page whose newest date was 1984)."""
+    years = []
+    for c in claims:
+        years += [int(y) for y in re.findall(r"\b(19[5-9]\d|20\d\d)\b", f"{c.get('claim', '')} {c.get('quote', '')}")]
+        if isinstance(c.get("year"), int):
+            years.append(c["year"])
+    years = [y for y in years if 1950 <= y <= this_year]
+    return max(years) if years else None
+
+
 def visibility_tier(wiki, citations, talks, stage):
     """well-known: has a Wikipedia page. established: a track record (mid or senior career, 300+ citations or
     3+ talks). emerging: early career with little public record. Shown to the committee; never a measure of worth."""
@@ -153,7 +165,7 @@ def run(cfg, llm, searcher, fetcher, today=None, use_enrich=True, enrich_client=
     dir_people = []
     try:
         for d in discover.pick_directories(discover.load_sources(base), seen, caps["directories"]):
-            page = fetcher.get(d["url"])
+            page = fetcher.get(discover.directory_url(d, today.toordinal()))
             seen.setdefault("directories", {})[d["url"]] = today.isoformat()
             if not page:
                 harvest_log.append({"name": d["name"], "url": d["url"], "found": 0, "note": "could not fetch"})
@@ -208,6 +220,13 @@ def run(cfg, llm, searcher, fetcher, today=None, use_enrich=True, enrich_client=
                                         f"(digest needs {min_facts}); open the page by hand if interested",
                                 "url": cand["url"]})
                 seen.setdefault("urls", []).append(cand["url"])  # a thin page: do not pay to read it again
+                continue
+            max_age = (goals.get("digest_mix") or {}).get("max_page_age_years")
+            newest = newest_year(c["verified"], today.year)
+            if max_age and newest and newest < today.year - max_age:
+                skipped.append({"skip": f"{c['name']}: page looks out of date (newest year in its checked facts: "
+                                        f"{newest}); check they are still active before considering", "url": cand["url"]})
+                seen.setdefault("urls", []).append(cand["url"])
                 continue
             cap = (goals.get("digest_mix") or {}).get("emerging_max")
             if c["emerging"] and cap is not None and sum(r["emerging"] for r in results) >= cap:

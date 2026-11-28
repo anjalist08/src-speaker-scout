@@ -105,3 +105,13 @@ def test_visibility_tiers():
     assert visibility_tier(False, 800, 0, "early") == "established"
     assert visibility_tier(False, 3, 1, "early") == "emerging"
     assert visibility_tier(None, None, 0, "unknown") == "emerging"
+
+
+def test_newest_year_spots_old_pages():
+    from scout.pipeline import newest_year
+    old = [{"claim": "Full Professor", "quote": "He was promoted to a Full Professor in 1983"},
+           {"claim": "Lab director", "quote": "Director of the Laboratory since 1984", "year": 1984}]
+    assert newest_year(old, 2026) == 1984
+    assert newest_year([{"claim": "Professor", "quote": "joined in 2019"}] + old, 2026) == 2019
+    assert newest_year([{"claim": "Professor", "quote": "no dates here"}], 2026) is None
+    assert newest_year([{"claim": "x", "quote": "by 2050 we hope"}], 2026) is None  # future years ignored

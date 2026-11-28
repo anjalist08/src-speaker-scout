@@ -397,6 +397,32 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
   questions with the measured answers, and a 1-minute demo script.
 - **Tests:** 45 pass (new: a forced extra run does not overwrite the day's digest).
 
+### 29. Run 5 succeeded; three problems found in its digest and fixed
+- **Result:** run 5 succeeded (https://github.com/anjalist08/src-speaker-scout/actions/runs/46126095803):
+  54 leads, 14 pages, **5 candidates**, 366 s, $0.03 Hopscotch + $0.62 OpenAI. **The new commit step worked on a
+  real race:** PR #26 was merged into main while the run was going, and the run still committed its digest, seen
+  list and ledger (ledger merged: Hopscotch $0.75, OpenAI $3.07 on main). Run 4's recovered record was kept.
+- **Journeys work:** the 5 people came from the journey searches: a culinologist trained in food science and at a
+  culinary school, a sport psychology professor who was a US national team athlete, a former Olympian who headed the
+  USOC physiology department, a chef turned food scientist in Argentina, and a mathematician (University Professor
+  at Rice). Locations: 3 out of state, 1 out of country, 1 unknown; tiers: 1 emerging, 3 established, 1 well-known.
+- **[AI error] The career-path table was empty.** Session 1's journeys change (entry 24) deleted `pathway_targets`
+  from `config/goals.yaml` together with the old `lenses`. Since then the "fills a gap" points, the gap search query
+  and the coverage table were silently off. No test caught it because the tests read the same config. **Fix:**
+  restored the targets; new `tests/test_config.py` checks every key the pipeline relies on.
+- **The Conversation still gave only A-names** (Arduino, Lambert, Dregan, Lourenço Dias, Menon, Perkins). The
+  shuffle cannot help: the page itself lists about 60 authors alphabetically, so page 1 has only A-names. **Fix:**
+  `pages: 10` in `sources.yaml`; each harvest reads a different page (`?page=N`, checked live: page 3 starts at C,
+  page 9 at N, page 12 is empty).
+- **An out-of-date page:** one candidate came from a 1986 hall-of-fame page; the newest year in the checked facts was
+  1984. "Quote found" never meant "current", and this is the clearest case. **Decision:** `max_page_age_years: 15`;
+  if every year mentioned in a person's checked facts is older than that, they are left out and listed in the run
+  notes ("check they are still active"). Pages with no years are kept, so this cannot hide people with undated bios.
+- README updated for the new features (journeys x fields, tiers, location, mix rules), the new failures, a thin-pages
+  tradeoff, a privacy note on the poster screenshot, and two new limits (directories without profile links; rules vs
+  model in E3).
+- **Tests:** 50 pass (new: config keys, career-path targets, paged directories, out-of-date pages).
+
 ## Next steps
 1. Second real run with the fixes (expect real candidates in the digest).
 2. Run E1, judge-alone, E3, E4, E5, E6, E8, then E2 (most expensive), and write `eval/results/summary.md`.
