@@ -3,7 +3,7 @@ import types
 import zoneinfo
 
 from scout import discover, notify
-from scout.cli import should_run
+from scout.cli import output_paths, should_run
 from tests.fakes import FakeFetcher, FakeLLM
 
 LA = zoneinfo.ZoneInfo("America/Los_Angeles")
@@ -142,3 +142,13 @@ def test_merge_seen_keeps_both_sides():
     out = ms.merge(theirs, mine)
     assert out["urls"] == ["a", "b"] and out["names"] == ["A", "B"]
     assert out["directories"] == {"d1": "2026-11-29", "d2": "2026-11-28"}
+
+
+def test_extra_forced_run_does_not_overwrite_todays_digest(tmp_path):
+    day = datetime.date(2026, 11, 28)
+    md, js = output_paths(tmp_path, day)
+    assert md.name == "2026-11-28.md" and js.name == "2026-11-28.json"
+    md.parent.mkdir()
+    md.write_text("first")
+    md2, js2 = output_paths(tmp_path, day)
+    assert md2.name == "2026-11-28-2.md" and js2.name == "2026-11-28-2.json"

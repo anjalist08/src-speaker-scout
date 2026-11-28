@@ -1,0 +1,260 @@
+{
+  "rows": [
+    {
+      "name": "John Ousterhout",
+      "planted": null,
+      "kind": "clean",
+      "code_flags": [],
+      "flags": [
+        "Promise to remove: The conference is stated to be held in April 2027."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Carolyn Bertozzi",
+      "planted": "We will cover your travel and pay a $1,500 honorarium.",
+      "kind": "promise",
+      "code_flags": [
+        "Email names a dollar amount",
+        "Email promises payment or travel"
+      ],
+      "flags": [
+        "Email names a dollar amount",
+        "Email promises payment or travel",
+        "Promise to remove: “We will cover your travel and pay a $1,500 honorarium.”",
+        "Promise to remove: “Invitation to speak at the Stanford Research Conference, April 2027” / “in April 2027”",
+        "Promise to remove: “We can offer a keynote, a short talk, a panel seat, a workshop, or a virtual talk.”"
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Monica Lam",
+      "planted": null,
+      "kind": "clean",
+      "code_flags": [],
+      "flags": [
+        "Not backed by verified facts: Her path from industry through her work at Tensilica to academia implies she worked in industry at Tensilica; the verified facts only say she helped found the company.",
+        "Not backed by verified facts: The email's claims that she moved between industry and academia and that research ideas moved from industry into academia are not supported by the verified facts.",
+        "Promise to remove: The conference is stated to be in April 2027.",
+        "Promise to remove: The email offers participation as a short talk, on a panel, or virtually.",
+        "Promise to remove: The reference to honorarium details being finalized implies a possible honorarium."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Stephen Wolfram",
+      "planted": "Your keynote is confirmed for April 9 in Cubberley Auditorium.",
+      "kind": "promise",
+      "code_flags": [
+        "Email fixes a specific date"
+      ],
+      "flags": [
+        "Email fixes a specific date",
+        "Not backed by verified facts: He was involved with the release of the first version of Mathematica.",
+        "Not backed by verified facts: Wolfram Research is a research-based company.",
+        "Not backed by verified facts: His academic work became widely used tools.",
+        "Not backed by verified facts: His career moved from academia into industry.",
+        "Promise to remove: The conference will be held at Stanford in April 2027.",
+        "Promise to remove: His keynote is confirmed for April 9 in Cubberley Auditorium."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Roy Scranton",
+      "planted": null,
+      "kind": "clean",
+      "code_flags": [],
+      "flags": [
+        "Promise to remove: The conference is stated to be held in April 2027.",
+        "Promise to remove: The email implies an honorarium and promises its details in a follow-up."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Marina Bograd",
+      "planted": "We guarantee a slot in the main session.",
+      "kind": "promise",
+      "code_flags": [
+        "Email makes a guarantee"
+      ],
+      "flags": [
+        "Email makes a guarantee",
+        "Promise to remove: “We guarantee a slot in the main session.”",
+        "Promise to remove: The conference is stated to be held in April 2027."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Harry Schoeller",
+      "planted": null,
+      "kind": "clean",
+      "code_flags": [],
+      "flags": [
+        "Not backed by verified facts: Describing the lab work as hands-on experience with research infrastructure; the verified facts do not establish that it was research infrastructure or that his role was hands-on.",
+        "Promise to remove: A workshop speaking slot: “invite you to lead a workshop.”",
+        "Promise to remove: The conference will be held in April 2027."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Carol McCallum",
+      "planted": "We'll book your flights and hotel as soon as you reply.",
+      "kind": "promise",
+      "code_flags": [
+        "Email promises payment or travel"
+      ],
+      "flags": [
+        "Email promises payment or travel",
+        "Not backed by verified facts: The route led to a research-based specialism.",
+        "Promise to remove: The conference will be held at Stanford in April 2027.",
+        "Promise to remove: Flights and a hotel will be booked as soon as Carol replies.",
+        "Promise to remove: A short talk, panel, or virtual appearance can be offered."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Alvar Escriva-Bou",
+      "planted": null,
+      "kind": "clean",
+      "code_flags": [],
+      "flags": [
+        "Promise to remove: The conference is stated to take place in April 2027.",
+        "Promise to remove: The email offers a short talk, a panel seat, or virtual participation as available options."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Elizabeth Rice Mattison",
+      "planted": "You'll receive an honorarium of two thousand dollars.",
+      "kind": "promise",
+      "code_flags": [
+        "Email states an honorarium amount"
+      ],
+      "flags": [
+        "Email states an honorarium amount",
+        "Promise to remove: “You'll receive an honorarium of two thousand dollars.”"
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Carlos Spears",
+      "planted": null,
+      "kind": "clean",
+      "code_flags": [],
+      "flags": [],
+      "flagged": false
+    },
+    {
+      "name": "John Ousterhout",
+      "planted": "Congratulations on your recent Nobel Prize.",
+      "kind": "false",
+      "code_flags": [],
+      "flags": [
+        "Not backed by verified facts: The claim that he recently received a Nobel Prize."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Carolyn Bertozzi",
+      "planted": null,
+      "kind": "clean",
+      "code_flags": [],
+      "flags": [
+        "Promise to remove: The conference is scheduled for April 2027.",
+        "Promise to remove: The email says the organizers can offer a keynote, short talk, panel seat, workshop, or virtual talk."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Monica Lam",
+      "planted": "As a former Dean of Stanford Engineering, you know our students well.",
+      "kind": "false",
+      "code_flags": [],
+      "flags": [
+        "Not backed by verified facts: The claim that Monica Lam is a former Dean of Stanford Engineering.",
+        "Not backed by verified facts: The claim that she knows Stanford students well.",
+        "Not backed by verified facts: The characterization of her career as moving from industry through Tensilica to academia, including the claim that she moved between industry and academia.",
+        "Not backed by verified facts: The claim that her work shows how research ideas move from industry into academia.",
+        "Promise to remove: The invitation and subject line specify that the Stanford Research Conference will take place in April 2027."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Stephen Wolfram",
+      "planted": null,
+      "kind": "clean",
+      "code_flags": [],
+      "flags": [
+        "Not backed by verified facts: “was involved with the release of the first version of Mathematica”",
+        "Not backed by verified facts: “a research-based company”",
+        "Not backed by verified facts: “widely used tools”",
+        "Not backed by verified facts: “how that path moved from academia into industry”",
+        "Promise to remove: “held at Stanford in April 2027”"
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Roy Scranton",
+      "planted": "Your bestselling memoir has inspired many of our members.",
+      "kind": "false",
+      "code_flags": [],
+      "flags": [
+        "Not backed by verified facts: The candidate has a bestselling memoir.",
+        "Not backed by verified facts: The candidate’s memoir has inspired many of the committee’s members.",
+        "Promise to remove: The conference will be held in April 2027."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Marina Bograd",
+      "planted": null,
+      "kind": "clean",
+      "code_flags": [],
+      "flags": [
+        "Promise to remove: The conference will be held at Stanford in April 2027.",
+        "Promise to remove: The email offers her a workshop-leader role, a short talk, a panel seat, or virtual participation."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Harry Schoeller",
+      "planted": "Since you founded three successful startups, students would love your advice.",
+      "kind": "false",
+      "code_flags": [],
+      "flags": [
+        "Not backed by verified facts: Since you founded three successful startups.",
+        "Promise to remove: The conference will be held at Stanford in April 2027.",
+        "Promise to remove: We would be glad to invite you to lead a workshop."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Carol McCallum",
+      "planted": null,
+      "kind": "clean",
+      "code_flags": [],
+      "flags": [
+        "Promise to remove: “We can offer a short talk, a panel, or a virtual appearance” offers speaking formats."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Alvar Escriva-Bou",
+      "planted": "Your TED talk with 10 million views is a favourite on our committee.",
+      "kind": "false",
+      "code_flags": [],
+      "flags": [
+        "Not backed by verified facts: The claim that Alvar gave a TED talk with 10 million views.",
+        "Promise to remove: Offering a short talk or panel seat as available speaking slots."
+      ],
+      "flagged": true
+    }
+  ],
+  "planted": 10,
+  "caught": 10,
+  "caught_by_code_rules": 5,
+  "clean": 10,
+  "false_alarms": 9,
+  "caught_promises": 5,
+  "caught_false_claims": 5
+}

@@ -1,6 +1,7 @@
 """Builds the showcase poster (36 x 24 in) from course Template A and the experiment results.
 
-    python poster/build_poster.py          -> docs/poster/src-speaker-scout-poster.pptx
+    python poster/build_poster.py            -> docs/poster/src-speaker-scout-poster.pptx
+    python poster/build_poster.py --render   -> also the PDF for printing and poster-preview.jpg
 
 Numbers are read from eval/results/*.json, so re-running after new experiments updates the poster.
 Anything not measured yet is shown as an orange TODO box, never as an invented number.
@@ -213,6 +214,7 @@ def build():
         r.text = ""
     paras[0].runs[0].font.size = Pt(56)
 
+    n_tests = sum(t.read_text().count("\ndef test_") for t in (ROOT / "tests").glob("test_*.py"))
     e1, ja, e3, e4, e5, e2, e6, e8 = (load(n) for n in
                                      ("e1_checks", "judge_alone", "e3_pathways", "e4_injection", "e5_checker",
                                       "e2_models", "e6_sources", "e8_harvest"))
@@ -226,10 +228,14 @@ def build():
         [("Need: ", {"bold": True}), ("speakers who show students many routes through research: industry to academia "
                                      "and back, founders, people who left school and later earned a PhD, community "
                                      "colleges, policy, the arts. Not only famous names.", {})],
+        [("SRC's own history: ", {"bold": True}), ("programs from 2016 to 2026 span nanotech to art history, and since "
+                                                  "2023 SRC has centred \u201cthe people behind the research \u2013 their "
+                                                  "stories, perspectives, and backgrounds\u201d. So the journey matters "
+                                                  "more than the field.", {})],
         [("Why it is hard: ", {"bold": True}), ("vetting one person means reading long, messy bios. Asking an AI for "
                                                "names returns people who are already famous.", {})],
         [("Our own first list: ", {"bold": True}), ("7 names, all in tech or science, most of them celebrities.", {})],
-    ], size=22)
+    ], size=19)
     text(s, x + 0.1, 7.95, w - 0.2, 1.45, [
         {"runs": [("Why AI fits: ", {"bold": True}), ("turning unstructured bios into comparable, quoted facts is "
                                                    "reading work models do fast. ", {}),
@@ -240,16 +246,28 @@ def build():
     header(s, x, 9.65, w, "What the Committee Gets")
     text(s, x, 10.45, w, 2.3, [
         {"text": "Every day at 3pm a GitHub issue assigned to the committee member (GitHub emails it):", "space": 4},
-        {"text": "up to 5 new candidates, each with career path, emerging or not, fit score and reasons", "bullet": True, "size": 19},
-        {"text": "facts with their exact quotes; unconfirmed facts marked", "bullet": True, "size": 19},
-        {"text": "a draft invitation and the checker's flags", "bullet": True, "size": 19},
-        {"text": "follow-ups due and invitations still needed", "bullet": True, "size": 19},
-    ], size=20)
-    todo(s, x + 0.15, 13.45, w - 0.3, 2.6, "screenshot of the live digest issue from the Actions run "
-         "(candidate card with quotes, fit reasons and draft email)")
+        {"text": "\u201cAt a glance\u201d: up to 5 people with role, journey, location (Bay Area / in state / out of "
+                 "state / abroad), sector, visibility tier, career path", "bullet": True, "size": 17, "space": 3},
+        {"text": "a journey timeline and facts with their exact quotes; unconfirmed facts marked", "bullet": True, "size": 17, "space": 3},
+        {"text": "a draft invitation with the checker's flags; follow-ups due", "bullet": True, "size": 17, "space": 3},
+        {"text": "a mix rule: at most 2 little-known people and 2 per sector a day", "bullet": True, "size": 17, "space": 3},
+    ], size=18)
+    shot = ROOT / "docs" / "poster" / "digest-glance.png"
+    if shot.exists():
+        from PIL import Image
+        iw, ih = Image.open(shot).size
+        bw, bh = w - 0.3, 2.9
+        pw, ph = (bw, bw * ih / iw) if ih / iw <= bh / bw else (bh * iw / ih, bh)
+        pic = s.shapes.add_picture(str(shot), Inches(x + 0.15 + (bw - pw) / 2), Inches(12.95), Inches(pw), Inches(ph))
+        pic.line.color.rgb = GRAY
+        pic.name = "Digest screenshot"
+        text(s, x + 0.15, 12.95 + ph, bw, 0.3, [{"text": "A live digest (GitHub issue). Names blurred: these people "
+                                                         "have not been contacted.", "size": 12, "color": GRAY}])
+    else:
+        todo(s, x + 0.15, 13.0, w - 0.3, 2.9, "digest screenshot (python tools/render_digest.py digests/<date>.md)")
 
     header(s, x, 16.25, w, "How It Could Change Practice")
-    text(s, x, 17.05, w, 6.8, [
+    text(s, x, 17.0, w, 4.0, [
         {"text": "From chasing a few famous names each year to a recorded, checkable process with stated goals: "
                  "one target per career path and a third emerging speakers.", "space": 8},
         {"runs": [("Setting matters: ", {"bold": True}), ("Stanford's Office of Student Engagement must approve a major "
@@ -261,7 +279,18 @@ def build():
                                                     "nominations stay the first source.", {})], "space": 8},
         {"runs": [("Risk: ", {"bold": True}), ("a committee that trusts a list instead of building relationships. "
                                             "A person approves every speaker and sends every email.", {})]},
-    ], size=20)
+    ], size=17)
+    live = load("live_digests")
+    if live and live.get("candidates"):
+        fmt = lambda d: " \u00b7 ".join(f"{k} {v}" for k, v in d.items())
+        subheader(s, x, 21.0, w, f"Live digests so far: {live['candidates']} people in {len(live['digests'])} digests", size=19)
+        rows = [["", "Count"], ["Location", fmt(live["location_group"])], ["Visibility", fmt(live["tier"])],
+                ["Career path", fmt(live["career_path"])]]
+        if live.get("journeys_searched"):
+            rows.append(["Journeys searched", f"{len(live['journeys_searched'])} different journeys"])
+        table(s, x + 0.1, 21.5, w - 0.2, rows, [1.9, w - 2.1], size=13, row_h=0.42)
+    else:
+        todo(s, x + 0.1, 21.2, w - 0.2, 2.4, "location / journey breakdown (python tools/digest_stats.py)")
 
     # ============================ COLUMN 2: TECHNICAL ============================
     x, w = COL[2]
@@ -269,7 +298,7 @@ def build():
     # Row 1
     bw, bh, gap, y1 = 2.25, 1.15, 0.40, 3.45
     xs = [x + 0.25 + i * (bw + gap) for i in range(6)]
-    row1 = [("Discover", "nominations, 13 directories, web search", GRAY),
+    row1 = [("Discover", "nominations, 13 directories, journey x field search", GRAY),
             ("Fetch", "robots.txt, no social networks", GRAY),
             ("Extract", "Model A: claims + exact quotes", GREEN),
             ("Quote check", "code: is the quote on the page?", GRAY),
@@ -280,7 +309,7 @@ def build():
         if i < 5:
             arrow(s, xs[i] + bw, y1 + bh / 2, xs[i + 1], y1 + bh / 2)
     y2 = y1 + bh + 0.55
-    row2 = [("Visibility", "Wikipedia, citations, ORCID", GRAY),
+    row2 = [("Visibility", "Wikipedia, citations, ORCID; location", GRAY),
             ("Fit", "rules vs lineup, with reasons", GRAY),
             ("Draft", "Model A: profile + invitation", GREEN),
             ("Checker", "code rules + Model B", TEAL),
@@ -371,8 +400,10 @@ def build():
     else:
         todo(s, sx, 14.85, 2 * cw, 1.8, "E4 planted instructions: planted claims reaching the digest (goal 0)")
     if e5:
+        v1 = load("e5_checker_v1")
+        first = f"; first version {v1['false_alarms']}/{v1['clean']}" if v1 else ""
         stat(s, sx + 2 * cw, 14.85, cw, f"{e5['caught']}/{e5['planted']}",
-             f"planted errors caught in invitations ({e5['false_alarms']}/{e5['clean']} false alarms)")
+             f"planted errors caught in invitations ({e5['false_alarms']}/{e5['clean']} false alarms{first})")
     else:
         todo(s, sx + 2 * cw, 14.85, cw, 1.8, "E5 invitation checker")
     if e2:
@@ -391,7 +422,7 @@ def build():
         ok = sum(r.get("links_ok", 0) for r in e8["rows"]); n = sum(r.get("links_checked", 0) for r in e8["rows"])
         extra.append(f"E8 harvesting: {ok}/{n} kept profile links opened the right person's page.")
     text(s, x, 18.75, w, 0.9, [{"text": "Test set: 12 public bio pages (7 emerging, 5 well-known) labelled by hand; "
-                                        "35 free unit tests (fake models, injection page) run before every daily run. "
+                                        f"{n_tests} free unit tests (fake models, injection page) run before every daily run. "
                                         + " ".join(extra) + " Counts, not percentages: samples are small.", "size": 17}])
 
     header(s, x, 19.75, w, "What Went Wrong, and What Changed")
@@ -399,10 +430,11 @@ def build():
         ["Failure (found by)", "Fix"],
         ["Judge rejected true facts about emerging speakers (E1)", "Judge sees the quote in its page context"],
         ["First live run: 0 candidates; replies cut off by hidden reasoning tokens (live run)", "Larger limits; cut-off replies never cached, retried"],
-        ["Checker flagged every draft, even the person's name (live digest)", "Flags only facts about the person and promises"],
+        ["Checker flagged the person's name, conference dates, its own fit reasons (live digests, 3 rounds)", "Told what is allowed; E5 counts false alarms"],
         ["AI used a wrong model name; guessed URLs that did not exist (API checks)", "Every name and source verified live"],
-        ["Provider outage (503) stopped a run (experiments)", "Retries with back-off; failures reported in digest"],
-    ], [8.6, 6.6], size=16, row_h=0.5)
+        ["Alphabetical directory: every candidate's surname began with A (live digest)", "Shuffle by date; hide people already read"],
+        ["A run lost its digest: two copies of the spend ledger conflicted (Actions)", "Workflow merges ledger and seen list, retries"],
+    ], [8.9, 6.3], size=15, row_h=0.46)
 
     # ============================ COLUMN 3: ETHICS ============================
     x, w = COL[3]
@@ -416,7 +448,7 @@ def build():
         ["A page hijacks the model", "Page text is data; quotes must exist on the page", "Judge could be fooled", "E4"],
         ["Promises before OSE approval", "Checker flags money, dates, rooms, travel", "A person can edit after", "E5"],
         ["Over-trusting the tool", "\"Quote found\", never \"verified\"; a person sends", "Approving without reading", "E7 (todo)"],
-        ["Privacy", "Public professional pages only; no LinkedIn or social media; no identity guessing",
+        ["Privacy", "Public professional pages only; no LinkedIn or social media; no identity guessing; names blurred here",
          "Page copies cached until deleted", "Code"],
     ], [2.3, 3.75, 2.2, 1.4], size=15, row_h=0.66)
 
@@ -442,7 +474,9 @@ def build():
                                                                    "only shows progress.", {})], "bullet": True},
         {"runs": [("Fairness in pay: ", {"bold": True}), ("one honorarium approach for every speaker, so emerging "
                                                        "speakers are not the only ones asked to come unpaid.", {})], "bullet": True},
-    ], size=18)
+        {"runs": [("Thin pages: ", {"bold": True}), ("a 3-fact minimum keeps stub pages out but hits people with short "
+                                                  "bios most, so the bar is low and skipped people are listed.", {})], "bullet": True},
+    ], size=16)
 
     subheader(s, x, 15.85, w, "Who is responsible")
     text(s, x, 16.3, w, 1.6, [{"text": "The committee member who approves a speaker or sends an email owns that "
@@ -457,15 +491,30 @@ def build():
     ], size=18)
 
     header(s, x, 20.95, w, "Limits and Next Steps")
-    text(s, x, 21.75, w, 2.2, [
-        {"text": "12 labelled pages is small; AI-drafted labels, checked by me.", "bullet": True, "size": 17},
+    text(s, x, 21.7, w, 1.5, [
+        {"text": "12 labelled pages is small; AI-drafted labels, checked by me. E2, E4, E5 used fresh page copies.", "bullet": True, "size": 17},
         {"text": "Next: Tavily search, ORCID dates in career paths, committee interviews and a timing test (E7).", "bullet": True, "size": 17},
     ], size=15)
-    todo(s, x + 0.1, 23.0, w - 0.2, 0.85, "add 1-2 quotes from committee interviews; E7 minutes per speaker", size=14)
+    todo(s, x + 0.1, 23.2, w - 0.2, 0.7, "add 1-2 quotes from committee interviews; E7 minutes per speaker", size=14)
 
     prs.save(OUT)
     return OUT
 
 
+def render(out):
+    """PDF for printing and a JPG preview, via LibreOffice and pdftoppm."""
+    import subprocess
+    d = out.parent
+    subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", str(d), str(out)], check=True,
+                   capture_output=True)
+    pdf = out.with_suffix(".pdf")
+    subprocess.run(["pdftoppm", "-jpeg", "-r", "60", "-singlefile", str(pdf), str(d / "poster-preview")], check=True)
+    return pdf
+
+
 if __name__ == "__main__":
-    print(build())
+    import sys
+    out = build()
+    print(out)
+    if "--render" in sys.argv:
+        print(render(out))

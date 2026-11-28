@@ -373,6 +373,30 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
 - **Tests:** 44 pass (new: thin pages left out and marked seen; harvester hides seen links and shuffles by seed;
   seen-list merge).
 
+### 28. Same-day runs no longer overwrite; digest screenshots and live counts for the poster
+- **Roadblock:** a forced run on the same day writes the same `digests/<date>.md` and `runs/<date>.json`, so run 5
+  (triggered at 00:30 Pacific on Nov 28 to get a digest with journey timelines) would replace run 4's recovered
+  record. **Decision:** a forced extra run now writes `<date>-2.md` / `<date>-2.json` (and -3, ...); the scheduled
+  once-a-day rule is unchanged. The recovered record is renamed `digests/2026-11-28-run4-issue21.md`. Run summaries
+  now also keep each person's tier, sector, location group and the journey that found them.
+- **Triggered Actions run 5** (https://github.com/anjalist08/src-speaker-scout/actions/runs/46126095803) on the merged
+  fixes: the first live digest with journeys x fields, journey timelines, shuffled directories and the 3-fact minimum.
+- `tools/render_digest.py`: renders a digest as a GitHub-style page and screenshots "At a glance" and the first
+  person's card with Playwright. **Decision: candidate names, bio links and salutations are blurred by default.**
+  These people have not been contacted and have not agreed to appear on a public poster; the plan already keeps
+  digests and issues out of the public copy of the repo. Caveat: job titles (and nicknames inside quotes on the card)
+  can still identify someone, so the poster uses only the glance list, and the choice is left to the owner.
+- `tools/digest_stats.py` counts location group, tier, career path and source over all committed digests
+  (`eval/results/live_digests.json`; no names) for the poster's "Live digests so far" table.
+- **Poster builder:** SRC history line in The Problem (2016-2026 programs; since 2023 "the people behind the
+  research"), new "What the committee gets" bullets (glance list, journey timeline, mix rules), the digest screenshot,
+  the live-digest table, an updated failures table (checker over-flagging in 3 rounds, alphabetical directory, lost
+  run), a "thin pages" tradeoff, test count read from the tests, E5 shows the first checker's false alarms next to
+  the new ones, and `--render` exports the PDF and preview with LibreOffice.
+- `docs/walkthrough.md` rewritten for the TA meeting: new files, mix rules, tiers, location, journeys, likely
+  questions with the measured answers, and a 1-minute demo script.
+- **Tests:** 45 pass (new: a forced extra run does not overwrite the day's digest).
+
 ## Next steps
 1. Second real run with the fixes (expect real candidates in the digest).
 2. Run E1, judge-alone, E3, E4, E5, E6, E8, then E2 (most expensive), and write `eval/results/summary.md`.
