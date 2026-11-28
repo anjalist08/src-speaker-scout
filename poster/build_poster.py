@@ -254,6 +254,7 @@ def build():
     paras[0].runs[0].font.size = Pt(56)
 
     n_tests = sum(t.read_text().count("\ndef test_") for t in (ROOT / "tests").glob("test_*.py"))
+    e7 = load("e7_timing")
     e1, ja, e3, e4, e5, e2, e6, e8 = (load(n) for n in
                                      ("e1_checks", "judge_alone", "e3_pathways", "e4_injection", "e5_checker",
                                       "e2_models", "e6_sources", "e8_harvest"))
@@ -294,7 +295,8 @@ def build():
                  "emailed. It lists up to 5 new people:", "space": 3},
         {"text": "an “At a glance” line each: role, journey, location, sector, visibility, career path",
          "bullet": True, "size": SMALL - 1, "space": 2},
-        {"text": "details: a journey timeline, facts with the exact quote behind each, fit reasons",
+        {"text": "details: a journey timeline, facts with the exact quote behind each (checked by code and by a "
+                 "\u201cjudge\u201d, a second AI from another company), fit reasons",
          "bullet": True, "size": SMALL - 1, "space": 2},
         {"text": "a draft invitation, with any flags from the checker", "bullet": True, "size": SMALL - 1, "space": 2},
     ], size=SMALL)
@@ -305,10 +307,10 @@ def build():
         iw, ih = Image.open(shot).size
         pw = w - 0.2
         ph = pw * ih / iw
-        pic = s.shapes.add_picture(str(shot), Inches(x + 0.1), Inches(12.45), Inches(pw), Inches(ph))
+        pic = s.shapes.add_picture(str(shot), Inches(x + 0.1), Inches(12.85), Inches(pw), Inches(ph))
         pic.line.color.rgb = GRAY
         pic.name = "Digest screenshot"
-        y_cap = 12.47 + ph
+        y_cap = 12.87 + ph
     cap = [{"runs": [("How to read it: ", {"bold": True}),
                      ("name and role; the career journey in italics; then location · sector · visibility "
                       "· career path. Names are replaced with [Person A]...: these people have not been contacted.",
@@ -324,16 +326,7 @@ def build():
                     "size": CAPTION, "color": GRAY})
     text(s, x + 0.05, y_cap, w - 0.1, 1.0, cap)
 
-    terms = [("Digest", "the daily list of suggested speakers, posted as a GitHub issue."),
-             ("Journey", "how a career moved, e.g. lab → startup → professor."),
-             ("Quote check", "plain code confirms each fact's quote is really on the person's own page."),
-             ("Judge", "a second AI, from another company, confirms the quote supports the fact."),
-             ("Visibility", "well-known (Wikipedia page), established (track record), emerging (little public record).")]
-    tb = [{"text": "Key Terms", "bold": True, "size": 17, "color": RED, "space": 3}]
-    tb += [{"runs": [(f"{k}: ", {"bold": True}), (v, {})], "size": 15, "space": 2} for k, v in terms]
-    text(s, x + 0.1, y_cap + 1.02, w - 0.2, 2.45, tb, fill=TINT, anchor=MSO_ANCHOR.MIDDLE, name="Key terms")
-
-    y_ch = y_cap + 3.62
+    y_ch = y_cap + 1.08
     header(s, x, y_ch, w, "Impact")
     text(s, x, y_ch + 0.78, w, 23.95 - y_ch - 0.78, [
         {"runs": [("From ", {}), ("chasing a few famous names", {"bold": True}),
@@ -344,8 +337,13 @@ def build():
         {"runs": [("Setting: ", {"bold": True}), ("Stanford's Office of Student Engagement (OSE) approves events first, "
                                                 "so drafts never promise money, dates, rooms or travel.", {})], "space": 4},
         {"runs": [("Risk: ", {"bold": True}), ("trusting a list over relationships, so nominations stay the first "
-                                             "source and a person sends every email.", {})]},
-    ], size=18)
+                                             "source and a person sends every email.", {})], "space": 4},
+        {"runs": [("So far: ", {"bold": True, "color": RED}),
+                  (f"vetting took {e7['minutes_per_person_by_hand']:g} min per speaker by hand vs "
+                   f"{e7['minutes_per_person_with_digest']:g} with the digest (E7)" if e7 else "", {}),
+                  (f"; {len(live['digests'])} live digests suggested {live['candidates']} people, "
+                   f"{live['tier'].get('established', 0)} of them established but not famous." if live and live.get("candidates") else ".", {})]},
+    ], size=20)
 
     # ============================ COLUMN 2: TECHNICAL ============================
     x, w = COL[2]
@@ -422,7 +420,7 @@ def build():
         mx = gx[1] + i * (mw + 0.12)
         line(s, gx[1] + gw[1] / 2, cy + hub_h, mx + mw / 2, my)
         card(s, mx, my, mw, mh, t, sub, fill, ink, title_size=13, sub_size=11)
-    card(s, gx[2], cy, gw[2], h2, "OpenAI API", "GPT-6 Luna web search finds bio pages (hard budget stop)", TINT, INK, border=GRAY)
+    card(s, gx[2], cy, gw[2], h2, "OpenAI API", "GPT-6 Luna web search finds bio pages for each journey x field search", TINT, INK, border=GRAY)
     card(s, gx[2], cy + h2 + 0.14, gw[2], h2, "Wikipedia \u00b7 Semantic Scholar \u00b7 ORCID",
          "visibility tier, citation counts, job timelines", TINT, INK, title_size=13, border=GRAY)
     card(s, gx[3], cy, gw[3], h2, "Python", "httpx, trafilatura, rapidfuzz: fetch pages, pull text, match quotes; "
@@ -525,15 +523,33 @@ def build():
     table(s, x + 7.1, 14.35, w - 7.2, rows, [1.85, 3.25, 3.5], size=12, row_h=0.46)
 
     header(s, x, 19.4, w, "Lessons Learned")
-    table(s, x + 0.15, 20.2, w - 0.3, [
-        ["Failure (how we found it)", "Fix"],
-        ["The judge rejected true facts about emerging speakers (E1)", "Judge sees the quote in its page context"],
-        ["First live run found 0 people: AI replies cut off by hidden reasoning (live run)", "Larger limits; cut-off replies never reused"],
-        ["Checker flagged names, the conference's own dates, its own reasons (live digests, 3 rounds)", "Told what is allowed; E5 counts false alarms"],
-        ["AI used a wrong model name and guessed web addresses that did not exist (setup)", "Every name and source checked live"],
-        ["Alphabetical directories: every candidate's surname began with A (live digest)", "Shuffle links by date; read other pages"],
-        ["A run lost its digest: two copies of the spend ledger conflicted (GitHub Actions)", "Workflow merges the two copies"],
-    ], [9.4, 5.8], size=15, row_h=0.5)
+    lessons = [
+        ("The judge rejected true facts about emerging speakers", "E1", "Judge sees the quote in its page context"),
+        ("First live run found 0 people: AI replies cut off by hidden reasoning", "live run",
+         "Larger limits; cut-off replies never reused"),
+        ("Checker flagged names, the conference's own dates and its own reasons", "live digests, 3 rounds",
+         "Told what is allowed; E5 counts false alarms"),
+        ("AI used a wrong model name and guessed web addresses that did not exist", "setup",
+         "Every name and source checked live"),
+        ("Alphabetical directories: every candidate's surname began with A", "live digest",
+         "Shuffle links by date; read other pages"),
+        ("A run lost its digest: two copies of the spend ledger conflicted", "GitHub Actions",
+         "Workflow merges the two copies"),
+    ]
+    PROB, FIX = RGBColor(0xF6, 0xE1, 0xE1), RGBColor(0xDF, 0xEE, 0xE9)
+    lw, gapx, gapy, y0 = (w - 0.3 - 2 * 0.15) / 3, 0.15, 0.14, 20.22
+    top_h, fix_h = 1.02, 0.7
+    for i, (prob, found, fix) in enumerate(lessons):
+        lx = x + 0.15 + (i % 3) * (lw + gapx)
+        ly = y0 + (i // 3) * (top_h + fix_h + 0.04 + gapy)
+        t = text(s, lx, ly, lw, top_h, [
+            {"runs": [("Problem: ", {"bold": True, "color": RED}), (prob, {})], "size": 16, "space": 2},
+            {"text": f"found by: {found}", "size": 13, "color": GRAY}], fill=PROB, anchor=MSO_ANCHOR.MIDDLE)
+        t.name = f"Lesson {i + 1}: problem"
+        f = text(s, lx, ly + top_h + 0.04, lw, fix_h, [
+            {"runs": [("Fix: ", {"bold": True, "color": GREEN}), (fix, {"bold": True})], "size": 15}],
+            fill=FIX, anchor=MSO_ANCHOR.MIDDLE)
+        f.name = f"Lesson {i + 1}: fix"
 
     # ============================ COLUMN 3: ETHICS ============================
     x, w = COL[3]
