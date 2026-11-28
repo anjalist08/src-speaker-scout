@@ -7,7 +7,7 @@ import yaml
 DEFAULT_MODELS = {
     # role: "provider:model". Providers: hopscotch, openai.
     "extract": "hopscotch:anthropic/claude-haiku-5-5",
-    "judge": "hopscotch:openai/gpt-6-luna",  # different vendor from the extractor
+    "judge": "hopscotch:openai-main/gpt-6-luna",  # different vendor from the extractor; slug checked on Hopscotch
     "writer": "hopscotch:anthropic/claude-haiku-5-5",
     "planner": "hopscotch:anthropic/claude-haiku-5-5",
 }
@@ -41,6 +41,8 @@ def load() -> dict:
         "goals": goals,
         "models": models,
         "search_backend": backend,
-        "budget": goals.get("budget", {"hopscotch": 20, "openai": 80}),
+        "budget": goals.get("budget", {"hopscotch": 20, "openai": 60}),
+        "daily_budget": goals.get("daily_budget", {"hopscotch": 3, "openai": 5}),
+        "already_spent": goals.get("already_spent", {}),
         "per_run": goals.get("per_run", {}),
     }
