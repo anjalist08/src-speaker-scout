@@ -1,0 +1,169 @@
+{
+  "date": "2026-11-28",
+  "pages_fetched": 16,
+  "candidates_considered": 25,
+  "seconds": 415.5,
+  "spend_run": {
+    "hopscotch": 0.0309,
+    "openai": 0.621
+  },
+  "spend_total": {
+    "hopscotch": 0.781925,
+    "openai": 3.68886
+  },
+  "search_backend": "openai",
+  "notes": [],
+  "candidates": [
+    {
+      "name": "Ross Daniel Venook",
+      "url": "https://bioengineering.stanford.edu/people/ross-venook",
+      "pathway": "Industry to academia",
+      "emerging": false,
+      "points": 7,
+      "verified": 9,
+      "partial": 0,
+      "dropped": 0,
+      "claims": 9,
+      "issues": 3,
+      "source": "directory",
+      "tier": "established",
+      "sector": "academia",
+      "location_group": "Bay Area",
+      "journey_searched": ""
+    },
+    {
+      "name": "Sooyoung Chung",
+      "url": "https://www.sinclairclarion.com/home/campus-life/2025/02/11/tartan-spotlight-dr-sooyoung-chung-a-passion-for-engagement",
+      "pathway": "Academia",
+      "emerging": false,
+      "points": 7,
+      "verified": 8,
+      "partial": 0,
+      "dropped": 0,
+      "claims": 8,
+      "issues": 2,
+      "source": "search",
+      "tier": "established",
+      "sector": "academia",
+      "location_group": "Unknown",
+      "journey_searched": "career path: Academia"
+    },
+    {
+      "name": "Darryl Holliday",
+      "url": "https://liveynrc.com/darryl-holliday",
+      "pathway": "Academia to industry",
+      "emerging": false,
+      "points": 7,
+      "verified": 7,
+      "partial": 0,
+      "dropped": 0,
+      "claims": 7,
+      "issues": 0,
+      "source": "search",
+      "tier": "established",
+      "sector": "industry",
+      "location_group": "Unknown",
+      "journey_searched": "chef or culinary professional who became a food or culinary scientist; field: chemistry"
+    },
+    {
+      "name": "Kathleen Boggs",
+      "url": "https://www.nasa.gov/general/iac-spotlight-dr-kathleen-boggs-forging-the-path-to-moon-mars-and-beyond-with-data",
+      "pathway": "Academia to industry",
+      "emerging": false,
+      "points": 7,
+      "verified": 8,
+      "partial": 1,
+      "dropped": 0,
+      "claims": 9,
+      "issues": 0,
+      "source": "search",
+      "tier": "established",
+      "sector": "government",
+      "location_group": "Out of state",
+      "journey_searched": "government or national-lab scientist (for example NIH, FDA, NASA, NOAA, a national laboratory); field: nanotechnology and materials science"
+    },
+    {
+      "name": "Arijit Patra",
+      "url": "https://research-careers.org/arijit-patra",
+      "pathway": "Academia to industry",
+      "emerging": false,
+      "points": 7,
+      "verified": 7,
+      "partial": 2,
+      "dropped": 0,
+      "claims": 9,
+      "issues": 2,
+      "source": "search",
+      "tier": "established",
+      "sector": "industry",
+      "location_group": "Unknown",
+      "journey_searched": "drug discovery or development scientist at a pharmaceutical or biotech company or in government; field: robotics and aerospace engineering"
+    }
+  ],
+  "skipped": [
+    {
+      "skip": "Alex Christopher Engel: only 2 checked fact(s) on their page (digest needs 3); open the page by hand if interested",
+      "url": "https://bioengineering.stanford.edu/people/alex-engel-0"
+    },
+    {
+      "skip": "Sarah Harrington Klass: only 0 checked fact(s) on their page (digest needs 3); open the page by hand if interested",
+      "url": "https://bioengineering.stanford.edu/people/sarah-harrington-klass"
+    },
+    {
+      "skip": "Rachel Harrison: page looks out of date (newest year in its checked facts: 2008); check they are still active before considering",
+      "url": "https://www.arapahoe.edu/blog/acc-faculty-spotlight-rachel-harrison"
+    },
+    {
+      "skip": "Kevin Mullins: page looks out of date (newest year in its checked facts: 2010); check they are still active before considering",
+      "url": "https://beta.coconino.edu/spotlight/faculty-spotlight-kevin-mullins"
+    },
+    {
+      "skip": "page could not be fetched or had almost no text",
+      "url": "https://static1.squarespace.com/static/68e0c20660f1ac5d78c03cf3/t/6ace419b56f0a556c17fba93/1791902107452/FilmED_Conference_Programme%2BGEECT%2Bwebsite.pdf"
+    },
+    {
+      "skip": "not a page about one person",
+      "url": "https://findlongevitymd.com/directory/the-miletic-center"
+    },
+    {
+      "skip": "Rupert Spies (academia): today's digest already has 2 people from academia; kept for a later digest",
+      "url": "https://business.cornell.edu/profiles/rs20"
+    },
+    {
+      "skip": "page could not be fetched or had almost no text",
+      "url": "https://foundry.lbl.gov/2023/12/11/kevin-yager-brookhaven-national-lab"
+    },
+    {
+      "skip": "Dongsheng Li: page looks out of date (newest year in its checked facts: 1998); check they are still active before considering",
+      "url": "https://www.pnnl.gov/people/dongsheng-li"
+    },
+    {
+      "skip": "page could not be fetched or had almost no text",
+      "url": "https://www.gc.cuny.edu/news/science-faculty-spotlight-matthew-sfeir"
+    },
+    {
+      "skip": "Craig A. Bridges: page looks out of date (newest year in its checked facts: 2007); check they are still active before considering",
+      "url": "https://www.ornl.gov/staff-profile/craig-bridges"
+    }
+  ],
+  "harvest": [
+    {
+      "name": "Stanford Bioengineering lecturers",
+      "url": "https://bioengineering.stanford.edu/people/lecturers",
+      "found": 3,
+      "dropped": 0
+    },
+    {
+      "name": "Sloan Research Fellows 2026",
+      "url": "https://sloan.org/fellowships/2026-Fellows",
+      "found": 0,
+      "dropped": 0
+    },
+    {
+      "name": "HHMI Hanna H. Gray Fellows",
+      "url": "https://www.hhmi.org/programs/hanna-h-gray-fellows",
+      "found": 0,
+      "dropped": 0
+    }
+  ]
+}
