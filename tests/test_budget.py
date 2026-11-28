@@ -104,3 +104,28 @@ def test_search_refused_at_stop(tmp_path):
     with pytest.raises(BudgetExceeded):
         OpenAISearch(llm).search("postdoc alumni spotlight")
     assert sent == []
+
+
+def test_reasoning_tokens_are_billed():
+    usage = types.SimpleNamespace(prompt_tokens=10, completion_tokens=5, total_tokens=173)
+    assert llm_mod.billed_tokens(usage) == (10, 163)
+    usage = types.SimpleNamespace(prompt_tokens=10, completion_tokens=50, total_tokens=None)
+    assert llm_mod.billed_tokens(usage) == (10, 50)
+
+
+def test_cut_off_reply_is_not_cached_and_retried_with_more_room(tmp_path):
+    llm, _ = make(tmp_path, {"openai": 60})
+    seen = []
+
+    def create(**kw):
+        seen.append(kw["max_tokens"])
+        cut = len(seen) == 1
+        msg = types.SimpleNamespace(content='{"ok": tr' if cut else '{"ok": true}')
+        usage = types.SimpleNamespace(prompt_tokens=10, completion_tokens=5, total_tokens=15)
+        return types.SimpleNamespace(choices=[types.SimpleNamespace(message=msg, finish_reason="length" if cut else "stop")],
+                                     usage=usage)
+
+    llm._clients["openai"] = types.SimpleNamespace(chat=types.SimpleNamespace(completions=types.SimpleNamespace(create=create)))
+    assert llm.json("x", "sys", "hi", max_tokens=100) == {"ok": True}
+    assert seen == [100, 200]
+    assert len(list((tmp_path / "data" / "cache").glob("*.json"))) == 1  # only the complete reply

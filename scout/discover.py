@@ -86,7 +86,7 @@ def plan_queries(llm, gaps, fields_have, n):
             'Return {"queries": ["..."]}.'
         )
         try:
-            data = llm.json("planner", PLANNER_SYSTEM, user, max_tokens=500)
+            data = llm.json("planner", PLANNER_SYSTEM, user, max_tokens=2000)
             queries += [str(q).strip() for q in data.get("queries") or [] if str(q).strip()]
         except Exception:
             pass
@@ -102,7 +102,7 @@ def harvest(llm, page, max_people=15):
         'Return {"people": [{"name": "", "profile_url": ""}]}, copying each URL exactly from the link list. '
         f"At most {max_people} people.\n\n<page_text>\n{page['text'][:12000]}\n</page_text>\n\n<links>\n{link_lines[:12000]}\n</links>"
     )
-    data = llm.json("planner", HARVEST_SYSTEM, user, max_tokens=1500)
+    data = llm.json("planner", HARVEST_SYSTEM, user, max_tokens=4000)
     real_links = {u for _, u in links}
     out, dropped = [], []
     for p in data.get("people") or []:

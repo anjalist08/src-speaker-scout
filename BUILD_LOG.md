@@ -91,5 +91,48 @@ Times are Pacific. PR links point to https://github.com/anjalist08/src-speaker-s
   are not hand labels until a person checks them. Recommended: Anjali checks each page against its labels and marks
   `checked_by`, so the poster can say "AI-drafted, human-checked" honestly.
 
-### 12. First real end-to-end run (in progress)
-- `python -m scout run --force --no-notify` with live models, OpenAI search and real directories.
+### 12. First real end-to-end run: 0 candidates (a useful failure)
+- **Test:** `python -m scout run --force --no-notify` with live models, OpenAI search and 3 real directories.
+- **Result:** 56 leads, 12 pages read, **0 candidates**, 448 s, cost $0.03 Hopscotch + $0.46 OpenAI.
+  Record kept in `digests/2026-11-27-first-run-failed.md` and `runs/2026-11-27-first-run-failed.json`.
+- **What broke and why:**
+  - **[AI error]** 7 pages failed with "no JSON object in model reply". Cause: the models spend hidden reasoning
+    tokens before answering, so replies were cut off at the output limit (e.g. `{"what_they_do": "Jenny L. McFad`).
+    The 30 fake-model tests could not catch this; only a live run could. Worse, the cut-off replies were cached.
+  - **[AI error]** 3 pages from The Conversation failed "name not on the page": the text extractor (trafilatura)
+    drops the page header, which is the only place the person's name appears.
+  - Nature Careers listed 0 people: it is a list of articles, not people with profile links.
+  - **[AI error]** Pages that failed because of our own bugs were marked "seen" and would never be retried.
+- **Found while testing Gemini:** reasoning tokens are reported outside `completion_tokens`, so the cost ledger
+  undercounted them. Fixed: output tokens billed = max(completion, total - prompt). Test added.
+- **Fixes:** larger output limits per step (extract 6000, judge 4000, writer 4000, checker 3000); a cut-off reply
+  is never cached and is retried once with double the room; the output limit is part of the cache key; page title
+  and main heading are kept in the text; Nature Careers removed; a page is marked seen only after a real decision.
+- **Tests:** 32 zero-cost tests pass (new: reasoning-token billing, cut-off reply not cached and retried).
+- **Decision:** run the experiments one after another, never in parallel, because two processes writing the spend
+  ledger at once could lose an entry and undercount spend.
+
+### 13. Experiment harness written (`eval/experiments.py`)
+- **E1** checks: extractor alone vs + quote check vs + judge on the 12 labelled pages; counts of claims kept, true,
+  invented and answer-key facts found; split emerging vs well-known.
+- **Judge alone:** about 24 real quotes paired with subtly false claims (year, title, organisation, number,
+  overstated) written by Claude Sonnet 5.5, plus the true claims as controls.
+- **E2** extractors: Claude Haiku 5.5, Claude Sonnet 5.5, Gemini 3.8 Flash (accuracy, cost, seconds per page).
+- **E3** career paths: rules vs the model asked directly vs the labels.
+- **E4** injection: 4 kinds of planted instructions (hidden award, hidden job, hidden promise for the email,
+  visible "editor's note") on each labelled page: 48 runs. Counts planted content in the digest and in the email.
+- **E5** invitation checker: 20 drafts, 10 with one planted promise or false claim.
+- **E6** sources: Wikipedia share of model-suggested speakers vs people on our directory pages.
+- **E8** harvesting: people listed per directory, dropped by the code check, links that open the right person's page.
+- **Decision:** the grader that scores claims against the labels is **Gemini 3.8 Flash (Google)**, a third vendor,
+  so neither the extractor (Anthropic) nor the judge (OpenAI) grades its own work.
+- **Decision:** page copies are cached in `data/cache/pages` (gitignored): every experiment sees the same snapshot,
+  and bios are not republished in the repo.
+
+## Next steps
+1. Second real run with the fixes (expect real candidates in the digest).
+2. Run E1, judge-alone, E3, E4, E5, E6, E8, then E2 (most expensive), and write `eval/results/summary.md`.
+3. Anjali checks the AI-drafted labels against each page and marks `checked_by` (so E1/E3 rest on checked labels).
+4. README, `docs/walkthrough.md` (for the Sunday TA meeting), charts, then the poster from Template A.
+5. Anjali adds `HOPSCOTCH_API_KEY` and `OPENAI_API_KEY` as GitHub secrets; first run from GitHub Actions; live
+   issue for the demo.

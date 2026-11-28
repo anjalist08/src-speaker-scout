@@ -21,7 +21,23 @@ def blocked(url: str) -> bool:
     return any(host == d or host.endswith("." + d) for d in BLOCKED_DOMAINS)
 
 
+def _heading(raw: str) -> str:
+    """The <title> and first <h1>: content extractors often drop them, but that is where the name usually is."""
+    parts = []
+    for tag in ("title", "h1"):
+        m = re.search(rf"(?is)<{tag}[^>]*>(.*?)</{tag}>", raw)
+        if m:
+            parts.append(html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m.group(1)))).strip())
+    return "\n".join(p for p in parts if p)
+
+
 def html_to_text(raw: str) -> str:
+    head = _heading(raw)
+    body = _body_text(raw)
+    return f"{head}\n{body}" if head and head not in body[:300] else body
+
+
+def _body_text(raw: str) -> str:
     try:
         import trafilatura
 

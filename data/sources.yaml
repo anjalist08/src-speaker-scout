@@ -9,9 +9,7 @@
 
 directories:
   # Career stories: people describing non-linear paths
-  - name: Nature Careers columns
-    url: https://www.nature.com/nature/articles?type=career-column
-    kind: career_stories
+  # (Nature Careers columns were tried on Nov 28 and removed: the page lists articles, not people with profile links.)
   - name: The Conversation, Stanford authors
     url: https://theconversation.com/institutions/stanford-university-1196/authors
     kind: career_stories

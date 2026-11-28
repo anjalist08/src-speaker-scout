@@ -156,11 +156,11 @@ def run(cfg, llm, searcher, fetcher, today=None, use_enrich=True, enrich_client=
             link_only.append(cand)  # e.g. a LinkedIn nomination: shown, never fetched
             continue
         fetched += 1
-        seen.setdefault("urls", []).append(cand["url"])
         try:
             c = assess(llm, fetcher, cand, rows, goals, use_enrich, enrich_client)
             if "skip" in c:
                 skipped.append(c)
+                seen.setdefault("urls", []).append(cand["url"])  # a definite "no": do not read it again
                 continue
             if norm(c["name"]) in known or norm(c["name"]) in dnc:
                 skipped.append({"skip": f"{c['name']} is already known or on the do-not-contact list", "url": cand["url"]})
@@ -173,6 +173,7 @@ def run(cfg, llm, searcher, fetcher, today=None, use_enrich=True, enrich_client=
             skipped.append({"skip": f"error: {type(e).__name__}: {str(e)[:200]}", "url": cand["url"]})
             continue
         known.add(norm(c["name"]))
+        seen.setdefault("urls", []).append(cand["url"])
         seen.setdefault("names", []).append(c["name"])
         results.append(c)
 
