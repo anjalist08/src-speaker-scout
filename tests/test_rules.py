@@ -125,3 +125,12 @@ def test_dated_pages_get_a_warning_not_a_skip():
     new = {"verified": [{"claim": "Joined", "quote": "joined the lab in 2019"}], "points": 5, "reasons": []}
     mark_if_dated(new, 2026, 15)
     assert not new.get("dated") and new["points"] == 5
+
+
+def test_name_on_page_accepts_surname_first_but_not_invented_names():
+    from scout.verify import name_on_page
+    page = "Law, Debra | People | San Jose State University\nAssistant Professor, Nursing"
+    assert name_on_page("Debra Law", page)
+    assert name_on_page("Debra J. Law", page)          # a middle initial the page leaves out
+    assert not name_on_page("Debra Lawson", page)      # whole words only
+    assert not name_on_page("Maria Law", page)         # every part must be there
