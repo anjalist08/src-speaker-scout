@@ -1,0 +1,145 @@
+# Hand labels: the answer key for experiments E1 (fact accuracy) and E3 (career paths).
+# Fill this in by READING EACH PAGE YOURSELF, before looking at anything the tool produced.
+# How-to: docs/labelling-guide.md. Only facts that the page itself states count.
+#
+# pathway: pick exactly one of
+#   Academia | Industry to academia | Academia to industry | Academia-industry-academia |
+#   Academia and startup | Left school, later PhD | Left school, founder | Other
+# career_stage: early | mid | senior | unknown
+# emerging: yes if the person seems not famous (no Wikipedia page, few or no talks listed), else no
+# facts: one line per fact the page states. Add the year in brackets if the page gives one.
+#   Example:  - "Associate professor of engineering at MassBay Community College"
+#             - "Worked as a software engineer at Raytheon [1998]"
+
+pages:
+  - id: p01
+    name: John Ousterhout
+    url: https://web.stanford.edu/~ouster/cgi-bin/home.php
+    pathway:
+    career_stage:
+    emerging:
+    current_role:
+    facts:
+      -
+    notes:            # anything odd about the page (outdated, thin, about several people)
+
+  - id: p02
+    name: Carolyn Bertozzi
+    url: https://bertozzigroup.stanford.edu/carolyn-bertozzi
+    pathway:
+    career_stage:
+    emerging:
+    current_role:
+    facts:
+      -
+    notes:
+
+  - id: p03
+    name: Monica Lam
+    url: https://usenix.org/conference/usenixsecurity18/speaker-or-organizer/monica-lam-stanford-university
+    pathway:
+    career_stage:
+    emerging:
+    current_role:
+    facts:
+      -
+    notes:            # hard case: a 2018 conference page, so it may be out of date
+
+  - id: p04
+    name: Stephen Wolfram
+    url: https://www.stephenwolfram.com/about/
+    pathway:
+    career_stage:
+    emerging:
+    current_role:
+    facts:
+      -
+    notes:
+
+  - id: p05
+    name: Roy Scranton
+    url: https://reilly.nd.edu/people/roy-scranton/
+    pathway:
+    career_stage:
+    emerging:
+    current_role:
+    facts:
+      -
+    notes:
+
+  - id: p06
+    name: Madiha Afzal
+    url: https://www.brookings.edu/people/madiha-afzal/
+    pathway:
+    career_stage:
+    emerging:
+    current_role:
+    facts:
+      -
+    notes:            # hard case: very short page that says "former" expert
+
+  - id: p07
+    name: Marina Bograd
+    url: https://www.massbay.edu/stem-profile/marina-bograd
+    pathway:
+    career_stage:
+    emerging:
+    current_role:
+    facts:
+      -
+    notes:
+
+  - id: p08
+    name: Harry Schoeller
+    url: https://germanna.edu/about-germanna/news-events/meet-dr-harry-schoeller-engineering-faculty
+    pathway:
+    career_stage:
+    emerging:
+    current_role:
+    facts:
+      -
+    notes:
+
+  - id: p09
+    name: Carol McCallum
+    url: https://business.leeds.ac.uk/departments-people-work-employment/staff/530/carol-mccallum
+    pathway:
+    career_stage:
+    emerging:
+    current_role:
+    facts:
+      -
+    notes:
+
+  - id: p10
+    name: Alvar Escriva-Bou
+    url: https://www.ppic.org/person/alvar-escriva-bou/
+    pathway:
+    career_stage:
+    emerging:
+    current_role:
+    facts:
+      -
+    notes:
+
+  - id: p11
+    name: Elizabeth Rice Mattison
+    url: https://hoodmuseum.dartmouth.edu/people/elizabeth-rice-mattison
+    pathway:
+    career_stage:
+    emerging:
+    current_role:
+    facts:
+      -
+    notes:
+
+  - id: p12
+    name: Carlos Spears
+    url: https://www.seminolestate.edu/physical-science/directory/spearsc
+    pathway:
+    career_stage:
+    emerging:
+    current_role:
+    facts:
+      -
+    notes:
