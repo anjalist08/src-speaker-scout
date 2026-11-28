@@ -8,6 +8,13 @@ fact against its source, explains how each person would complement the current l
 CS193T final project, Stanford, autumn 2026. Built with Claude Code (AI-written code, human-directed); see
 [`BUILD_LOG.md`](BUILD_LOG.md) for every step and every mistake the AI made.
 
+## Showcase poster
+
+[![SCOUT: Multi-Agent AI for Efficient Discovery and Fact-Checked Speaker Curation](docs/poster/SCOUT-final-poster-preview.jpg)](docs/poster/SCOUT-final-poster.pdf)
+
+Final poster for the CS193T showcase (36 x 24 in): [PDF](docs/poster/SCOUT-final-poster.pdf) ·
+[PowerPoint](docs/poster/SCOUT-final-poster.pptx). Click the image for the full-size PDF.
+
 ## The problem
 
 SRC is a student-run undergraduate research conference (April 2027). The committee wants speakers who show

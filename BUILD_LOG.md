@@ -668,6 +668,19 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
   Speaker Curation" (54 pt, one line) above the author line (32 pt). Suggested "Verified" instead of "Authentic"
   (more precise about what the checks do); used the owner's wording. Rendered and checked: fits on one line.
 
+### 44. Owner's final poster saved to the repo
+- The owner edited the generated poster in PowerPoint and sent two rounds for review. Review 1 found: "Verified" in
+  the title contradicted the ethics row "quote found, never verified" (**[AI error]**: "Verified" was my earlier
+  suggestion); the "Why two checks" text touched the Lessons Learned header; the Results intro read as a fragment;
+  "80% faster" (strictly "80% less time"); two British spellings left; commas lost in the ethics Test column; a
+  capitalisation in the colour key. The owner fixed all but the Results intro (left as is) in round 2 ("Fact-Checked"
+  title, "5x faster", commas, "judgment", "labeled", colons in the colour key). Round 2 checked from her own PDF
+  export: no overlaps or clipping, all numbers match `eval/results/`.
+- **Saved** as `docs/poster/SCOUT-final-poster.pptx` and `.pdf`, with `SCOUT-final-poster-preview.jpg` rendered from
+  her PDF. The build script writes different file names, so regenerating never overwrites them. STATUS.md, CLAUDE.md
+  and the README point to the final files; the README now shows the poster image (owner's request), linking to the
+  PDF and PowerPoint.
+
 ## Next steps
 1. Owner: rehearse the talk; committee interviews and quotes after the showcase.
 2. Watch the scheduled 3pm runs (Sun Nov 29, Mon Nov 30) for the new rules working live (dated-page warnings,

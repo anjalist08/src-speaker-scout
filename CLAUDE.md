@@ -118,7 +118,9 @@ Every day a GitHub Action (`.github/workflows/scout.yml`, cron `7 22,23 * * *` U
   - E5 (paired design, checker v3): caught 10/10; clean drafts flagged 5/10 (v1 9/10, v2 8/10).
   - E6: 16/20 model suggestions vs 3/21 directory people have Wikipedia pages. E8: 15/15 links right.
   - E7 (timed by the owner, 2 people each way): 37 min per speaker by hand vs 7.5 with the digest.
-- **Poster:** `python poster/build_poster.py --render` builds the .pptx, PDF and preview from the results. No TODO boxes
+- **Poster:** the **final poster is the owner's version**, `docs/poster/SCOUT-final-poster.pdf` / `.pptx` (her own
+  PowerPoint edits, not in the build script; shown at the top of the README). `python poster/build_poster.py --render`
+  builds a separate generated draft (`src-speaker-scout-poster.*`) from the results. No TODO boxes
   left; quotes are the owner's own experience (`docs/poster/quotes.yaml`), labelled as the builder. Status: `docs/poster/STATUS.md`.
 - **Docs:** README (results filled), `docs/walkthrough.md` (TA meeting, with demo script), `docs/overnight-report.md`.
 
