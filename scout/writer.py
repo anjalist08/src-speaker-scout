@@ -76,10 +76,14 @@ def check(llm, cand, draft, lineup, goals=None):
           "publications, talks or achievements that the verified facts do not support, and (2) every promise of "
           "money, specific dates, rooms, travel or guaranteed slots. Do NOT list: the conference details above, offering "
           "the listed formats, the candidate's name, the committee's own assessment above (fit reasons, visibility tier, "
-          "institution type, career path label), a verified fact restated in other words, opinions "
-          "about why students would benefit, comparisons with the lineup, the suggested role, or the placeholders "
-          '[DATE WINDOW], [HONORARIUM DETAILS] and [YOUR NAME]. Return {"unsupported": ["..."], "promises": ["..."]}; '
-          "use empty lists when there is nothing to flag."
+          "institution type, career path label), a verified fact restated in other words, the ORDER of steps in the "
+          "journey timeline or words like 'then' and 'now' linking verified facts (the order is the writer's reading "
+          "for the committee; flag the journey only if it names a role, employer, degree, award or date that the "
+          "facts do not contain), notes such as 'dates not stated', opinions "
+          "about why students would benefit, comparisons with the lineup, the suggested role, the placeholders "
+          "[DATE WINDOW], [HONORARIUM DETAILS] and [YOUR NAME] or sentences that only point to them (they are filled "
+          "in by a person after approval), or offering a format such as a panel seat. "
+          'Return {"unsupported": ["..."], "promises": ["..."]}; use empty lists when there is nothing to flag.'
     )
     data = llm.json("judge", CHECK_SYSTEM, user, max_tokens=3000)
     issues += [f"Not backed by verified facts: {s}" for s in data.get("unsupported") or []]

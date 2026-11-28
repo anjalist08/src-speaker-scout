@@ -115,3 +115,13 @@ def test_newest_year_spots_old_pages():
     assert newest_year([{"claim": "Professor", "quote": "joined in 2019"}] + old, 2026) == 2019
     assert newest_year([{"claim": "Professor", "quote": "no dates here"}], 2026) is None
     assert newest_year([{"claim": "x", "quote": "by 2050 we hope"}], 2026) is None  # future years ignored
+
+
+def test_dated_pages_get_a_warning_not_a_skip():
+    from scout.pipeline import mark_if_dated
+    old = {"verified": [{"claim": "PhD", "quote": "earned a PhD in 1998"}], "points": 5, "reasons": []}
+    mark_if_dated(old, 2026, 15)
+    assert old["dated"] and old["points"] == 4 and "check the page is current" in old["reasons"][-1]
+    new = {"verified": [{"claim": "Joined", "quote": "joined the lab in 2019"}], "points": 5, "reasons": []}
+    mark_if_dated(new, 2026, 15)
+    assert not new.get("dated") and new["points"] == 5

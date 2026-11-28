@@ -1,8 +1,8 @@
 # SRC Speaker Scout: handoff for Claude Code
 
 Read this first, then `BUILD_LOG.md` (every action, test result, decision and AI error, in order) and
-`docs/poster/STATUS.md`. Last updated **Sat Nov 28, 2026, ~08:30 UTC** at the end of the first build session, which
-ran out of time. Everything below is current; where it differs from older notes, this file wins.
+`docs/poster/STATUS.md`. Last updated **Sat Nov 28, 2026** at the end of session 2 (overnight, owner asleep; see
+`docs/overnight-report.md`). Everything below is current; where it differs from older notes, this file wins.
 
 ---
 
@@ -82,7 +82,7 @@ Every day a GitHub Action (`.github/workflows/scout.yml`, cron `7 22,23 * * *` U
 - **Budget stops (`config/goals.yaml`):** OpenAI **$75 total** (owner's final choice; credit $100, no limit on
   OpenAI's side, auto-recharge off) and $5/day; Hopscotch $20 (key limit $25) and $3/day. `scout/llm.py` checks
   each call's worst-case cost **before** sending, prices pessimistically, bills reasoning tokens, retries 5xx.
-  Kill switch `SCOUT_DISABLE_OPENAI=1`. Spend so far (end of session 1): **Hopscotch $0.72, OpenAI $2.45**.
+  Kill switch `SCOUT_DISABLE_OPENAI=1`. Spend so far (end of session 2): **Hopscotch $1.44, OpenAI $3.69**.
 - **Ledger `runs/spend.json`** is committed and shared. Actions runs and local runs each update their own copy;
   merge with `python tools/merge_ledger.py base.json theirs.json mine.json > runs/spend.json`. Run experiments one
   at a time (two processes writing the ledger can lose an entry).
@@ -95,41 +95,37 @@ Every day a GitHub Action (`.github/workflows/scout.yml`, cron `7 22,23 * * *` U
   (A stale secret for `api.hoppscotch.io`, a typo of the owner's, is unused.) `data/cache/` is gitignored, so a new
   machine re-pays for cached calls (cheap).
 
-## 5. Status at handoff
+## 5. Status at handoff (end of session 2)
 
-- **Live:** 4 manual Actions runs (issues #15 and later), the owner received the emails and gave feedback that is
-  all implemented (location, mix, breadth, journeys, glance list). The daily schedule is on.
-- **Tests:** 41 zero-cost tests (`python -m pytest -q`), run before every daily run.
-- **Experiments** (`eval/experiments.py`, results in `eval/results/`, summary in `eval/results/summary.md`):
-  - E1 (12 labelled pages, labels AI-drafted then **checked by the owner**): 122 claims, 0 invented. Judge v1
-    (quote only) kept 27/55 true facts for emerging vs 49/67 well-known; **judge v2 (context) 52/55 and 66/67**.
-  - Judge alone (v2): 24 planted false claims, **0 passed as fact** (8 unsupported, 16 partial); 1/24 false alarm.
-    Grader sanity check: Gemini called all 24 invented.
-  - E3 career paths: rules 6/12 on v1 facts, **8/12 on v2**, model alone **9/12**.
-  - E6: model-suggested speakers 16/20 have Wikipedia pages vs **3/21** people from our directories.
-  - E8: harvested links opened the right person's page 15/15 (The Conversation, Stanford English, Bioengineering);
-    Sloan and HHMI listed 0 (names not linked).
-  - E4 (first pass, scorer bug since fixed): planted promise reached 1 email and was flagged. Needs re-score.
-  - E5 (first pass, old checker): caught 10/10 planted errors but 9/10 false alarms (the April 2027 bug, since fixed).
-  - E2: interrupted; not done. E7 (timing with a person): not done, likely "next steps".
-- **Poster:** `docs/poster/src-speaker-scout-poster.pptx`, built by `python poster/build_poster.py` from Template A
-  and `eval/results/*.json`; orange TODO boxes for missing results. Preview `docs/poster/poster-preview.jpg`;
-  status and checklist `docs/poster/STATUS.md`. Templates and the CS152 example in `docs/poster/`.
-- **Docs:** `README.md` (problem, pipeline, results so far, setup, cost controls, ethics tied to design, limits, AI
-  use), `docs/walkthrough.md` (TA meeting), `docs/labelling-guide.md`, `docs/src-history.md`.
+- **Live:** 6 manual Actions runs; latest digests are issues for runs 5 and 6 (`digests/2026-11-28.md`,
+  `digests/2026-11-28-2.md`; run 4's record is `digests/2026-11-28-run4-issue21.md`). The daily schedule is on; the
+  next scheduled run is Sun Nov 29 at 3pm (today's is skipped because today's digest exists).
+- **New in session 2:** workflow merges the ledger and seen list instead of failing (`tools/merge_seen.py`);
+  directory links shuffled by date and already-read links hidden; `pages:` for paginated directories; digest mix
+  `min_verified_facts: 3` and `max_page_age_years: 15` (a warning, not a skip); `pathway_targets` restored (had been
+  deleted by accident); checker v3 (allowed: committee's own reasons, journey order, placeholders, formats); forced
+  extra runs write `<date>-2.md`; `tools/render_digest.py` (screenshot, names blurred), `tools/digest_stats.py`.
+- **Tests:** 51 zero-cost tests (`python -m pytest -q`), run before every daily run.
+- **Experiments** (summary in `eval/results/summary.md`; all done except E7):
+  - E1: judge v1 kept 27/55 true facts for emerging vs 49/67 well-known; judge v2 (context) 52/55 and 66/67; 0 invented.
+  - Judge alone: 24 planted false claims, 0 passed as fact; 1/24 false alarm. E3: rules 8/12, model alone 9/12.
+  - E2: Haiku 113 true facts kept, $0.10; Sonnet 106, $0.23; Gemini 104, $0.15; 0 invented after checks (Gemini 1
+    before, caught by the judge). Gemini is also the grader (caveat).
+  - E4: 47 runs, 0 planted claims in digest or email (injections verified to reach the model).
+  - E5 (paired design, checker v3): caught 10/10; clean drafts flagged 5/10 (v1 9/10, v2 8/10).
+  - E6: 16/20 model suggestions vs 3/21 directory people have Wikipedia pages. E8: 15/15 links right.
+  - E7 (timing with a person): not done; owner.
+- **Poster:** `python poster/build_poster.py --render` builds the .pptx, PDF and preview from the results. Only owner
+  TODOs remain (committee quotes, E7). Status: `docs/poster/STATUS.md`.
+- **Docs:** README (results filled), `docs/walkthrough.md` (TA meeting, with demo script), `docs/overnight-report.md`.
 
 ## 6. To do next, in order
 
-1. `python -m eval.experiments e2` (model comparison: Haiku 5.5 vs Sonnet 5.5 vs Gemini 3.8 Flash).
-2. `python -m eval.experiments e4 e5` (re-score E4 with the fixed scorer; re-run E5 with the fixed checker).
-3. Check the latest Actions digest (journey timeline, glance list, sector cap); trigger a run if useful
-   (`actions_run_trigger`, workflow `scout.yml`, inputs `{"force": true}`); fix problems; merge the ledger.
-4. Poster: rebuild from results; add SRC history context, a location and journey breakdown, and a digest screenshot
-   (render a `digests/*.md` with GitHub-like CSS and screenshot it with Playwright); render, QA, export a PDF.
-5. README results section, walkthrough (new features: tiers, location, journeys, caps), BUILD_LOG, and
-   `docs/overnight-report.md` (every roadblock and decision since the owner went to sleep).
-6. Owner-only items to remind her of: committee quotes for the poster, choice of digest screenshot, E7 timing test,
-   rehearse the 4-minute pitch.
+1. Owner items: committee quotes for the poster (then rebuild), approve the blurred digest screenshot, E7 timing
+   test, rehearse the talk, open the .pptx once to check fonts before printing.
+2. After the Sun/Mon scheduled runs: check the digest (dated-page warnings, paged directories, checker v3 flags);
+   merge the ledger if local experiments ran (`tools/merge_ledger.py`).
+3. Later: Tavily search; ORCID dates in career paths; public copy of the repo without `data/`, `digests/`, issues.
 
 ## 7. Roadblocks hit so far (details in BUILD_LOG.md)
 

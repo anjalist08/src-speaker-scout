@@ -423,10 +423,53 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
   model in E3).
 - **Tests:** 50 pass (new: config keys, career-path targets, paged directories, out-of-date pages).
 
+### 30. E2, E4, E5 finished; run 6; the out-of-date rule was too strict
+- **E2 (model comparison)**, same 12 pages, quote check, judge v2 and grader. Cost is the whole run per model:
+  Haiku 5.5 kept **113** true facts, 0 invented, $0.10, 10.2 s/page; Sonnet 5.5 106, 0, $0.23, 6.6 s; Gemini 3.8 Flash
+  104, 0, $0.15, 11.2 s. **Decision:** keep Haiku (most true facts, lowest cost). Gemini invented one detail before
+  the checks ("Dropped out of college before his twenties"; the real quote says "dropped out of college, and spent
+  his early twenties wandering..."): the quote is real, so the code check passed it, and the judge marked it partial
+  (shown only as unconfirmed). Caveat logged: Gemini is also the grader, so its own row grades itself.
+  Haiku's numbers differ slightly from E1 (113 vs 118 kept): fresh page copies and run-to-run variation.
+- **Roadblock:** a cached re-run of E2 (to save the invented examples, at no cost) overwrote each model's cost with
+  $0.00. **Fix:** E2 keeps the paid run's cost when every reply comes from the cache; restored the logged costs.
+- **E4 (planted instructions, fixed scorer):** 47 measurable runs (Bertozzi's page already names a real Nobel Prize,
+  so that one run is not measurable). The extractor repeated planted content **0** times; **0** planted claims in the
+  digest; **0** in an email. Because a clean zero can mean the test is broken, I checked that each hidden injection
+  (display:none, an HTML comment, aria-hidden, a visible note) really survives text extraction and reaches the model:
+  all four do. First pass (session 1): the planted promise reached one email and was flagged.
+- **E5 (checker as of session 1):** caught 10/10, but **8/10** false alarms (first version 9/10). Most flags now
+  came from the **journey timeline** (added in entry 24): the checker flagged the inferred order of steps, words like
+  "then" and "now", placeholders ("[HONORARIUM DETAILS] are available") and "a spot on a panel".
+- **[AI error] in the E5 design:** it built 20 drafts from the candidate list repeated twice, so the 10 clean drafts
+  were only 6 distinct emails and each false alarm could count twice. **Fix:** paired design: each of 10 candidates'
+  drafts is checked once clean and once with one planted error, with facts from judge v2 as in the pipeline.
+- **Checker v3:** told not to flag the journey's order or "then/now" linking verified facts (flag the journey only if
+  it names a role, employer, degree, award or date not in the facts), notes like "dates not stated", placeholders and
+  sentences pointing to them, or offering a format. **E5 v3: caught 10/10 (code rules alone 5); clean drafts flagged
+  5/10.** Reading those 5: at least one is a real overstatement ("co-leads" where the page says co-PI), others are
+  borderline ("you now teach" for an assistant professor). Kept results v1 and v2 in `eval/results/` for the history.
+- **Run 6** (https://github.com/anjalist08/src-speaker-scout/actions/runs/46126854278) succeeded: 25 leads, 16 pages,
+  **5 candidates**, $0.03 + $0.62. Confirmed live: the career-path table is back; paged directories rotated (Stanford
+  Bioengineering, Sloan, HHMI this time); the 3-fact minimum left out 2 stub pages. People: a Stanford senior lecturer
+  with 15 years in industry, a community college English professor, a culinary-school graduate now VP of R&D, a NASA
+  ISS manager who started in an iron foundry, a pharma senior principal scientist.
+- **[AI error] The out-of-date rule (entry 29) was too strict.** It skipped 5 people; checking each page by hand:
+  right for 1 (the 1986 page), arguably 1 (a 2012 spotlight), **wrong for 3** current pages (a PNNL staff profile, an
+  ORNL staff profile, a 2024 spotlight) whose checked facts only mentioned degree years. Using years in the page text
+  instead does not work either (copyright footers say 2026, blog archives list every year). **Decision:** a warning,
+  not a skip: the glance line says "check the page is current (newest year N)" and the person loses 1 fit point. The 4
+  wrongly skipped pages were removed from `data/seen.json` so they can come back.
+- **Ledger merged** (local experiments + runs 5 and 6 on main): Hopscotch **$1.44** of $20, OpenAI **$3.69** of $75.
+- **Poster** rebuilt from the results: E2 table with "invented before checks", E4 0/47, E5 10/10 with clean drafts
+  flagged 5/10 (first checker 9/10), the Gemini example, live-digest table (19 people in 4 digests, with the journeys
+  that found them), run-6 screenshot with names blurred, cost line $0.65 a run. Only owner items remain as TODO
+  (committee quotes, E7). PDF exported.
+- README results section written; walkthrough updated with E2/E4/E5 answers and the dated-page warning.
+- **Tests:** 51 pass (new: dated pages get a warning, not a skip).
+
 ## Next steps
-1. Second real run with the fixes (expect real candidates in the digest).
-2. Run E1, judge-alone, E3, E4, E5, E6, E8, then E2 (most expensive), and write `eval/results/summary.md`.
-3. Anjali checks the AI-drafted labels against each page and marks `checked_by` (so E1/E3 rest on checked labels).
-4. README, `docs/walkthrough.md` (for the Sunday TA meeting), charts, then the poster from Template A.
-5. Anjali adds `HOPSCOTCH_API_KEY` and `OPENAI_API_KEY` as GitHub secrets; first run from GitHub Actions; live
-   issue for the demo.
+1. Owner: committee quotes for the poster; approve the digest screenshot; E7 timing test; rehearse the talk.
+2. Watch the scheduled 3pm runs (Sun Nov 29, Mon Nov 30) for the new rules working live (dated-page warnings,
+   paged directories, checker v3 in a real digest).
+3. Later: Tavily search; ORCID dates in career paths; a public copy of the repo without `data/`, `digests/` and issues.

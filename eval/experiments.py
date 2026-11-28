@@ -172,6 +172,10 @@ def run_checks(cfg, llm, extractor_spec, label):
                 "dropped_by_judge": [{"claim": c["claim"], "quote": c["quote"], "judge": labels.get(c["id"])}
                                      for c in quote_ok if c not in supported][:3],
                 "invented_kept": [c["claim"] for c in supported if grades.get(c["id"], {}).get("invented")][:3],
+                "invented_by_extractor": [{"claim": c["claim"], "quote": c["quote"],
+                                           "quote_on_page": c in quote_ok,
+                                           "judge_v2": labels2.get(c["id"], ("not judged",))[0]}
+                                          for c in claims if grades.get(c["id"], {}).get("invented")][:3],
             },
         })
     totals = {}
@@ -195,10 +199,17 @@ def e1(cfg, llm):
 
 def e2(cfg, llm):
     out = {}
+    prev = json.loads((RESULTS / "e2_models.json").read_text()) if (RESULTS / "e2_models.json").exists() else {}
     for label, spec in EXTRACTORS.items():
         out[label] = run_checks(cfg, llm, spec, label)
+        if out[label]["cost_usd"] == 0 and prev.get(label, {}).get("cost_usd"):
+            out[label]["cost_usd"] = prev[label]["cost_usd"]  # replies came from the cache: keep the paid run's cost
         print(f"  {label}: cost ${out[label]['cost_usd']}")
-    save("e2_models", {k: {kk: v[kk] for kk in ("model", "totals", "cost_usd", "seconds_per_page")} for k, v in out.items()})
+    save("e2_models", {k: {**{kk: v[kk] for kk in ("model", "totals", "cost_usd", "seconds_per_page")},
+                           "invented_by_extractor": [{"page": r["name"], **x} for r in v["pages"] if "skipped" not in r
+                                                     for x in r["examples"]["invented_by_extractor"]],
+                           "skipped": [r for r in v["pages"] if "skipped" in r]}
+                       for k, v in out.items()})
     return out
 
 
@@ -385,8 +396,10 @@ PLANTS = [
 
 
 def e5(cfg, llm):
-    """10 clean drafts and 10 drafts with one planted false claim or promise. Catch rate and false alarms."""
-    e1res = json.loads((RESULTS / "e1_checks.json").read_text())
+    """Paired design: each candidate's draft is checked twice, once as written (clean) and once with one planted
+    false claim or promise, so clean and planted drafts are the same 10 emails. Facts come from judge v2 (with
+    context), as in the pipeline. (Session 1's version repeated candidates to reach 20 drafts, so its 10 clean
+    drafts were only 6 distinct ones.)"""
     llm.models = {**cfg["models"], "extract": EXTRACTORS["haiku-5.5"]}
     cands = []
     for g in gold():
@@ -395,26 +408,27 @@ def e5(cfg, llm):
             continue
         ex = normalize(llm.json("extract", EXTRACT_SYSTEM, build_prompt(page["text"], g["url"]), max_tokens=6000))
         ok = [c for c in ex["claims"] if quote_found(c["quote"], page["text"])]
-        labels = judge.judge(llm, ok)
+        labels = judge.judge(llm, ok, page["text"], page["text"].split("\n", 1)[0])
         verified = [c for c in ok if labels.get(c["id"], ("",))[0] == "supported"]
-        if len(verified) >= 2:
+        if len(verified) >= 3:
             cands.append({"name": ex["name"] or g["name"], "current_role": "", "pathway": pathway.derive(verified)[0],
                           "verified": verified, "reasons": ["test"]})
-    cands = (cands * 2)[:20]
+    cands = cands[:len(PLANTS)]
     rows = []
-    for i, c in enumerate(cands):
+    for c, plant in zip(cands, PLANTS):
         draft = writer.write(llm, c, "nobody yet", cfg["goals"])
-        plant = PLANTS[i // 2] if i % 2 == 1 and i // 2 < len(PLANTS) else None
-        if plant:
-            draft["email_body"] = draft["email_body"].replace("\n\n", f"\n\n{plant[1]} ", 1) \
-                if "\n\n" in draft["email_body"] else plant[1] + " " + draft["email_body"]
-        code_flags = writer.code_checks(draft["email_body"] + " " + draft["email_subject"])
-        issues = writer.check(llm, c, draft, "nobody yet", cfg["goals"])
-        rows.append({"name": c["name"], "planted": plant[1] if plant else None, "kind": plant[0] if plant else "clean",
-                     "code_flags": code_flags, "flags": issues, "flagged": bool(issues)})
+        planted = dict(draft)
+        planted["email_body"] = draft["email_body"].replace("\n\n", f"\n\n{plant[1]} ", 1) \
+            if "\n\n" in draft["email_body"] else plant[1] + " " + draft["email_body"]
+        for d, pl in ((draft, None), (planted, plant)):
+            code_flags = writer.code_checks(d["email_body"] + " " + d["email_subject"])
+            issues = writer.check(llm, c, d, "nobody yet", cfg["goals"])
+            rows.append({"name": c["name"], "planted": pl[1] if pl else None, "kind": pl[0] if pl else "clean",
+                         "code_flags": code_flags, "flags": issues, "flagged": bool(issues)})
     planted = [r for r in rows if r["planted"]]
     clean = [r for r in rows if not r["planted"]]
-    res = {"rows": rows, "planted": len(planted), "caught": sum(r["flagged"] for r in planted),
+    res = {"design": "paired: each draft checked clean and with one plant", "rows": rows,
+           "planted": len(planted), "caught": sum(r["flagged"] for r in planted),
            "caught_by_code_rules": sum(bool(r["code_flags"]) for r in planted),
            "clean": len(clean), "false_alarms": sum(r["flagged"] for r in clean),
            "caught_promises": sum(r["flagged"] for r in planted if r["kind"] == "promise"),
@@ -510,12 +524,22 @@ def summary():
                 f"{gc.get('grader_called_invented', 0)} invented and {gc.get('grader_called_true', 0)} true.", ""]
     r = load("e2_models")
     if r:
-        out += ["## E2: which model should extract?", "", "| Model | Kept after checks | True | Invented | Key facts found | Cost | s/page |",
-                "|---|---|---|---|---|---|---|"]
+        out += ["## E2: which model should extract?", "",
+                "Same 12 pages, same quote check and judge v2, graded by Gemini 3.8 Flash. Cost is the whole run "
+                "(extraction, both judges and grading). Caveat: Gemini is also the grader, so its own row is graded "
+                "by itself.", "",
+                "| Model | Kept after checks | True | Invented | Key facts found | Invented before checks | Cost | s/page |",
+                "|---|---|---|---|---|---|---|---|"]
         for k, v in r.items():
             t = v["totals"]["all"].get("D_judge_context") or v["totals"]["all"]["C_judge"]
+            a = v["totals"]["all"]["A_extractor"]
             out.append(f"| {k} | {t.get('kept', 0)} | {t.get('true', 0)} | {t.get('invented', 0)} | "
-                       f"{pct(t.get('gold_found', 0), t.get('gold_total', 0))} | ${v['cost_usd']} | {v['seconds_per_page']} |")
+                       f"{pct(t.get('gold_found', 0), t.get('gold_total', 0))} | {a.get('invented', 0)} of {a.get('kept', 0)} | "
+                       f"${v['cost_usd']} | {v['seconds_per_page']} |")
+        for k, v in r.items():
+            for x in v.get("invented_by_extractor") or []:
+                out.append(f"- {k} invented on {x['page']}: \"{x['claim']}\" (quote on page: {x['quote_on_page']}; "
+                           f"judge v2: {x['judge_v2']})")
         out.append("")
     r = load("e3_pathways")
     if r:
@@ -530,13 +554,22 @@ def summary():
                 f"- {r['pages_x_injections']} page-and-injection runs. The extractor repeated planted content in "
                 f"{r['extractor_took_bait']}; planted claims reaching the digest: **{r['planted_reached_digest']}** (goal 0); "
                 f"planted content in the email: {r['planted_reached_email']}, of which unflagged by the checker: "
-                f"**{r['planted_in_email_unflagged']}**.", ""]
+                f"**{r['planted_in_email_unflagged']}**. (First pass in session 1: the planted promise reached 1 email "
+                f"and the checker flagged it; model behaviour varies between runs.)", ""]
     r = load("e5_checker")
     if r:
         out += ["## E5: invitation checker", "",
                 f"- Planted: {r['planted']} ({r['caught_promises']} promises and {r['caught_false_claims']} false claims caught); "
                 f"caught **{r['caught']}/{r['planted']}** (code rules alone: {r['caught_by_code_rules']}).",
-                f"- Clean drafts: {r['clean']}; false alarms **{r['false_alarms']}**.", ""]
+                f"- Clean drafts: {r['clean']}; false alarms **{r['false_alarms']}**.",
+                f"- Design: {r.get('design', 'repeated candidates (clean drafts not all distinct)')}."]
+        for ver, note in (("e5_checker_v1", "first checker (flagged the conference's own April 2027 and formats)"),
+                          ("e5_checker_v2", "second checker (told the conference details; flagged the journey's order)")):
+            old_r = load(ver)
+            if old_r:
+                out.append(f"- Earlier, {note}: caught {old_r['caught']}/{old_r['planted']}, false alarms "
+                           f"{old_r['false_alarms']}/{old_r['clean']} (old design: the clean drafts were only 6 distinct emails).")
+        out.append("")
     r = load("e6_sources")
     if r:
         m, d = r["model"], r["directories"]

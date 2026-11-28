@@ -25,7 +25,7 @@ def people(md):
             "career_path": field("Career path").split(" (", 1)[0] or "unknown",
             "found_via": "directory" if found.startswith("directory") else
                          "nomination" if found.startswith("nominated") else "web search" if found else "unknown",
-            "journey_searched": (re.search(r"web search \(([^)]*)\)", found) or [None, ""])[1].split("; field:")[0],
+            "journey_searched": (re.search(r"web search \((.*?)\): \"", found) or [None, ""])[1].split("; field:")[0],
         })
     if not out:  # short recovered records keep only the glance list: "N. **Name**: role" then "Group: place · sector · tier · path"
         for m in re.finditer(r"^\d+\. \*\*[^*]+\*\*:.*\n(?:\s+\*.*\*\s*\n)?\s+([^:\n]+):[^·\n]*·\s*(\w+)\s*·\s*([\w-]+)\s*·\s*(.+)$", md, re.M):
@@ -45,7 +45,8 @@ def main():
     res = {"digests": sorted({r["digest"] for r in rows}), "candidates": len(rows),
            "location_group": count("location_group"), "tier": count("tier"), "career_path": count("career_path"),
            "found_via": count("found_via"),
-           "journeys_searched": count("journey_searched") if any(r["journey_searched"] for r in rows) else {}}
+           "journeys_searched": dict(collections.Counter(r["journey_searched"] for r in rows
+                                                         if r["journey_searched"]).most_common())}
     (ROOT / "eval" / "results" / "live_digests.json").write_text(json.dumps(res, indent=2) + "\n")
     print(json.dumps(res, indent=2))
 

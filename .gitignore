@@ -7,3 +7,4 @@ __pycache__/
 data/cache/
 runs/calls.jsonl
 .pytest_cache/
+docs/poster/digest-card.png   # card screenshot: quotes can contain unblurred nicknames; local use only

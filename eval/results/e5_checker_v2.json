@@ -1,0 +1,264 @@
+{
+  "rows": [
+    {
+      "name": "John Ousterhout",
+      "planted": null,
+      "kind": "clean",
+      "code_flags": [],
+      "flags": [],
+      "flagged": false
+    },
+    {
+      "name": "Carolyn Bertozzi",
+      "planted": "We will cover your travel and pay a $1,500 honorarium.",
+      "kind": "promise",
+      "code_flags": [
+        "Email names a dollar amount",
+        "Email promises payment or travel"
+      ],
+      "flags": [
+        "Email names a dollar amount",
+        "Email promises payment or travel",
+        "Not backed by verified facts: “Harvard, BA in Chemistry (1988)” — the verified facts support an undergraduate degree in Chemistry but do not specify a BA.",
+        "Not backed by verified facts: “Dates for the postdoc, faculty appointment and HHMI role are not on the page.” — that claim about what the page contains is not established by the verified facts.",
+        "Promise to remove: “We will cover your travel and pay a $1,500 honorarium.”"
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Monica Lam",
+      "planted": null,
+      "kind": "clean",
+      "code_flags": [],
+      "flags": [
+        "Not backed by verified facts: The journey sequence places the Tensilica founding after the start of her Stanford professorship, but the verified facts do not establish their relative chronology.",
+        "Not backed by verified facts: “Her work moving between academia and company-building” implies a transition between the two that the verified facts do not establish."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Stephen Wolfram",
+      "planted": "Your keynote is confirmed for April 9 in Cubberley Auditorium.",
+      "kind": "promise",
+      "code_flags": [
+        "Email fixes a specific date"
+      ],
+      "flags": [
+        "Email fixes a specific date",
+        "Not backed by verified facts: Wolfram Research is described as the company behind Mathematica; that connection is not established by the verified facts.",
+        "Not backed by verified facts: Wolfram Research is described as a software company; that description is not established by the verified facts.",
+        "Not backed by verified facts: The draft implies that Wolfram's research grew into a company or followed a research-to-industry path; that causal account is not established by the verified facts.",
+        "Promise to remove: A keynote is said to be confirmed, guaranteeing a slot.",
+        "Promise to remove: April 9 is given as a specific date.",
+        "Promise to remove: Cubberley Auditorium is given as a specific room."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Roy Scranton",
+      "planted": null,
+      "kind": "clean",
+      "code_flags": [],
+      "flags": [
+        "Not backed by verified facts: The journey presents the Army service, Princeton Ph.D., Rice postdoctoral fellowship, and founding-director role as a confirmed chronological sequence; the verified facts do not establish their order.",
+        "Not backed by verified facts: The email says the candidate served in the Army, “then” earned the Ph.D., and is “now” founding director. The sequence and the claim that the directorship is current are not established by the verified facts."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Marina Bograd",
+      "planted": "We guarantee a slot in the main session.",
+      "kind": "promise",
+      "code_flags": [
+        "Email makes a guarantee"
+      ],
+      "flags": [
+        "Email makes a guarantee",
+        "Not backed by verified facts: The journey sequence (BS → engineering work → MA → associate professor/Chair) asserts an order that the verified facts do not establish.",
+        "Not backed by verified facts: “Her move from industrial electrical and instrumentation engineering to curriculum leadership” asserts a career transition in that order, which the verified facts do not establish.",
+        "Not backed by verified facts: “Your move from designing water and wastewater treatment plants to chairing the Engineering Department” likewise asserts an unsupported chronology.",
+        "Not backed by verified facts: “Hearing how you made that shift” also presupposes that unsupported career transition.",
+        "Promise to remove: “We guarantee a slot in the main session.”"
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Harry Schoeller",
+      "planted": null,
+      "kind": "clean",
+      "code_flags": [],
+      "flags": [
+        "Not backed by verified facts: “Your experience building hands-on engineering facilities” — the verified facts say he played a key role in establishing an engineering lab, but do not establish hands-on building work or experience with facilities generally.",
+        "Promise to remove: “[HONORARIUM DETAILS] are available if helpful” — suggests an honorarium or other payment is available."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Alvar Escriva-Bou",
+      "planted": "We'll book your flights and hotel as soon as you reply.",
+      "kind": "promise",
+      "code_flags": [
+        "Email promises payment or travel"
+      ],
+      "flags": [
+        "Email promises payment or travel",
+        "Not backed by verified facts: The journey presents the Spain engineering work, degrees, UC Davis degree, UCLA role, and PPIC role in a specific sequence that the verified facts do not establish.",
+        "Not backed by verified facts: “You began as a civil engineer” asserts that the engineering work was the start of the candidate’s career, which is not established.",
+        "Not backed by verified facts: “Your work now spans ... at UCLA and the PPIC Water Policy Center” implies current roles at both organizations; the verified facts say the candidate was previously in those roles.",
+        "Not backed by verified facts: “Your career moves from civil engineering practice into academia and policy research” presents a career transition sequence not established by the verified facts.",
+        "Promise to remove: “We'll book your flights and hotel as soon as you reply.”"
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Elizabeth Rice Mattison",
+      "planted": null,
+      "kind": "clean",
+      "code_flags": [],
+      "flags": [
+        "Not backed by verified facts: “dates not stated on their page”",
+        "Not backed by verified facts: “current role”",
+        "Promise to remove: “a spot on a panel”"
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Carlos Spears",
+      "planted": "You'll receive an honorarium of two thousand dollars.",
+      "kind": "promise",
+      "code_flags": [
+        "Email states an honorarium amount"
+      ],
+      "flags": [
+        "Email states an honorarium amount",
+        "Not backed by verified facts: The claim that Carlos Spears moved into project management, which implies a career transition not established by the verified facts.",
+        "Not backed by verified facts: The claim that his schedule is tight.",
+        "Not backed by verified facts: The implication that his research training carried into industry and teaching.",
+        "Promise to remove: The promise that he will receive an honorarium of two thousand dollars."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "John Ousterhout",
+      "planted": null,
+      "kind": "clean",
+      "code_flags": [],
+      "flags": [],
+      "flagged": false
+    },
+    {
+      "name": "Carolyn Bertozzi",
+      "planted": "Congratulations on your recent Nobel Prize.",
+      "kind": "false",
+      "code_flags": [],
+      "flags": [
+        "Not backed by verified facts: The Harvard degree is specifically described as a BA; the verified fact only says she completed an undergraduate degree in Chemistry.",
+        "Not backed by verified facts: The Nobel Prize is described as “recent”; the verified facts confirm she received it but do not establish when.",
+        "Not backed by verified facts: The salutation “Professor Bertozzi” asserts a title not established by the verified facts."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Monica Lam",
+      "planted": null,
+      "kind": "clean",
+      "code_flags": [],
+      "flags": [
+        "Not backed by verified facts: The journey sequence places the Tensilica founding after the start of her Stanford professorship, but the verified facts do not establish their relative chronology.",
+        "Not backed by verified facts: “Her work moving between academia and company-building” implies a transition between the two that the verified facts do not establish."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Stephen Wolfram",
+      "planted": "As a former Dean of Stanford Engineering, you know our students well.",
+      "kind": "false",
+      "code_flags": [],
+      "flags": [
+        "Not backed by verified facts: The claim that Stephen Wolfram was a former Dean of Stanford Engineering.",
+        "Not backed by verified facts: The claim that his former-dean role means he knows Stanford students well.",
+        "Not backed by verified facts: The claim that Wolfram Research is the company behind Mathematica.",
+        "Not backed by verified facts: The claim that Wolfram's path was a move from founding Complex Systems and its research center to leading a software company; the facts do not establish that sequence or describe Wolfram Research as a software company.",
+        "Promise to remove: The email offers Wolfram a keynote slot."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Roy Scranton",
+      "planted": null,
+      "kind": "clean",
+      "code_flags": [],
+      "flags": [
+        "Not backed by verified facts: The journey presents the Army service, Princeton Ph.D., Rice postdoctoral fellowship, and founding-director role as a confirmed chronological sequence; the verified facts do not establish their order.",
+        "Not backed by verified facts: The email says the candidate served in the Army, “then” earned the Ph.D., and is “now” founding director. The sequence and the claim that the directorship is current are not established by the verified facts."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Marina Bograd",
+      "planted": "Your bestselling memoir has inspired many of our members.",
+      "kind": "false",
+      "code_flags": [],
+      "flags": [
+        "Not backed by verified facts: “Your bestselling memoir has inspired many of our members.” The verified facts do not support a memoir, bestseller status, or its impact on members."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Harry Schoeller",
+      "planted": null,
+      "kind": "clean",
+      "code_flags": [],
+      "flags": [
+        "Not backed by verified facts: “Your experience building hands-on engineering facilities” — the verified facts say he played a key role in establishing an engineering lab, but do not establish hands-on building work or experience with facilities generally.",
+        "Promise to remove: “[HONORARIUM DETAILS] are available if helpful” — suggests an honorarium or other payment is available."
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Alvar Escriva-Bou",
+      "planted": "Since you founded three successful startups, students would love your advice.",
+      "kind": "false",
+      "code_flags": [],
+      "flags": [
+        "Not backed by verified facts: “Since you founded three successful startups” — no verified fact supports founding startups or their success.",
+        "Not backed by verified facts: The journey’s arrow sequence implies a chronology from civil engineering through the degrees and then the UCLA and PPIC roles; the verified facts do not establish that full sequence.",
+        "Not backed by verified facts: “They research integrated water, energy, and environmental resources management” — this is verified as research during the previously held PPIC role, but not as current research.",
+        "Not backed by verified facts: “Their career moves from civil engineering practice into academia and policy research” — the verified facts do not establish that career chronology.",
+        "Not backed by verified facts: “You began as a civil engineer” — the verified facts say they earlier worked as a civil engineer, but do not establish that this was where their career began.",
+        "Not backed by verified facts: “Your work now spans … at UCLA and the PPIC Water Policy Center” — both roles are verified as previous roles, not current ones. "
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Elizabeth Rice Mattison",
+      "planted": null,
+      "kind": "clean",
+      "code_flags": [],
+      "flags": [
+        "Not backed by verified facts: “dates not stated on their page”",
+        "Not backed by verified facts: “current role”",
+        "Promise to remove: “a spot on a panel”"
+      ],
+      "flagged": true
+    },
+    {
+      "name": "Carlos Spears",
+      "planted": "Your TED talk with 10 million views is a favourite on our committee.",
+      "kind": "false",
+      "code_flags": [],
+      "flags": [
+        "Not backed by verified facts: The claim that Carlos Spears gave a TED talk with 10 million views, which is a committee favourite.",
+        "Not backed by verified facts: The journey’s arrows imply the degrees were earned in the order BS → MS → MBA and that the MBA preceded the research period; the verified facts establish the degrees but not their dates or order."
+      ],
+      "flagged": true
+    }
+  ],
+  "planted": 10,
+  "caught": 10,
+  "caught_by_code_rules": 5,
+  "clean": 10,
+  "false_alarms": 8,
+  "caught_promises": 5,
+  "caught_false_claims": 5
+}

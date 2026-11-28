@@ -97,6 +97,19 @@ def newest_year(claims, this_year):
     return max(years) if years else None
 
 
+def mark_if_dated(c, this_year, max_age):
+    """Warns (and takes 1 fit point off) when every year in the checked facts is older than max_age years.
+    Only a warning: in run 6, skipping such people dropped 3 current staff profiles whose facts happened to
+    mention only degree years (PNNL, ORNL, a 2024 spotlight), so the committee decides."""
+    newest = newest_year(c["verified"], this_year)
+    c["newest_year"] = newest
+    if max_age and newest and newest < this_year - max_age:
+        c["dated"] = True
+        c["points"] -= 1
+        c["reasons"].append(f"Newest year in their checked facts is {newest}; check the page is current")
+    return c
+
+
 def visibility_tier(wiki, citations, talks, stage):
     """well-known: has a Wikipedia page. established: a track record (mid or senior career, 300+ citations or
     3+ talks). emerging: early career with little public record. Shown to the committee; never a measure of worth."""
@@ -221,13 +234,7 @@ def run(cfg, llm, searcher, fetcher, today=None, use_enrich=True, enrich_client=
                                 "url": cand["url"]})
                 seen.setdefault("urls", []).append(cand["url"])  # a thin page: do not pay to read it again
                 continue
-            max_age = (goals.get("digest_mix") or {}).get("max_page_age_years")
-            newest = newest_year(c["verified"], today.year)
-            if max_age and newest and newest < today.year - max_age:
-                skipped.append({"skip": f"{c['name']}: page looks out of date (newest year in its checked facts: "
-                                        f"{newest}); check they are still active before considering", "url": cand["url"]})
-                seen.setdefault("urls", []).append(cand["url"])
-                continue
+            mark_if_dated(c, today.year, (goals.get("digest_mix") or {}).get("max_page_age_years"))
             cap = (goals.get("digest_mix") or {}).get("emerging_max")
             if c["emerging"] and cap is not None and sum(r["emerging"] for r in results) >= cap:
                 skipped.append({"skip": f"{c['name']} is emerging and today's digest already has {cap}; "
