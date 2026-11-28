@@ -83,7 +83,7 @@ budget:
   openai: 75
 daily_budget:
   hopscotch: 3
-  openai: 5
+  openai: 10                # raised from 5 on Nov 28 for 6 extra digests the owner asked for; set back to 5 after
 # Money already used on each key before runs/spend.json started counting (read it from the dashboard).
 already_spent:
   hopscotch: 0
