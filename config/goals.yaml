@@ -19,11 +19,11 @@ pathway_targets:            # at least this many confirmed or invited speakers p
 
 # ---- Money -------------------------------------------------------------------
 # The code refuses any call whose worst-case cost would cross these stops (US dollars).
-# OpenAI: the key holds $100 of credit with no spend limit on OpenAI's side, so the code stops at $60,
-# leaving a $40 margin for estimate error. Prices in scout/llm.py are set above list price on purpose.
+# OpenAI: the key holds $100 of credit with no spend limit on OpenAI's side, so the code stops at $75
+# (owner's choice), leaving a $25 margin for estimate error. Prices in scout/llm.py are set above list price on purpose.
 budget:
   hopscotch: 20             # key limit is $25
-  openai: 60
+  openai: 75
 daily_budget:
   hopscotch: 3
   openai: 5
