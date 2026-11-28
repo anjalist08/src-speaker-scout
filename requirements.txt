@@ -1,0 +1,6 @@
+openai>=1.40
+httpx
+trafilatura
+rapidfuzz
+pyyaml
+pytest
