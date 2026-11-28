@@ -309,6 +309,13 @@ Times are Pacific. PR links point to https://github.com/anjalist08/src-speaker-s
     like everything else). It appears in "At a glance" (shortened) and first in each person's details.
 - **Tests:** 41 pass (new: journey/field pairs change daily).
 
+### 25. Session ran out of time
+- The cloud session reported "out of disk, memory or time". Disk (60 GB free) and memory (15 GB free) were fine,
+  so it was the session time limit. E2 was still running.
+- **Decision:** push everything, write a handoff section in CLAUDE.md, and continue in a new session. E8 results
+  saved: The Conversation 15/15 listed and 6/6 links correct; Stanford English 15/15 and 6/6; Bioengineering 3/3
+  and 3/3; Sloan and HHMI pages listed 0 people (names not linked to profiles), a known limit of harvesting.
+
 ## Next steps
 1. Second real run with the fixes (expect real candidates in the digest).
 2. Run E1, judge-alone, E3, E4, E5, E6, E8, then E2 (most expensive), and write `eval/results/summary.md`.
