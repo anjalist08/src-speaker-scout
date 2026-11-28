@@ -160,3 +160,14 @@ def test_paged_directory_reads_a_different_page_each_day():
     assert urls[:3] == ["https://x.org/authors", "https://x.org/authors?page=2", "https://x.org/authors?page=3"]
     assert urls[3:] == urls[:3]
     assert discover.directory_url({"url": "https://y.org/p"}, 5) == "https://y.org/p"
+
+
+def test_directory_choice_mixes_kinds_and_includes_a_non_academic_one():
+    src = {"directories": [{"url": f"u{i}", "kind": k} for i, k in enumerate(
+        ["career_stories", "stanford", "stanford", "fellowship", "college", "industry_lab", "industry_lab"])]}
+    seen = {"directories": {f"u{i}": "2026-11-28" for i in range(7)}}  # all read today: a tie
+    picked = discover.pick_directories(src, seen, 3)
+    kinds = [d["kind"] for d in picked]
+    assert "industry_lab" in kinds and len(set(kinds)) == 3
+    seen["directories"]["u5"] = "2026-11-28T18:00:00"  # the first industry lab was just read
+    assert discover.pick_directories(src, seen, 3)[0]["url"] == "u6"  # so the other one takes its turn

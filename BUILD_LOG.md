@@ -617,6 +617,21 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
   Also seen: 6 academics held back by the 2-per-sector cap (the variety rule working as designed; they stay eligible).
 - **Tests:** 52 pass.
 
+- **Owner:** if a digest has fewer than 5 people because of the mix caps, add the held-back people so every digest
+  has at least 5. **Done:** people held by the emerging or per-sector cap are kept in memory; if the run ends short,
+  they are added best fit first (they were already read and checked, so only the draft costs anything), and the run
+  notes say "Added X above the 2-per-sector cap (academia) so the digest has 5 people". When a digest is full, the
+  caps still hold people back for later. Tradeoff noted: topping up mostly adds academics, so it works against the
+  variety the cap was for; the directory fix below pushes the other way.
+- **Owner asked why run 7 had no industry people and run 8 only 3 people. Answer:** (1) **[AI error]** directory
+  rotation stored only the date; after the first run today every directory tied on "2026-11-28", so every extra run
+  read the first directories in the file, which are all academic (The Conversation, Stanford lecturers,
+  fellowships); Microsoft Research and Google Research never came up. (2) Run 8's 18-page cap went on 5 San Jose State
+  pages rejected by the name bug, 3 thin pages, 6 academics held by the sector cap and 1 failed fetch, leaving 3.
+  **Fix:** directories are stamped with date and time, and each run takes at most one directory per kind and always
+  one non-academic directory (industry lab) when there is one. Test added.
+- **Tests:** 53 pass.
+
 ## Next steps
 1. Owner: rehearse the talk; committee interviews and quotes after the showcase.
 2. Watch the scheduled 3pm runs (Sun Nov 29, Mon Nov 30) for the new rules working live (dated-page warnings,
