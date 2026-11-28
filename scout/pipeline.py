@@ -5,6 +5,7 @@ discover -> fetch -> extract (model A) -> quote check (code) -> judge (model B, 
 -> profile + invitation draft (writer) -> checker (code rules + judge) -> digest
 """
 import datetime
+import re
 import time
 
 from . import discover, enrich, fit, judge, pathway, roster, writer
@@ -56,6 +57,7 @@ def assess(llm, fetcher, cand, rows, goals, use_enrich=True, enrich_client=None)
     fields = sorted({t.split(":", 1)[1].strip() for c in verified for t in c["tags"] if t.startswith("field:")})
     talks = sum(1 for c in verified if "talk" in c["tags"])
     current = next((c["claim"] for c in verified if "current" in c["tags"]), "")
+    current = re.sub(r"^(current(ly)?( role)?:?\s*)", "", current, flags=re.I).strip()
 
     wiki = cites = orcid = None
     if use_enrich:

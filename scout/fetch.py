@@ -10,7 +10,8 @@ import urllib.robotparser
 
 import httpx
 
-UA = "SRCSpeakerScout/0.1 (student conference project; every result is reviewed by a person)"
+UA = ("SRCSpeakerScout/0.1 (+https://github.com/anjalist08/src-speaker-scout; student conference project; "
+      "every result is reviewed by a person)")
 BLOCKED_DOMAINS = ("linkedin.com", "facebook.com", "instagram.com", "x.com", "twitter.com",
                    "tiktok.com", "youtube.com", "reddit.com")
 MAX_CHARS = 30000
@@ -35,6 +36,12 @@ def html_to_text(raw: str) -> str:
     head = _heading(raw)
     body = _body_text(raw)
     return f"{head}\n{body}" if head and head not in body[:300] else body
+
+
+def plain_text(raw: str) -> str:
+    """Every visible word, without the main-content filtering (directory lists often get filtered out)."""
+    raw = re.sub(r"(?is)<(script|style|noscript).*?</\1>", " ", raw)
+    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw))).strip()
 
 
 def _body_text(raw: str) -> str:
@@ -101,6 +108,7 @@ class Fetcher:
         return {
             "url": url,
             "text": text,
+            "full_text": plain_text(raw)[:MAX_CHARS * 2],
             "links": extract_links(raw, url),
             "fetched_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
             "hash": hashlib.sha256(text.encode()).hexdigest()[:16],

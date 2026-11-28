@@ -97,10 +97,11 @@ def harvest(llm, page, max_people=15):
     """Lists people on a directory page. Keeps only names found in the page text and links found in the page."""
     links = page["links"]
     link_lines = "\n".join(f"{label} -> {url}" for label, url in links[:400] if label)
+    text = page.get("full_text") or page["text"]
     user = (
         "List the individual people on this page who have their own profile or bio link. "
         'Return {"people": [{"name": "", "profile_url": ""}]}, copying each URL exactly from the link list. '
-        f"At most {max_people} people.\n\n<page_text>\n{page['text'][:12000]}\n</page_text>\n\n<links>\n{link_lines[:12000]}\n</links>"
+        f"At most {max_people} people.\n\n<page_text>\n{text[:12000]}\n</page_text>\n\n<links>\n{link_lines[:12000]}\n</links>"
     )
     data = llm.json("planner", HARVEST_SYSTEM, user, max_tokens=4000)
     real_links = {u for _, u in links}
@@ -109,7 +110,7 @@ def harvest(llm, page, max_people=15):
         if not isinstance(p, dict):
             continue
         name, url = str(p.get("name") or "").strip(), str(p.get("profile_url") or "").strip()
-        if name_on_page(name, page["text"]) and url in real_links and not blocked(url):
+        if name_on_page(name, text) and url in real_links and not blocked(url):
             out.append({"url": url, "hint_name": name})
         else:
             dropped.append({"name": name, "url": url})
