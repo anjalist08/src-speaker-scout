@@ -253,6 +253,25 @@ Times are Pacific. PR links point to https://github.com/anjalist08/src-speaker-s
   is given those details and told they are allowed. E5 will be re-run with this checker.
 - **Tests:** 38 pass (new: location groups, visibility tiers, emerging cap holds people back without marking them seen).
 
+### 22. Broader span of people, variety cap, "At a glance" summary
+- **Run 3 (Actions)** succeeded with location and tiers; Anjali reviewed the email.
+- **Owner feedback:** include many walks of life (professors, industry, startups, high school dropouts,
+  academia to industry and back, deep research at large tech companies, environmental, business, biology, drug
+  discovery in government or private companies). And put a short list first (name plus title and organisation),
+  details after, so she does not scroll through each person to see the next.
+- **Decisions:**
+  - `lenses` in goals.yaml: 14 walks of life, written as plain descriptions the committee can edit. Each run takes
+    the next 6 in turn (one search each) plus one search for the biggest career-path gap, so every lens comes up
+    within about two runs. The planner model turns each description into a search query; never names.
+  - Variety cap: `digest_mix.max_per_sector: 2` (current sector from checked "current" claims: startup, industry,
+    government, nonprofit, academia). People over the cap are held for a later digest, not marked seen.
+  - Per-run caps raised to 18 pages and 7 searches so the caps can still fill 5 slots (about $0.70 OpenAI a run,
+    under the $5 daily stop).
+  - Digest starts with "At a glance": one line per person with name, role, location, sector, visibility tier and
+    career path; full details follow under "Details".
+  - `tools/merge_ledger.py` merges the Actions and local copies of the spend ledger (mine + their increase).
+- **Tests:** 40 pass (new: lens choice and rotation, sector cap, glance list before details).
+
 ## Next steps
 1. Second real run with the fixes (expect real candidates in the digest).
 2. Run E1, judge-alone, E3, E4, E5, E6, E8, then E2 (most expensive), and write `eval/results/summary.md`.

@@ -95,3 +95,14 @@ def test_digest_caps_emerging_people(tmp_path):
     assert sum(c["emerging"] for c in r["candidates"]) <= 1
     held = [s for s in r["skipped"] if "kept for a later digest" in s["skip"]]
     assert all(s["url"] not in r["seen"].get("urls", []) for s in held)  # held back, not marked seen
+
+
+def test_sector_cap_and_glance_list(tmp_path):
+    cfg = setup(tmp_path)
+    cfg["goals"]["digest_mix"] = {"max_per_sector": 1}
+    r = pipeline.run(cfg, FakeLLM(), FakeSearch(), FakeFetcher(), today=datetime.date(2026, 11, 28), use_enrich=False)
+    assert len(r["candidates"]) == 1  # both fixture people are in academia
+    assert any("kept for a later digest" in s["skip"] for s in r["skipped"])
+    md = digest.render(r)
+    assert md.index("## At a glance") < md.index("## Details")
+    assert "1. **" in md.split("## Details")[0]

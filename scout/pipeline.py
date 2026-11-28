@@ -66,6 +66,7 @@ def assess(llm, fetcher, cand, rows, goals, use_enrich=True, enrich_client=None)
         cites = enrich.citations(ex["name"], enrich_client)
         orcid = enrich.orcid_record(ex["name"], page["text"], enrich_client)
     tier = visibility_tier(wiki, cites, talks, ex["career_stage"])
+    sector = current_sector(verified, ex["institution_type"])
     emerging = tier == "emerging"
 
     c = {
@@ -74,7 +75,7 @@ def assess(llm, fetcher, cand, rows, goals, use_enrich=True, enrich_client=None)
         "page_hash": page["hash"], "current_role": current, "career_stage": ex["career_stage"],
         "institution_type": ex["institution_type"], "pathway": path, "pathway_why": path_why,
         "fields": fields, "talks": talks, "wikipedia": wiki, "citations": cites, "orcid": orcid,
-        "emerging": emerging, "tier": tier, "location": ex.get("location") or {},
+        "emerging": emerging, "tier": tier, "sector": sector, "lens": cand.get("lens", ""), "location": ex.get("location") or {},
         "location_text": geo.describe(ex.get("location")), "location_group": geo.classify(ex.get("location"))[0],
         "verified": verified, "partial": partial, "unsupported": unsupported,
         "no_quote": no_quote, "claims_total": len(ex["claims"]),
@@ -91,6 +92,21 @@ def visibility_tier(wiki, citations, talks, stage):
     if stage in ("mid", "senior") or (citations or 0) >= 300 or talks >= 3:
         return "established"
     return "emerging"
+
+
+SECTOR_ORDER = ("startup", "industry", "government", "nonprofit", "academia")
+INSTITUTION_SECTOR = {"company": "industry", "startup": "startup", "nonprofit": "nonprofit", "government": "government",
+                      "research university": "academia", "teaching university": "academia",
+                      "community college": "academia", "international university": "academia"}
+
+
+def current_sector(verified, institution_type):
+    """The person's main sector now, from the checked 'current' claims (non-academic sectors win ties)."""
+    now = {t.split(":", 1)[1] for c in verified if "current" in c["tags"] for t in c["tags"] if t.startswith("sector:")}
+    for s in SECTOR_ORDER:
+        if s in now:
+            return s
+    return INSTITUTION_SECTOR.get(institution_type, "other")
 
 
 def draft_and_check(llm, cand, rows, goals):
@@ -154,7 +170,8 @@ def run(cfg, llm, searcher, fetcher, today=None, use_enrich=True, enrich_client=
     searched = []
     if searcher.name != "none" and caps["queries"] > 0:
         try:
-            queries = discover.plan_queries(llm, gaps, fields_have, caps["queries"])
+            queries = discover.plan_queries(llm, gaps, fields_have, caps["queries"],
+                                            goals.get("lenses") or [], today.toordinal())
         except BudgetExceeded as e:
             queries = []
             notes.append(f"Budget stop while planning searches: {e}")
@@ -188,6 +205,11 @@ def run(cfg, llm, searcher, fetcher, today=None, use_enrich=True, enrich_client=
                 skipped.append({"skip": f"{c['name']} is emerging and today's digest already has {cap}; "
                                         "kept for a later digest", "url": cand["url"]})
                 continue  # not marked seen, so they can appear on another day
+            per_sector = (goals.get("digest_mix") or {}).get("max_per_sector")
+            if per_sector is not None and sum(r["sector"] == c["sector"] for r in results) >= per_sector:
+                skipped.append({"skip": f"{c['name']} ({c['sector']}): today's digest already has {per_sector} "
+                                        f"people from {c['sector']}; kept for a later digest", "url": cand["url"]})
+                continue  # not marked seen
             if norm(c["name"]) in known or norm(c["name"]) in dnc:
                 skipped.append({"skip": f"{c['name']} is already known or on the do-not-contact list", "url": cand["url"]})
                 continue
