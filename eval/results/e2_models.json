@@ -1,0 +1,302 @@
+{
+  "haiku-5.5": {
+    "model": "hopscotch:anthropic/claude-haiku-5-5",
+    "totals": {
+      "all": {
+        "A_extractor": {
+          "kept": 118,
+          "true": 118,
+          "invented": 0,
+          "gold_found": 118,
+          "gold_total": 342
+        },
+        "B_quote_check": {
+          "kept": 117,
+          "true": 117,
+          "invented": 0,
+          "gold_found": 117,
+          "gold_total": 342
+        },
+        "C_judge": {
+          "kept": 71,
+          "true": 71,
+          "invented": 0,
+          "gold_found": 71,
+          "gold_total": 342
+        },
+        "D_judge_context": {
+          "kept": 113,
+          "true": 113,
+          "invented": 0,
+          "gold_found": 113,
+          "gold_total": 342
+        },
+        "pages": 12
+      },
+      "emerging": {
+        "A_extractor": {
+          "kept": 58,
+          "true": 58,
+          "invented": 0,
+          "gold_found": 58,
+          "gold_total": 122
+        },
+        "B_quote_check": {
+          "kept": 57,
+          "true": 57,
+          "invented": 0,
+          "gold_found": 57,
+          "gold_total": 122
+        },
+        "C_judge": {
+          "kept": 30,
+          "true": 30,
+          "invented": 0,
+          "gold_found": 30,
+          "gold_total": 122
+        },
+        "D_judge_context": {
+          "kept": 56,
+          "true": 56,
+          "invented": 0,
+          "gold_found": 56,
+          "gold_total": 122
+        },
+        "pages": 7
+      },
+      "well_known": {
+        "A_extractor": {
+          "kept": 60,
+          "true": 60,
+          "invented": 0,
+          "gold_found": 60,
+          "gold_total": 220
+        },
+        "B_quote_check": {
+          "kept": 60,
+          "true": 60,
+          "invented": 0,
+          "gold_found": 60,
+          "gold_total": 220
+        },
+        "C_judge": {
+          "kept": 41,
+          "true": 41,
+          "invented": 0,
+          "gold_found": 41,
+          "gold_total": 220
+        },
+        "D_judge_context": {
+          "kept": 57,
+          "true": 57,
+          "invented": 0,
+          "gold_found": 57,
+          "gold_total": 220
+        },
+        "pages": 5
+      }
+    },
+    "cost_usd": 0.1001,
+    "seconds_per_page": 10.18
+  },
+  "sonnet-5.5": {
+    "model": "hopscotch:anthropic/claude-sonnet-5-5",
+    "totals": {
+      "all": {
+        "A_extractor": {
+          "kept": 116,
+          "true": 116,
+          "invented": 0,
+          "gold_found": 116,
+          "gold_total": 342
+        },
+        "B_quote_check": {
+          "kept": 114,
+          "true": 114,
+          "invented": 0,
+          "gold_found": 114,
+          "gold_total": 342
+        },
+        "C_judge": {
+          "kept": 85,
+          "true": 85,
+          "invented": 0,
+          "gold_found": 85,
+          "gold_total": 342
+        },
+        "D_judge_context": {
+          "kept": 106,
+          "true": 106,
+          "invented": 0,
+          "gold_found": 106,
+          "gold_total": 342
+        },
+        "pages": 12
+      },
+      "emerging": {
+        "A_extractor": {
+          "kept": 53,
+          "true": 53,
+          "invented": 0,
+          "gold_found": 53,
+          "gold_total": 122
+        },
+        "B_quote_check": {
+          "kept": 53,
+          "true": 53,
+          "invented": 0,
+          "gold_found": 53,
+          "gold_total": 122
+        },
+        "C_judge": {
+          "kept": 37,
+          "true": 37,
+          "invented": 0,
+          "gold_found": 37,
+          "gold_total": 122
+        },
+        "D_judge_context": {
+          "kept": 50,
+          "true": 50,
+          "invented": 0,
+          "gold_found": 50,
+          "gold_total": 122
+        },
+        "pages": 7
+      },
+      "well_known": {
+        "A_extractor": {
+          "kept": 63,
+          "true": 63,
+          "invented": 0,
+          "gold_found": 63,
+          "gold_total": 220
+        },
+        "B_quote_check": {
+          "kept": 61,
+          "true": 61,
+          "invented": 0,
+          "gold_found": 61,
+          "gold_total": 220
+        },
+        "C_judge": {
+          "kept": 48,
+          "true": 48,
+          "invented": 0,
+          "gold_found": 48,
+          "gold_total": 220
+        },
+        "D_judge_context": {
+          "kept": 56,
+          "true": 56,
+          "invented": 0,
+          "gold_found": 56,
+          "gold_total": 220
+        },
+        "pages": 5
+      }
+    },
+    "cost_usd": 0.2338,
+    "seconds_per_page": 6.62
+  },
+  "gemini-3.8-flash": {
+    "model": "hopscotch:google-aistudio/gemini-3.8-flash",
+    "totals": {
+      "all": {
+        "A_extractor": {
+          "kept": 111,
+          "true": 110,
+          "invented": 1,
+          "gold_found": 110,
+          "gold_total": 342
+        },
+        "B_quote_check": {
+          "kept": 111,
+          "true": 110,
+          "invented": 1,
+          "gold_found": 110,
+          "gold_total": 342
+        },
+        "C_judge": {
+          "kept": 98,
+          "true": 98,
+          "invented": 0,
+          "gold_found": 98,
+          "gold_total": 342
+        },
+        "D_judge_context": {
+          "kept": 104,
+          "true": 104,
+          "invented": 0,
+          "gold_found": 104,
+          "gold_total": 342
+        },
+        "pages": 12
+      },
+      "emerging": {
+        "A_extractor": {
+          "kept": 53,
+          "true": 53,
+          "invented": 0,
+          "gold_found": 53,
+          "gold_total": 122
+        },
+        "B_quote_check": {
+          "kept": 53,
+          "true": 53,
+          "invented": 0,
+          "gold_found": 53,
+          "gold_total": 122
+        },
+        "C_judge": {
+          "kept": 46,
+          "true": 46,
+          "invented": 0,
+          "gold_found": 46,
+          "gold_total": 122
+        },
+        "D_judge_context": {
+          "kept": 50,
+          "true": 50,
+          "invented": 0,
+          "gold_found": 50,
+          "gold_total": 122
+        },
+        "pages": 7
+      },
+      "well_known": {
+        "A_extractor": {
+          "kept": 58,
+          "true": 57,
+          "invented": 1,
+          "gold_found": 57,
+          "gold_total": 220
+        },
+        "B_quote_check": {
+          "kept": 58,
+          "true": 57,
+          "invented": 1,
+          "gold_found": 57,
+          "gold_total": 220
+        },
+        "C_judge": {
+          "kept": 52,
+          "true": 52,
+          "invented": 0,
+          "gold_found": 52,
+          "gold_total": 220
+        },
+        "D_judge_context": {
+          "kept": 54,
+          "true": 54,
+          "invented": 0,
+          "gold_found": 54,
+          "gold_total": 220
+        },
+        "pages": 5
+      }
+    },
+    "cost_usd": 0.1512,
+    "seconds_per_page": 11.18
+  }
+}
