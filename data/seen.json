@@ -2,20 +2,34 @@
   "directories": {
     "https://bioengineering.stanford.edu/people/lecturers": "2026-11-27",
     "https://english.stanford.edu/people/lecturers": "2026-11-27",
-    "https://theconversation.com/institutions/stanford-university-1196/authors": "2026-11-27"
+    "https://schmidtsciencefellows.org/fellows/": "2026-11-27",
+    "https://sloan.org/fellowships/2026-Fellows": "2026-11-27",
+    "https://theconversation.com/institutions/stanford-university-1196/authors": "2026-11-27",
+    "https://www.hhmi.org/programs/hanna-h-gray-fellows": "2026-11-27"
   },
   "names": [
     "Aaron LeBlanc",
     "Abigail Easter",
     "Adam Bertscher",
+    "Carmen Amo Alonso",
     "Cary Lane",
-    "Jenny L. McFadden"
+    "Elena Adams",
+    "Gabrielle Kahn",
+    "Jenny L. McFadden",
+    "Melinda Gibbs",
+    "Noora Almarri"
   ],
   "urls": [
+    "https://schmidtsciencefellows.org/fellow/carmen-amo-alonso",
+    "https://schmidtsciencefellows.org/fellow/elena-adams",
+    "https://schmidtsciencefellows.org/fellow/noora-almarri",
     "https://theconversation.com/profiles/aaron-leblanc-1006016",
     "https://theconversation.com/profiles/abigail-easter-1196562",
     "https://theconversation.com/profiles/adam-bertscher-1185803",
+    "https://www.gc.cuny.edu/people/robin-g-isserles",
+    "https://www.kbcc.cuny.edu/facultyprofiles/gabriellekahn.html",
     "https://www.qcc.cuny.edu/english/faculty/clane.html",
+    "https://www.waketech.edu/post/faculty-spotlight/993408",
     "https://www.worwic.edu/News-Events/News/2025/faculty-spotlight"
   ]
 }
