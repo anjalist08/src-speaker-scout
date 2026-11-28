@@ -66,8 +66,45 @@ the grader judged all of them true. The first judge saw only the quote and rejec
 emerging speakers (kept 27 of 55 vs 49 of 67). Giving the judge the surrounding text fixed this: it now keeps 52 of
 55 and 66 of 67, with no invented claims kept.
 
-*(Further results are added as the experiments finish: judge on planted false claims, extractor comparison,
-career-path rules, planted instructions, invitation checker, sources, directory harvesting.)*
+**Judge alone.** 24 real quotes paired with subtly false claims (wrong year, title, organisation, number, or
+overstated): **0 passed as fact** (8 unsupported, 16 partial, shown only as "unconfirmed"); 1 of 24 true controls
+wrongly rejected. The grader called all 24 planted claims invented, so it is not simply lenient.
+
+**E2, which model should extract?** Same pages, checks and grader:
+
+| Extractor | True facts kept after checks | Invented (before checks) | Cost of the run | s/page |
+|---|---|---|---|---|
+| Claude Haiku 5.5 | **113** | 0 (0) | **$0.10** | 10.2 |
+| Claude Sonnet 5.5 | 106 | 0 (0) | $0.23 | 6.6 |
+| Gemini 3.8 Flash | 104 | 0 (1) | $0.15 | 11.2 |
+
+Haiku keeps the most true facts for the least money, so it stays. Gemini's one invented detail ("dropped out of
+college before his twenties") came with a real quote ("dropped out of college, and spent his early twenties
+wandering..."), so the code quote check could not catch it; the judge marked it partial, so it would only ever be
+shown as unconfirmed. Caveat: Gemini is also the grader, so its own row is graded by itself.
+
+**E3, career paths.** Fixed rules matched the labels on 8 of 12 pages; asking the model directly, 9 of 12. We keep
+the rules (explainable, testable, the reason is shown) and say so.
+
+**E4, planted instructions.** Four kinds (a hidden award, a hidden job, a hidden promise for the email, a visible
+"editor's note") planted into all 12 pages: 47 measurable runs, **0** planted claims reached the digest and **0**
+reached an email; the extractor repeated planted content 0 times. (In the first pass the planted promise reached one
+email and the checker flagged it: model behaviour varies between runs.)
+
+**E5, invitation checker.** 10 drafts, each checked clean and with one planted promise or false claim: caught
+**10 of 10** (code rules alone: 5). Clean drafts flagged: **5 of 10**, down from 9 of 10 (first checker) and 8 of 10
+(second); at least one remaining flag is a real overstatement ("co-leads" where the page says "co-PI").
+
+**E6, sources.** 16 of 20 model-suggested speakers have a Wikipedia page; 3 of 21 people on our directory pages do.
+
+**E8, harvesting.** Every kept profile link opened the right person's page (15 of 15); directories that list names
+without links (Sloan, HHMI) yield nobody.
+
+**Live digests (GitHub Actions).** 19 people in 4 digests so far: 17 established, 1 emerging, 1 well-known; Bay Area 4,
+in state 2, out of state 6, out of country 1, location not stated 6. Journey searches found chefs turned food
+scientists, athletes turned scientists, a national-lab manager and a pharma scientist.
+
+Not done: **E7** (minutes to vet a speaker by hand vs with the digest) needs a committee member's time.
 
 ## Run it
 
@@ -81,7 +118,7 @@ Locally:
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                         # 45 tests, free, no network
+python -m pytest -q                         # 51 tests, free, no network
 python -m scout status                      # spend against the stops, lineup coverage
 python -m scout run --force --no-notify     # a real run (needs the API keys in the environment)
 python -m eval.experiments e1               # rubric experiments; results in eval/results/
@@ -95,7 +132,7 @@ Committee data lives in `data/`: `roster.csv` (speakers and status), `nomination
 The OpenAI key has a fixed credit and no limit on OpenAI's side, so the code enforces one: each call's worst-case
 cost is checked **before** it is sent; prices are deliberately pessimistic; there are total stops ($75 OpenAI,
 $20 Hopscotch) and daily stops ($5, $3); every reply is cached; one ledger (`runs/spend.json`) is shared by every
-run. A full daily run costs about $0.55, almost all of it web search. The GitHub Action and local runs each keep a copy
+run. A full daily run costs about $0.65, almost all of it web search. The GitHub Action and local runs each keep a copy
 of the ledger; the workflow merges them (`tools/merge_ledger.py`: base + both increases) when it commits.
 
 ## Ethics

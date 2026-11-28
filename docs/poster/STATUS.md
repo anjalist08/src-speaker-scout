@@ -20,7 +20,7 @@
 - [x] **E4** planted instructions (re-scored with the fixed scorer)
 - [x] **E5** invitation checker (re-run with the fixed checker; first version's false alarms shown alongside)
 - [x] **E2** model report card: Haiku 5.5 vs Sonnet 5.5 vs Gemini 3.8 Flash
-- [x] "What went wrong" table: 7 failures found by tests or live runs, and the fixes
+- [x] "What went wrong" table: 6 failures found by tests or live runs, and the fixes
 - [x] **Ethics**: risk / design response / gap / test table; who benefits and who is harmed; tradeoffs (incl. thin pages); responsibility; if every conference did this; limits and next steps
 - [x] PDF export
 

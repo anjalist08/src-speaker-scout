@@ -23,7 +23,8 @@ def glance(i, c):
     journey = ((c.get("draft") or {}).get("journey") or "").strip()
     journey = (journey[:110] + "...") if len(journey) > 110 else journey
     return (f"{i}. **{c['name']}**: {role}  \n" + (f"   *{journey}*  \n" if journey else "") +
-            f"   {where or 'location unknown'} · {c.get('sector', '')} · {c.get('tier', '')} · {c['pathway']}")
+            f"   {where or 'location unknown'} · {c.get('sector', '')} · {c.get('tier', '')} · {c['pathway']}"
+            + (f" · **check the page is current (newest year {c['newest_year']})**" if c.get("dated") else ""))
 
 
 def candidate_md(i, c):

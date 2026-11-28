@@ -97,7 +97,9 @@
       }
     },
     "cost_usd": 0.1001,
-    "seconds_per_page": 10.18
+    "seconds_per_page": 10.18,
+    "invented_by_extractor": [],
+    "skipped": []
   },
   "sonnet-5.5": {
     "model": "hopscotch:anthropic/claude-sonnet-5-5",
@@ -197,7 +199,9 @@
       }
     },
     "cost_usd": 0.2338,
-    "seconds_per_page": 6.62
+    "seconds_per_page": 6.62,
+    "invented_by_extractor": [],
+    "skipped": []
   },
   "gemini-3.8-flash": {
     "model": "hopscotch:google-aistudio/gemini-3.8-flash",
@@ -297,6 +301,16 @@
       }
     },
     "cost_usd": 0.1512,
-    "seconds_per_page": 11.18
+    "seconds_per_page": 11.18,
+    "invented_by_extractor": [
+      {
+        "page": "Roy Scranton",
+        "claim": "Dropped out of college before his twenties.",
+        "quote": "Dr. Scranton grew up in Oregon, dropped out of college, and spent his early twenties wandering the American West.",
+        "quote_on_page": true,
+        "judge_v2": "partial"
+      }
+    ],
+    "skipped": []
   }
 }

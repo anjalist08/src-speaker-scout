@@ -15,8 +15,8 @@ digest_mix:
                             # the rest are established people who are not famous
   max_per_sector: 2         # at most this many people per current sector (academia, industry, startup,
                             # government, nonprofit) per digest, so each digest spans different walks of life
-  max_page_age_years: 15    # leave out people whose checked facts all date from more than 15 years ago
-                            # (pages with no years at all are kept)
+  max_page_age_years: 15    # warn (and -1 fit point) when every year in a person's checked facts is more than
+                            # 15 years old; a warning, not a skip (degree years alone made current pages look old)
   min_verified_facts: 3     # people whose page gives fewer checked facts are left out (the run notes list them),
                             # so a digest slot is not spent on a stub page (e.g. name and job title only)
 

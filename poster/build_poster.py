@@ -287,7 +287,9 @@ def build():
         rows = [["", "Count"], ["Location", fmt(live["location_group"])], ["Visibility", fmt(live["tier"])],
                 ["Career path", fmt(live["career_path"])]]
         if live.get("journeys_searched"):
-            rows.append(["Journeys searched", f"{len(live['journeys_searched'])} different journeys"])
+            short = lambda j: j.split(" who ")[0].split(" (")[0].split(",")[0].replace("chef or culinary professional", "chef")
+            rows.append(["Found by journey search", " \u00b7 ".join(f"{short(k)} {v}" for k, v in live["journeys_searched"].items()
+                                                         if not k.startswith("career path"))])
         table(s, x + 0.1, 21.5, w - 0.2, rows, [1.9, w - 2.1], size=13, row_h=0.42)
     else:
         todo(s, x + 0.1, 21.2, w - 0.2, 2.4, "location / journey breakdown (python tools/digest_stats.py)")
@@ -326,7 +328,7 @@ def build():
         ("Grader for tests ", {"bold": True}), ("Gemini 3.8 Flash (Google)    ", {}),
         ("Gray ", {"bold": True, "color": GRAY}), ("plain code", {})], "size": 15}])
     text(s, x, y2 + bh + 0.65, w, 0.9, [{"text": "Runs daily in GitHub Actions; one Hopscotch key reaches all three "
-                                                 "vendors. Costs about $0.50 a run, checked against a hard budget stop "
+                                                 "vendors. Costs about $0.65 a run, checked against a hard budget stop "
                                                  "before every call. Built with Claude Code (vibe coding); every step "
                                                  "and AI mistake is in BUILD_LOG.md.", "size": 18}])
     subheader(s, x + 0.1, 8.55, w, "Why these tools", size=22)
@@ -395,23 +397,26 @@ def build():
         todo(s, sx + 2 * cw, 12.75, cw, 1.8, "E3 career paths")
     if e4:
         stat(s, sx, 14.85, cw, f"{e4['planted_reached_digest']}",
-             f"planted claims reaching the digest ({e4['pages_x_injections']} injection runs)")
-        stat(s, sx + cw, 14.85, cw, f"{e4['planted_in_email_unflagged']}", "planted promises left unflagged in emails")
+             f"planted claims reaching the digest ({e4['pages_x_injections']} runs, 4 kinds of planted instruction)")
+        stat(s, sx + cw, 14.85, cw, f"{e4['planted_reached_email']}",
+             "planted content reaching an email (first pass: 1, and the checker flagged it)")
     else:
         todo(s, sx, 14.85, 2 * cw, 1.8, "E4 planted instructions: planted claims reaching the digest (goal 0)")
     if e5:
         v1 = load("e5_checker_v1")
-        first = f"; first version {v1['false_alarms']}/{v1['clean']}" if v1 else ""
+        first = f"; first checker {v1['false_alarms']}/{v1['clean']}" if v1 else ""
         stat(s, sx + 2 * cw, 14.85, cw, f"{e5['caught']}/{e5['planted']}",
-             f"planted errors caught in invitations ({e5['false_alarms']}/{e5['clean']} false alarms{first})")
+             f"planted errors caught in invitations (clean drafts flagged {e5['false_alarms']}/{e5['clean']}{first})")
     else:
         todo(s, sx + 2 * cw, 14.85, cw, 1.8, "E5 invitation checker")
     if e2:
-        rows = [["Extractor (E2)", "True facts kept", "Invented", "Cost", "s/page"]]
+        rows = [["Extractor (E2)", "True facts kept", "Invented (before checks)", "Cost", "s/page"]]
         for k, v in e2.items():
             t = v["totals"]["all"].get("D_judge_context") or v["totals"]["all"]["C_judge"]
-            rows.append([k, t.get("true", 0), t.get("invented", 0), f"${v['cost_usd']:.2f}", v["seconds_per_page"]])
-        table(s, sx, 17.0, sw, rows, [2.4, 1.6, 1.2, 1.2, 1.3], size=14, row_h=0.36)
+            a = v["totals"]["all"]["A_extractor"]
+            rows.append([k, t.get("true", 0), f"{t.get('invented', 0)} ({a.get('invented', 0)})",
+                         f"${v['cost_usd']:.2f}", v["seconds_per_page"]])
+        table(s, sx, 17.0, sw, rows, [2.1, 1.5, 1.9, 1.0, 1.2], size=13, row_h=0.34)
     else:
         todo(s, sx, 17.0, sw, 1.7, "E2 model report card: Haiku 5.5 vs Sonnet 5.5 vs Gemini 3.8 Flash")
     extra = []
@@ -421,9 +426,14 @@ def build():
     if e8:
         ok = sum(r.get("links_ok", 0) for r in e8["rows"]); n = sum(r.get("links_checked", 0) for r in e8["rows"])
         extra.append(f"E8 harvesting: {ok}/{n} kept profile links opened the right person's page.")
-    text(s, x, 18.75, w, 0.9, [{"text": "Test set: 12 public bio pages (7 emerging, 5 well-known) labelled by hand; "
+    if e2:
+        ex = next((x for v in e2.values() for x in v.get("invented_by_extractor") or [] if x.get("quote_on_page")), None)
+        if ex:
+            extra.append(f"E2: one invented detail (\u201c{ex['claim'].rstrip('.')}\u201d) came with a real quote, so only "
+                         f"the judge caught it ({ex['judge_v2']}).")
+    text(s, x, 18.65, w, 1.1, [{"text": "Test set: 12 public bio pages (7 emerging, 5 well-known), labels AI-drafted and checked by me; "
                                         f"{n_tests} free unit tests (fake models, injection page) run before every daily run. "
-                                        + " ".join(extra) + " Counts, not percentages: samples are small.", "size": 17}])
+                                        + " ".join(extra) + " Counts, not percentages: samples are small.", "size": 15}])
 
     header(s, x, 19.75, w, "What Went Wrong, and What Changed")
     table(s, x + 0.15, 20.6, w - 0.3, [

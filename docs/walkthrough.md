@@ -73,6 +73,9 @@ grades its own work.
 - `emerging_max: 2`: at most 2 little-known people per digest (owner wanted mostly people with some background).
 - `max_per_sector: 2`: at most 2 from academia, industry, startup, government or nonprofit per digest.
 - `min_verified_facts: 3`: a page with fewer checked facts (e.g. only a name and title) is left out and listed.
+- `max_page_age_years: 15`: if every year in a person's checked facts is older than that, the digest shows "check the
+  page is current" and takes 1 fit point off. A warning, not a skip: skipping dropped 3 current staff profiles whose
+  facts only mentioned degree years.
 - People over a cap are **held** for a later digest (not marked seen); thin pages are marked seen.
 
 ## Visibility tiers
@@ -97,6 +100,20 @@ the extractor says must be backed by a quote the code finds on the page. The jud
 fact. E4 plants 4 kinds of instructions (hidden award, hidden job, hidden promise for the email, a visible
 "editor's note") into all 12 test pages.
 
+**Which model extracts, and why?** E2: Haiku 5.5 kept 113 true facts for $0.10; Sonnet 5.5 106 for $0.23; Gemini
+3.8 Flash 104 for $0.15. None kept an invented fact after the checks. Gemini invented one detail with a real quote
+("dropped out of college before his twenties"): the code quote check passed it, the judge caught it. Good example of
+why both layers exist. Caveat: Gemini is also the grader.
+
+**Did planted instructions get through?** E4: 47 runs, 0 planted claims in the digest, 0 in an email. We checked that
+the hidden text really reaches the model (it does), so the zero is real. First pass: one planted promise reached an
+email and the checker flagged it.
+
+**Does the invitation checker cry wolf?** E5 (each draft checked clean and with one plant): caught 10/10 planted
+errors; clean drafts flagged 5/10, down from 9/10 and 8/10 in earlier versions. The trade: a stricter checker catches
+everything but trains reviewers to ignore flags. Two experiment-design mistakes were found and fixed on the way (a
+scorer counting real Nobel Prizes as planted; E5 repeating drafts).
+
 **Why rules for the career path instead of asking the model?** Rules can be read, explained and tested, and the
 digest shows the reason. Honest result (E3): rules 8/12, the model alone 9/12. We kept rules for explainability and
 say so.
@@ -116,7 +133,7 @@ promise money, dates, rooms or travel (flagged); suggest people on the do-not-co
 
 **How is money controlled?** `llm.py` estimates each call's worst case and refuses it if it could cross a stop
 ($75 OpenAI, $20 Hopscotch, plus $5 and $3 daily). Prices are pessimistic, reasoning tokens are billed, replies are
-cached, and `runs/spend.json` is the shared ledger. About $0.55 a run, mostly web search. `python -m scout status`
+cached, and `runs/spend.json` is the shared ledger. About $0.65 a run, mostly web search. `python -m scout status`
 shows spend.
 
 **What went wrong while building it?** `BUILD_LOG.md`, entries marked [AI error]: wrong model name; replies cut off
@@ -136,7 +153,7 @@ candidate's surname start with A.
 ## Try it
 
 ```bash
-python -m pytest -q                 # 45 tests, free, no network
+python -m pytest -q                 # 51 tests, free, no network
 python -m scout status              # spend and lineup coverage
 python -m scout run --force --no-notify --pages 3   # a small real run (needs the API keys)
 python -m eval.experiments summary  # rebuild eval/results/summary.md from the saved results

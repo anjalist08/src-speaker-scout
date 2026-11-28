@@ -1,28 +1,40 @@
 {
   "digests": [
     "2026-11-27.md",
-    "2026-11-28-run4-issue21.md"
+    "2026-11-28-2.md",
+    "2026-11-28-run4-issue21.md",
+    "2026-11-28.md"
   ],
-  "candidates": 9,
+  "candidates": 19,
   "location_group": {
-    "Bay Area": 3,
-    "Out of state": 2,
-    "Unknown": 2,
-    "In state": 2
+    "Out of state": 6,
+    "Unknown": 6,
+    "Bay Area": 4,
+    "In state": 2,
+    "Out of country": 1
   },
   "tier": {
-    "established": 9
+    "established": 17,
+    "emerging": 1,
+    "well-known": 1
   },
   "career_path": {
-    "Academia": 4,
-    "Academia to industry": 2,
-    "Other": 2,
-    "Academia-industry-academia": 1
+    "Academia": 6,
+    "Academia to industry": 6,
+    "Other": 4,
+    "Academia-industry-academia": 2,
+    "Industry to academia": 1
   },
   "found_via": {
-    "unknown": 4,
-    "directory": 3,
-    "web search": 2
+    "web search": 10,
+    "directory": 5,
+    "unknown": 4
   },
-  "journeys_searched": {}
+  "journeys_searched": {
+    "chef or culinary professional who became a food or culinary scientist": 3,
+    "athlete or Olympian who became a scientist, engineer or researcher, or a researcher working in sports": 2,
+    "career path: Academia": 1,
+    "government or national-lab scientist (for example NIH, FDA, NASA, NOAA, a national laboratory)": 1,
+    "drug discovery or development scientist at a pharmaceutical or biotech company or in government": 1
+  }
 }
