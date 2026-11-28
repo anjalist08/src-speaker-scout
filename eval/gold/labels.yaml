@@ -1,145 +1,472 @@
-# Hand labels: the answer key for experiments E1 (fact accuracy) and E3 (career paths).
-# Fill this in by READING EACH PAGE YOURSELF, before looking at anything the tool produced.
-# How-to: docs/labelling-guide.md. Only facts that the page itself states count.
+# Labels: the answer key for experiments E1 (fact accuracy) and E3 (career paths).
+# PROVENANCE: drafted by Claude (an AI) from the live pages on 2026-11-27, without seeing any tool output.
+# These are NOT hand labels until a person has checked them against each page.
 #
-# pathway: pick exactly one of
-#   Academia | Industry to academia | Academia to industry | Academia-industry-academia |
+# pathway: Academia | Industry to academia | Academia to industry | Academia-industry-academia |
 #   Academia and startup | Left school, later PhD | Left school, founder | Other
 # career_stage: early | mid | senior | unknown
-# emerging: yes if the person seems not famous (no Wikipedia page, few or no talks listed), else no
-# facts: one line per fact the page states. Add the year in brackets if the page gives one.
-#   Example:  - "Associate professor of engineering at MassBay Community College"
-#             - "Worked as a software engineer at Raytheon [1998]"
+# emerging: yes if the person seems not famous, else no (checked against English Wikipedia)
+# facts: career facts the page itself states; year in brackets if the page gives one.
 
 pages:
   - id: p01
     name: John Ousterhout
     url: https://web.stanford.edu/~ouster/cgi-bin/home.php
-    pathway:
-    career_stage:
-    emerging:
-    current_role:
+    pathway: "Academia-industry-academia"
+    career_stage: senior
+    emerging: no
+    current_role: "Professor, Department of Computer Science, Stanford University (retired from regular teaching)"
     facts:
-      -
-    notes:            # anything odd about the page (outdated, thin, about several people)
+      - "Professor in the Department of Computer Science at Stanford"
+      - "Retired from regular teaching; says CS 190 is unlikely to be offered again"
+      - "No longer taking new research students"
+      - "BS in Physics from Yale University [1975]"
+      - "PhD in Computer Science from Carnegie Mellon University [1980]"
+      - "Professor of Computer Science at UC Berkeley [1980-1994]"
+      - "Left Berkeley to build commercial software [1994]"
+      - "Distinguished Engineer at Sun Microsystems Laboratories [1994-1998]"
+      - "Founded Scriptics Corporation to commercialize Tcl development tools [1998]"
+      - "CEO of Scriptics [1998-2000]"
+      - "Founded Electric Cloud [2002]"
+      - "Worked at Electric Cloud [until 2007]"
+      - "Led development of ElectricAccelerator and ElectricCommander at Electric Cloud"
+      - "Returned to academia in the Stanford Computer Science Department [2008]"
+      - "Berkeley research included the Magic layout editor and the Crystal timing analyzer"
+      - "Berkeley research included the Sprite network operating system"
+      - "Berkeley research included log-structured file systems"
+      - "Berkeley research included the Tcl scripting language and the Tk toolkit"
+      - "Research area: infrastructure for building software systems"
+      - "Research areas: distributed systems, operating systems, storage systems, development frameworks, programming languages"
+      - "Current research focuses on the Homa transport protocol"
+      - "Believes Homa should replace TCP in the datacenter"
+      - "Working on a Homa driver for the Linux kernel"
+      - "Wrote critiques of papers comparing new protocols with Homa, in the Homa Wiki [2022]"
+      - "Taught CS 111 Operating Systems Principles [2021-2024]"
+      - "Taught CS 190 Software Design Studio [2015-2024]"
+      - "Taught CS 140 Operating Systems [2016-2020]"
+      - "Taught CS 142 Web Applications [2015]"
+      - "Gave 'Thoughts for the Weekend' talks on life philosophy as part of CS 111; videos on YouTube"
+      - "Book: A Philosophy of Software Design [2018]"
+      - "Book: Tcl and the Tk Toolkit [1994]"
+      - "Paper: It's Time to Replace TCP in the Datacenter"
+      - "Paper: A Linux Kernel Implementation of the Homa Transport Protocol [2021]"
+      - "Co-authored paper: MilliSort and MilliQuery [2021]"
+      - "Co-authored paper: EPaxos Revisited [2021]"
+      - "Co-authored paper: Homa, a receiver-driven low-latency transport protocol [2018]"
+      - "Article: Always Measure One Level Deeper [2018]"
+      - "Co-authored paper: The RAMCloud Storage System [2015]"
+      - "Co-authored paper: In Search of an Understandable Consensus Algorithm [2014]"
+      - "Article: Scripting, Higher-Level Programming for the 21st Century [1998]"
+      - "Co-authored paper: The Design and Implementation of a Log-Structured File System [1992]"
+      - "Paper: Scheduling Techniques for Concurrent Systems [1982]"
+      - "Stanford Tau Beta Pi Teaching Honor Roll [2023]"
+      - "IEEE TCDP Outstanding Technical Contribution Award [2020]"
+      - "IEEE TCDP High Impact Paper Award for 'Scheduling Techniques for Concurrent Systems' [2020]"
+      - "IEEE Reynold B. Johnson Information Storage Systems Award [2014]"
+      - "Elected to the National Academy of Engineering [2001]"
+      - "ACM Software System Award [1997]"
+      - "ACM Fellow [1994]"
+      - "ACM Grace Murray Hopper Award [1987]"
+      - "UC Berkeley Distinguished Teaching Award [1985]"
+      - "NSF Presidential Young Investigator [1984-1989]"
+      - "NSF Graduate Fellowship [1976-1979]"
+    notes: "Page last updated October 13, 2026. Publications and awards are headed 'Selected'. Year ranges for courses give first and last year listed, not every term."
 
   - id: p02
     name: Carolyn Bertozzi
     url: https://bertozzigroup.stanford.edu/carolyn-bertozzi
-    pathway:
-    career_stage:
-    emerging:
-    current_role:
+    pathway: "Academia"
+    career_stage: senior
+    emerging: no
+    current_role: "Baker Family Director of Sarafan ChEM-H and Anne T. and Robert M. Bass Professor, Stanford University; HHMI Investigator"
     facts:
-      -
-    notes:
+      - "Baker Family Director of Sarafan ChEM-H"
+      - "Anne T. and Robert M. Bass Professor in the Stanford School of Humanities and Sciences"
+      - "Professor by courtesy of Chemical and Systems Biology at Stanford"
+      - "Professor by courtesy of Radiology at Stanford"
+      - "Investigator of the Howard Hughes Medical Institute"
+      - "Undergraduate degree in Chemistry from Harvard University [1988]"
+      - "PhD in Chemistry from UC Berkeley [1993]"
+      - "Postdoctoral work at UCSF in cellular immunology"
+      - "Joined the UC Berkeley faculty [1996]"
+      - "Joined the Stanford faculty [2015]"
+      - "Became co-director and Institute Scholar at Sarafan ChEM-H [2015]"
+      - "Research interests span chemistry and biology"
+      - "Studies cell surface glycosylation related to disease"
+      - "Lab profiles glycosylation changes in cancer, inflammation and bacterial infection"
+      - "Develops diagnostic and therapeutic approaches, most recently in immuno-oncology"
+      - "National Academy of Engineering [2024]"
+      - "ACS Priestly Award [2024]"
+      - "American Association for Cancer Research Award [2023]"
+      - "Nobel Prize in Chemistry [2022]"
+      - "Welch Award in Chemistry [2022]"
+      - "Dickson Prize in Medicine, University of Pittsburgh [2022]"
+      - "Dr H.P. Heineken Prize for Biochemistry and Biophysics [2022]"
+      - "Wolf Prize [2022]"
+      - "AAAS Lifetime Mentor Award [2022]"
+      - "President's Innovator Award, Society for Glycobiology [2020]"
+      - "Nagoya Medal [2020]"
+      - "Chemistry of the Future Solvay Prize [2020]"
+      - "NAS John J. Carty Award [2020]"
+      - "Glenn T. Seaborg Medal, UCLA [2020]"
+      - "F.A. Cotton Medal, Texas A&M University [2020]"
+      - "Gustavus John Esselen Award for Chemistry in the Public Interest [2019]"
+      - "Max Tishler Prize, Harvard [2018]"
+      - "Foreign Member of the Royal Society [2018]"
+      - "National Inventors Hall of Fame inductee [2017]"
+      - "Arthur C. Cope Award [2017]"
+      - "UCSF 150th Anniversary Alumni Excellence Award [2015]"
+      - "Hans Bloemendal Award, Radboud University Nijmegen [2013]"
+      - "Fellow of the National Academy of Inventors [2013]"
+      - "Heinrich Wieland Prize [2012]"
+      - "Elected member of the Institute of Medicine [2011]"
+      - "Tetrahedron Young Investigator Award for Bioorganic and Medicinal Chemistry [2011]"
+      - "Royal Society of Chemistry Bioorganic Chemistry Award [2010]"
+      - "Lemelson-MIT Prize [2010]"
+      - "Albert Hofmann Medal, University of Zurich [2009]"
+      - "Harrison Howe Award [2009]"
+      - "W. H. Nichols Award [2009]"
+      - "Willard Gibbs Medal [2008]"
+      - "Elected member of the German Academy of Sciences Leopoldina [2008]"
+      - "Roy L. Whistler International Award in Carbohydrate Chemistry [2008]"
+      - "Li Ka Shing Women in Science Award [2008]"
+      - "Ernst Schering Prize [2007]"
+      - "Elected member of the National Academy of Sciences [2005]"
+      - "T.Z. and Irmgard Chu Distinguished Professorship in Chemistry [2005]"
+      - "Havinga Medal, Leiden University [2005]"
+      - "Iota Sigma Pi Agnes Fay Morgan Research Award [2004]"
+      - "Elected member of the American Academy of Arts and Sciences [2003]"
+      - "Irving Sigal Young Investigator Award of the Protein Society [2002]"
+      - "Fellow of the American Association for the Advancement of Science [2002]"
+      - "Donald Sterling Noyce Prize for Excellence in Undergraduate Teaching [2001]"
+      - "UC Berkeley Distinguished Teaching Award [2001]"
+      - "ACS Award in Pure Chemistry [2001]"
+      - "Merck Academic Development Program Award [2000]"
+      - "UC Berkeley Department of Chemistry Teaching Award [2000]"
+      - "Presidential Early Career Award in Science and Engineering (PECASE) [2000]"
+      - "MacArthur Foundation Award (Fellowship) [1999]"
+      - "Camille Dreyfus Teacher-Scholar Award [1999]"
+      - "Arthur C. Cope Scholar Award (ACS) [1999]"
+      - "Joel H. Hildebrand Chair in Chemistry [1998-2000]"
+      - "Beckman Young Investigator Award [1998]"
+      - "Prytanean Faculty Award [1998]"
+      - "Glaxo Wellcome Scholar [1998]"
+      - "Research Corporation Research Innovation Award [1998]"
+      - "Office of Naval Research Young Investigator Award [1998]"
+      - "Horace S. Isbell Award in Carbohydrate Chemistry (ACS) [1997]"
+      - "Alfred P. Sloan Research Fellow [1997]"
+      - "Burroughs Wellcome New Investigator Award in Pharmacology [1997]"
+      - "Pew Scholars Award in the Biomedical Sciences [1996]"
+      - "Exxon Education Fund Young Investigator Award [1996]"
+      - "Camille and Henry Dreyfus New Faculty Award [1995]"
+      - "Bruce Mahan Teaching Award [1992]"
+      - "Outstanding Graduate Student Instructor Awards [1989, 1990]"
+      - "Thomas T. Hoopes Undergraduate Thesis Prize [1988]"
+      - "New England American Institute of Chemists Award [1988]"
+      - "Danforth Teaching Award [1987]"
+      - "Phi Beta Kappa [1987]"
+    notes: "Full honors list, so most facts are awards. The bio calls her director while also saying she became co-director in 2015; both are recorded. The page does not mention any company."
 
   - id: p03
     name: Monica Lam
     url: https://usenix.org/conference/usenixsecurity18/speaker-or-organizer/monica-lam-stanford-university
-    pathway:
-    career_stage:
-    emerging:
-    current_role:
+    pathway: "Academia and startup"
+    career_stage: senior
+    emerging: no
+    current_role: "Professor of Computer Science, Stanford University, and Faculty Director of the Stanford MobiSocial Computing Laboratory (as stated on a 2018 conference page)"
     facts:
-      -
-    notes:            # hard case: a 2018 conference page, so it may be out of date
+      - "Professor of Computer Science at Stanford [since 1988]"
+      - "Faculty Director of the Stanford MobiSocial Computing Laboratory"
+      - "Co-PI of the NSF Programmable Open Mobile Internet (POMI) 2020 Expedition [from 2008]"
+      - "Has focused on open software to protect user privacy and disrupt monopolies [from 2008]"
+      - "Leads Almond, an open programmable virtual assistant project"
+      - "Contributions to compilers and architectures for high-performance computing"
+      - "Contributions to open communication platforms for mobile computing"
+      - "Helped found Tensilica, a configurable processor core company"
+      - "Helped found Omlet, an open mobile-gaming social network company"
+      - "ACM Fellow"
+      - "ACM-SIGARCH Most Influential and Best Paper Awards"
+      - "ACM-PLDI Most Influential and Best Paper Awards"
+      - "ACM-SIGSOFT Most Influential and Best Paper Awards"
+      - "Published over 150 papers"
+      - "Publication areas: compilers, computer architecture, operating systems, high-performance computing, databases, security, human-computer interaction"
+      - "Author of Compilers: Principles, Techniques, & Tools (the 'Dragon Book')"
+      - "B.Sc. from the University of British Columbia [1980]"
+      - "PhD from Carnegie Mellon University [1987]"
+      - "Talk: Solving the Next Billion-People Privacy Problem"
+    notes: "Hard case: speaker page for USENIX Security '18, so roles and projects may be out of date. The talk's year comes only from the URL. The award sentence is compressed; it does not say which group gave which award type."
 
   - id: p04
     name: Stephen Wolfram
     url: https://www.stephenwolfram.com/about/
-    pathway:
-    career_stage:
-    emerging:
-    current_role:
+    pathway: "Academia to industry"
+    career_stage: senior
+    emerging: no
+    current_role: "Founder, president and CEO of Wolfram Research"
     facts:
-      -
-    notes:
+      - "Founder and CEO of Wolfram Research"
+      - "President and CEO of Wolfram Research [since 1987]"
+      - "Creator of Mathematica, Wolfram|Alpha and the Wolfram Language"
+      - "Originator of the Wolfram Physics Project"
+      - "Educated at Eton, Oxford and Caltech"
+      - "Published his first scientific paper at age 15"
+      - "PhD in theoretical physics from Caltech by age 20"
+      - "Early work in high-energy physics, quantum field theory and cosmology"
+      - "Started using computers [1973]"
+      - "Began building SMP, a computer algebra system [1979]"
+      - "Released SMP commercially [1981]"
+      - "MacArthur Fellowship, youngest recipient at the time [1981]"
+      - "Began research on the origins of complexity [1981]"
+      - "Research on cellular automata [from 1982]"
+      - "Laid the groundwork for complex systems research"
+      - "Developed the concept of computational irreducibility [mid-1980s]"
+      - "Developed a new randomness generation system"
+      - "Developed a new approach to computational fluid dynamics"
+      - "Founded the journal Complex Systems [1986]"
+      - "Founded the first research center in complex systems [1986]"
+      - "Academic career at Caltech"
+      - "Academic career at the Institute for Advanced Study, Princeton"
+      - "Professor of Physics, Mathematics and Computer Science at the University of Illinois"
+      - "Launched Wolfram Research after his academic career [1987]"
+      - "Began developing Mathematica [1986]"
+      - "First version of Mathematica released [1988]"
+      - "Began dividing time between Mathematica development and research [1991]"
+      - "Developed a new conceptual framework for science [mid-1990s]"
+      - "Book: A New Kind of Science [2002]"
+      - "Work in A New Kind of Science led to the simplest axiom system for logic and simplest universal Turing machine"
+      - "Released Wolfram|Alpha [2009]"
+      - "Created the Wolfram Language [2014]"
+      - "Founded the Wolfram Summer School [2003]"
+      - "Book: An Elementary Introduction to the Wolfram Language [2015]"
+      - "Book of essays: Idea Makers [2016]"
+      - "Book: Adventures of a Computational Explorer [2019]"
+      - "Announced progress toward a fundamental theory of physics [2020]"
+      - "Launched the Wolfram Physics Project [2020]"
+      - "Regarded as an authority on implications of computation and AI"
+      - "Oversees functional design of the company's core products"
+      - "Writes regularly on his Stephen Wolfram Writings site"
+    notes: "Self-promotional tone; evaluative claims (pioneer, paradigm shift) are mostly left out. The page says 'educated at' Eton, Oxford and Caltech and never says he left a program, so no 'Left school' label. The 1987 date for launching the company comes from a later paragraph. A 'Computer History Museum presentation' link has no stated year."
 
   - id: p05
     name: Roy Scranton
     url: https://reilly.nd.edu/people/roy-scranton/
-    pathway:
-    career_stage:
-    emerging:
-    current_role:
+    pathway: "Left school, later PhD"
+    career_stage: senior
+    emerging: no
+    current_role: "Professor of English and Director of the Environmental Humanities Initiative, University of Notre Dame"
     facts:
-      -
-    notes:
+      - "Professor of English at Notre Dame"
+      - "Director of the Environmental Humanities Initiative"
+      - "Founding director of the Notre Dame Environmental Humanities Initiative"
+      - "Essayist, novelist, literary critic and climate philosopher"
+      - "Known for work on war, war literature and the Anthropocene"
+      - "Author of five books"
+      - "Has written for the New York Times, Rolling Stone, MIT Technology Review and the Yale Review"
+      - "Dropped out of college"
+      - "Served in the US Army [2002-2006]"
+      - "Served fourteen months in Iraq"
+      - "Completed a bachelor's degree after the Army"
+      - "B.A. in Liberal Arts from New School University"
+      - "M.A. in Liberal Studies from the New School for Social Research"
+      - "PhD in English from Princeton"
+      - "Essay 'Learning How to Die in the Anthropocene' selected for Best American Science and Nature Writing [2015]"
+      - "Postdoctoral fellow at Rice University's Center for Energy and Environmental Research in the Human Sciences"
+      - "Whiting Fellowship in the Humanities"
+      - "Lannan Literary Fellowship for Fiction"
+      - "Inaugural Teaching Lab Fellow at the Notre Dame Institute for Advanced Study"
+      - "Research interests: environmental humanities, postcolonial Anthropocene studies"
+      - "Research interests: war literature, the novel, literary journalism and the essay"
+      - "Research interests: 20th-century American literature, experimental writing"
+    notes: "No book titles are given. emerging = no only because an English Wikipedia article exists (checked); the labelling guide's count of 4 well-known and 8 less-known pages suggests its author expected 'yes'. Please decide."
 
   - id: p06
     name: Madiha Afzal
     url: https://www.brookings.edu/people/madiha-afzal/
-    pathway:
-    career_stage:
-    emerging:
-    current_role:
+    pathway: "Other"
+    career_stage: unknown
+    emerging: yes
+    current_role: "Not stated; the page lists her as a former Brookings expert"
     facts:
-      -
-    notes:            # hard case: very short page that says "former" expert
+      - "Former Brookings expert"
+      - "Was a nonresident fellow in the Foreign Policy program at Brookings"
+      - "Previously a fellow in the Foreign Policy program at Brookings"
+      - "Previously the David M. Rubenstein Fellow in the Foreign Policy program"
+      - "Article in Lawfare: The second Trump administration turns a blind eye to Afghanistan [2025]"
+      - "Article in Lawfare: The new, and low, normal in US-Pakistan relations [2025]"
+      - "Article in Dawn: Five for 2025, key challenges for Pakistan [2025]"
+      - "Article: In its battle against PTI, Pakistan's new government exposes its own weakness [2024]"
+      - "Co-authored piece: The impact of Iran's attack on Israel [2024]"
+      - "Article: Pakistan's democracy, its military, and America [2024]"
+      - "Article: Pakistan's surprising and marred 2024 election, and what comes next [2024]"
+      - "Event listed: Pakistan's elections and what's next [2024]"
+      - "Co-authored piece: What to know about Pakistan's turbulent national elections [2024]"
+      - "Article: Ahead of elections, Pakistan's democracy stands badly damaged [2023]"
+    notes: "Hard case: the biography is two sentences plus a list of work (first 10 of 180 results). No degrees or dates of service in the visible text. Filter counts show 1 book (title not shown), 25 podcasts and 15 events. A fetch of the page also reported a cut-off hidden meta description mentioning expertise topics and an assistant professorship; excluded because it is not visible. Search results show a fuller, older version of this profile, so a tool reading a cached copy may report facts not listed here. Topic areas are visible only through article titles and tags."
 
   - id: p07
     name: Marina Bograd
     url: https://www.massbay.edu/stem-profile/marina-bograd
-    pathway:
-    career_stage:
-    emerging:
-    current_role:
+    pathway: "Industry to academia"
+    career_stage: senior
+    emerging: yes
+    current_role: "Associate professor and Chair of the Engineering Department, MassBay Community College"
     facts:
-      -
-    notes:
+      - "Associate professor at MassBay Community College"
+      - "Current Chair of the Engineering Department at MassBay"
+      - "Has taught and designed hybrid Engineering Design, CAD and computer application courses for 20 years"
+      - "Has taught at colleges and adult training centers"
+      - "Led educational innovation projects integrating advanced technology and project-based learning into engineering curricula"
+      - "Organized STEM student presentation events"
+      - "Worked as an electrical and instrumentation engineer before teaching"
+      - "Primarily designed water and wastewater treatment plants"
+      - "MA in Adult Education, Training, and Curriculum Design from UOP"
+      - "BS in Electrical Engineering Technology from Northeastern University"
+    notes: "Undated, short. 'UOP' is not expanded on the page. Stage is senior on the strength of 20 years' teaching and a chair role, although the rank is associate professor."
 
   - id: p08
     name: Harry Schoeller
     url: https://germanna.edu/about-germanna/news-events/meet-dr-harry-schoeller-engineering-faculty
-    pathway:
-    career_stage:
-    emerging:
-    current_role:
+    pathway: "Other"
+    career_stage: mid
+    emerging: yes
+    current_role: "Chair of the engineering department, Germanna Community College"
     facts:
-      -
-    notes:
+      - "Chair of the engineering department at Germanna Community College"
+      - "Oversees the mechatronics program"
+      - "Oversees the computer-aided design and drafting (CADD) program"
+      - "Holds a doctorate (referred to as Dr.)"
+      - "Started higher education at a community college"
+      - "Was a PhD student"
+      - "Became a teaching assistant during his PhD after running out of funding"
+      - "Worked as a research engineer before joining Germanna"
+      - "Worked with a consortium of electronics firms including IBM and Lockheed Martin on fundamental research"
+      - "Guided graduate students through master's and PhD research"
+      - "Research on high-temperature electronics"
+      - "Research on thermal interface materials"
+      - "Research on reliability of electronic packages"
+      - "Joined Germanna [2016]"
+      - "Helped integrate hands-on work into the engineering curriculum"
+      - "First-year students now design and build functional prototypes"
+      - "Played a key role in establishing an engineering lab at the Fredericksburg Area Campus"
+      - "Helped shape the program to emphasize real-world application"
+      - "Engaged with local students at a free STEM workshop"
+    notes: "Hard case: news story (by Sydney Gaines), no publication date seen. PhD field and institution not named; the research engineer's employer is not named. Pathway is a judgement call: the page does not say whether that job was inside or outside a university (he supervised graduate students). 'Industry to academia' is the main alternative. Family background is also described but is not a career fact."
 
   - id: p09
     name: Carol McCallum
     url: https://business.leeds.ac.uk/departments-people-work-employment/staff/530/carol-mccallum
-    pathway:
-    career_stage:
-    emerging:
-    current_role:
+    pathway: "Industry to academia"
+    career_stage: senior
+    emerging: yes
+    current_role: "Teaching Fellow, Leeds University Business School (People, Work and Employment)"
     facts:
-      -
-    notes:
+      - "Teaching Fellow at Leeds University Business School"
+      - "Has taught all topics on the main MA HRM option"
+      - "Currently teaches the MA HRM Employment Law option"
+      - "Held posts in industry and the public sector before entering academia"
+      - "First HR Director at Airfix Plastics"
+      - "Worked on recognition of the TGWU trade union at Airfix and held union-management meetings"
+      - "Introduced HR procedures and training schemes at Airfix, including one for injection moulders"
+      - "Set up a union-management health and safety committee and ran inspections at Airfix"
+      - "Worked to repair racial tensions at Airfix"
+      - "Trained part-time in HR at the University of Westminster while at Airfix"
+      - "HR Director at the Arts Council of Great Britain"
+      - "Set up the Arts Council's HR department"
+      - "Supervised staffing matters for the Hayward Gallery and Wigmore Hall"
+      - "Returned to higher education after the Arts Council"
+      - "MA in Industrial Relations and HRM from LSE"
+      - "Research at LSE on HRM in industry and the public sector"
+      - "Senior Lecturer at South Bank University and City University Business School"
+      - "Specialised in industrial and employment relations"
+      - "Taught organisation theory, organisation studies and HRM to undergraduates and postgraduates"
+      - "Taught employee relations and sociology of work"
+      - "Took voluntary redundancy from South Bank"
+      - "Lay member of the London Central Employment Tribunal for 17 years"
+      - "Has since advised on and taken Tribunal cases for employers and employees"
+      - "Does consultancy and training, including for a theatrical agency"
+      - "Experienced in management training, designing her own programmes"
+      - "Specialises in appraisal, performance management and leadership"
+      - "Working paper on globalisation and the new international division of labour [1999]"
+      - "Book: How to Design and Introduce Appraisal Training, Kogan Page [1993]"
+    notes: "Jobs are numbered but undated; may be outdated. Stage is senior because of the long career, despite the title Teaching Fellow."
 
   - id: p10
     name: Alvar Escriva-Bou
     url: https://www.ppic.org/person/alvar-escriva-bou/
-    pathway:
-    career_stage:
-    emerging:
-    current_role:
+    pathway: "Industry to academia"
+    career_stage: mid
+    emerging: yes
+    current_role: "Assistant professor of civil and environmental engineering, UC Davis; adjunct fellow, PPIC Water Policy Center"
     facts:
-      -
-    notes:
+      - "Adjunct fellow with the PPIC Water Policy Center"
+      - "Assistant professor of civil and environmental engineering at UC Davis"
+      - "Previously assistant professor at UCLA"
+      - "Earlier senior fellow at the PPIC Water Policy Center"
+      - "Researched integrated water, energy and environmental resources management"
+      - "Examined groundwater sustainability in the San Joaquin Valley"
+      - "Analyzed California's water accounting system"
+      - "Studied urban drought resilience"
+      - "Investigated energy and climate policies related to water use"
+      - "Worked as a civil engineer on large infrastructure projects in Spain"
+      - "Worked for local and regional governments and consulting firms"
+      - "PhD in water and environmental engineering from the Polytechnic University of Valencia"
+      - "MS in water and environmental engineering from the Polytechnic University of Valencia"
+      - "BS in civil engineering from the Polytechnic University of Valencia"
+      - "MS in agricultural and resource economics from UC Davis"
+      - "Expertise: water systems engineering, water policy, climate change policy"
+      - "Policy brief: Why California Needs a Modern Approach to Accounting for Water [2026]"
+      - "Policy brief: Drought and Groundwater Sustainability in California's Farming Regions [2024]"
+      - "Report: Managing Water and Farmland Transitions in the San Joaquin Valley [2023]"
+    notes: "No dates for jobs or degrees. The three publications are listed under 'Recent Content' without author names. Stage could be argued as early (assistant professor); mid chosen because of earlier careers as engineer and senior fellow."
 
   - id: p11
     name: Elizabeth Rice Mattison
     url: https://hoodmuseum.dartmouth.edu/people/elizabeth-rice-mattison
-    pathway:
-    career_stage:
-    emerging:
-    current_role:
+    pathway: "Other"
+    career_stage: mid
+    emerging: yes
+    current_role: "Andrew W. Mellon Curator of Academic Programming and Curator of European Art, Hood Museum (Dartmouth)"
     facts:
-      -
-    notes:
+      - "Andrew W. Mellon Curator of Academic Programming at the Hood Museum"
+      - "Curator of European Art at the Hood Museum"
+      - "Joined as Andrew W. Mellon Assistant Curator of Academic Programming [2021]"
+      - "Liaison between the museum and Dartmouth faculty"
+      - "Researches, exhibits and expands the museum's European art collection"
+      - "Research on the art of northern Europe in cross-cultural context"
+      - "Published in Gesta"
+      - "Published in The Metropolitan Museum Journal"
+      - "Published in The Burlington Magazine"
+      - "Published in Simiolus"
+      - "PhD in art history from the University of Toronto"
+      - "MA in history of art from Yale University"
+      - "BA in history of art from Yale University"
+      - "Previously held a position at the Centre for Renaissance and Reformation Studies, University of Toronto"
+      - "Previously held a position at the Musée du Louvre"
+      - "Previously held a position at the John and Mable Ringling Museum of Art"
+      - "Previously held a position at the Yale University Art Gallery"
+    notes: "Page last updated July 18, 2026. Previous positions have no titles or dates. Pathway is a judgement call: a museum career inside a university fits no category well; 'Academia' is the main alternative."
 
   - id: p12
     name: Carlos Spears
     url: https://www.seminolestate.edu/physical-science/directory/spearsc
-    pathway:
-    career_stage:
-    emerging:
-    current_role:
+    pathway: "Industry to academia"
+    career_stage: senior
+    emerging: yes
+    current_role: "Chemistry Professor, Seminole State College"
     facts:
-      -
-    notes:
+      - "Chemistry Professor at Seminole State"
+      - "Research scientist at the National Cancer Institute, NIH, after his master's degree"
+      - "Worked on alkylation of DNA by mustard gas"
+      - "Senior research scientist at the Roche Institute of Molecular Biology"
+      - "Specialized in purification of proteins and enzymes"
+      - "Taught chemistry at black colleges in the South through the Black Executive Exchange Program"
+      - "20 years of scientific research"
+      - "37 publications in scientific journals"
+      - "Project manager in pharmaceutical drug development"
+      - "Continued teaching as an adjunct professor while a project manager"
+      - "Moved to Florida and taught at Valencia Community College"
+      - "Joined Seminole State faculty as a full-time professor [2006]"
+      - "Bachelor of Science in Pre-Medicine from Xavier University of Louisiana"
+      - "Master of Science in Chemistry from Tuskegee University"
+      - "Master of Business Administration from Fairleigh Dickinson University"
+    notes: "NIH is government, counted here as work outside universities. The email domain contains 'ret', which may mean retired, but the page does not say so. Birthplace and hobbies omitted as non-career."
