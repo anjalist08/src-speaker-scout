@@ -22,4 +22,19 @@ def quote_found(quote: str, page: str) -> bool:
 
 
 def name_on_page(name: str, page: str) -> bool:
-    return bool(name) and norm(name) in norm(page)
+    """The name must really be on the page. Accepts the exact name, or every part of it (2+ letters; middle
+    initials may be missing) as whole words within a short span, so "Law, Debra" matches "Debra Law"
+    (directory pages often list surname first). An invented name still fails."""
+    if not name:
+        return False
+    n, p = norm(name), norm(page)
+    if n in p:
+        return True
+    parts = [w.strip(".,") for w in n.split() if len(w.strip(".,")) > 1]
+    if len(parts) < 2:
+        return False
+    for m in re.finditer(r"\b" + re.escape(parts[-1]) + r"\b", p):  # each place the surname appears
+        window = p[max(0, m.start() - 40): m.end() + 40]
+        if all(re.search(r"\b" + re.escape(w) + r"\b", window) for w in parts):
+            return True
+    return False

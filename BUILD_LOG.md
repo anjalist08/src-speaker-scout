@@ -607,6 +607,16 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
 - **Roadblock:** the workflow's concurrency group keeps one running and one pending run, so triggering 6 at once would
   cancel queued runs. **Decision:** trigger one run, wait for its digest commit on main, then trigger the next.
 
+- **Runs 7 and 8** succeeded: run 7 found 5 people (Toronto geneticist, Gates Foundation scientist from Cameroon,
+  community college engineer from Venezuela, two Schmidt Science Fellows); run 8 found only 3 from the 18-page cap.
+- **Roadblock found in run 8:** 5 San Jose State pages were rejected as "extracted name is not on the page", even
+  "Debra Law". Cause: the page lists names surname first ("Law, Debra") and the check needed the exact order.
+  **Fix:** `name_on_page` also accepts every part of the name (2+ letters; a missing middle initial is fine) as whole
+  words within 40 characters of the surname. Checked on the 3 real failing pages (all pass now) and with tests: an
+  invented first name or a longer surname ("Lawson") still fails. Merged before run 10; run 9 was already running.
+  Also seen: 6 academics held back by the 2-per-sector cap (the variety rule working as designed; they stay eligible).
+- **Tests:** 52 pass.
+
 ## Next steps
 1. Owner: rehearse the talk; committee interviews and quotes after the showcase.
 2. Watch the scheduled 3pm runs (Sun Nov 29, Mon Nov 30) for the new rules working live (dated-page warnings,
