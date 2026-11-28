@@ -582,6 +582,23 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
   `poster/build_poster.py`; multi-line titles are separate centred paragraphs (a forced line break mis-centred them in
   LibreOffice). Same space as the table; rendered and zoomed in, no overlap. Tests: 51 pass.
 
+### 40. Poster: Key Terms removed, Lessons Learned as cards, budget stop off the poster
+- **Asked:** the Key Terms box is not needed (only the judge might need defining, in the section above); make Lessons
+  Learned more visual and less dense with the same content; remove the OpenAI budget stop since spend was nowhere near it.
+- **Done:**
+  - Key Terms removed; The Solution's details bullet now says facts are "checked by code and by a 'judge', a second AI
+    from another company". The freed space went to a larger digest screenshot (620 px render, 3 people) and Impact text
+    at 20 pt, plus a measured "So far" line (E7: 37 vs 7.5 min per speaker; 4 saved live digests suggested 19 people,
+    17 established but not famous).
+  - Lessons Learned is now six problem-to-fix cards (2 rows of 3): a red-tinted "Problem:" with "found by", above a
+    green-tinted "Fix:". Same six lessons. Plain-text labels instead of check and cross symbols, which came from a
+    fallback font and might not print the same from another computer.
+  - **Decision on the budget stop:** read as the poster mention. "(hard budget stop)" is gone from the OpenAI API card
+    (no other poster mention remained). The stop itself stays in the code (`config/goals.yaml`, $75 OpenAI): the
+    owner's key has no spending limit on OpenAI's side, so the code is the only safeguard against a runaway bill.
+    Asked the owner to confirm before removing it from the code.
+- Rendered and zoomed in: no overlap. Tests: 51 pass.
+
 ## Next steps
 1. Owner: rehearse the talk; committee interviews and quotes after the showcase.
 2. Watch the scheduled 3pm runs (Sun Nov 29, Mon Nov 30) for the new rules working live (dated-page warnings,
