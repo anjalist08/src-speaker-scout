@@ -72,3 +72,17 @@ def test_caps_limit_work(tmp_path):
     cfg["per_run"] = {**cfg["per_run"], "new_candidates": 1}
     r = pipeline.run(cfg, FakeLLM(), FakeSearch(), FakeFetcher(), today=datetime.date(2026, 11, 28), use_enrich=False)
     assert len(r["candidates"]) == 1
+
+
+def test_api_failure_during_harvest_is_reported_not_crashing(tmp_path):
+    cfg = setup(tmp_path)
+
+    class Broken(FakeLLM):
+        def json(self, role, system, user, max_tokens=1500):
+            if "directory web page" in system:
+                raise ConnectionError("Illegal header value")
+            return super().json(role, system, user, max_tokens)
+
+    r = pipeline.run(cfg, Broken(), FakeSearch(), FakeFetcher(), today=datetime.date(2026, 11, 28), use_enrich=False)
+    assert any("Directory harvesting stopped" in n for n in r["notes"])
+    assert "Illegal header value" in digest.render(r)

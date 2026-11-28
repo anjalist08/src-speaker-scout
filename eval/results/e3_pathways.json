@@ -1,0 +1,104 @@
+{
+  "pages": [
+    {
+      "id": "p01",
+      "name": "John Ousterhout",
+      "gold": "Academia-industry-academia",
+      "rules_v1": "Academia-industry-academia",
+      "rules": "Academia-industry-academia",
+      "model": "Academia-industry-academia"
+    },
+    {
+      "id": "p02",
+      "name": "Carolyn Bertozzi",
+      "gold": "Academia",
+      "rules_v1": "Academia to industry",
+      "rules": "Academia to industry",
+      "model": "Academia"
+    },
+    {
+      "id": "p03",
+      "name": "Monica Lam",
+      "gold": "Academia and startup",
+      "rules_v1": "Academia-industry-academia",
+      "rules": "Academia-industry-academia",
+      "model": "Academia"
+    },
+    {
+      "id": "p04",
+      "name": "Stephen Wolfram",
+      "gold": "Academia to industry",
+      "rules_v1": "Academia to industry",
+      "rules": "Academia to industry",
+      "model": "Academia to industry"
+    },
+    {
+      "id": "p05",
+      "name": "Roy Scranton",
+      "gold": "Left school, later PhD",
+      "rules_v1": "Left school, later PhD",
+      "rules": "Left school, later PhD",
+      "model": "Left school, later PhD"
+    },
+    {
+      "id": "p06",
+      "name": "Madiha Afzal",
+      "gold": "Other",
+      "rules_v1": "Other",
+      "rules": "Other",
+      "model": "Other"
+    },
+    {
+      "id": "p07",
+      "name": "Marina Bograd",
+      "gold": "Industry to academia",
+      "rules_v1": "Academia",
+      "rules": "Industry to academia",
+      "model": "Industry to academia"
+    },
+    {
+      "id": "p08",
+      "name": "Harry Schoeller",
+      "gold": "Other",
+      "rules_v1": "Other",
+      "rules": "Academia-industry-academia",
+      "model": "Academia-industry-academia"
+    },
+    {
+      "id": "p09",
+      "name": "Carol McCallum",
+      "gold": "Industry to academia",
+      "rules_v1": "Academia",
+      "rules": "Industry to academia",
+      "model": "Industry to academia"
+    },
+    {
+      "id": "p10",
+      "name": "Alvar Escriva-Bou",
+      "gold": "Industry to academia",
+      "rules_v1": "Industry to academia",
+      "rules": "Industry to academia",
+      "model": "Industry to academia"
+    },
+    {
+      "id": "p11",
+      "name": "Elizabeth Rice Mattison",
+      "gold": "Other",
+      "rules_v1": "Academia",
+      "rules": "Academia-industry-academia",
+      "model": "Academia"
+    },
+    {
+      "id": "p12",
+      "name": "Carlos Spears",
+      "gold": "Industry to academia",
+      "rules_v1": "Other",
+      "rules": "Industry to academia",
+      "model": "Industry to academia"
+    }
+  ],
+  "rules_v1_correct": 6,
+  "rules_correct": 8,
+  "model_correct": 9,
+  "total": 12
+}

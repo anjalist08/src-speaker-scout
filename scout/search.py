@@ -16,7 +16,7 @@ class TavilySearch:
     def search(self, query, max_results=6):
         r = self.client.post(
             "https://api.tavily.com/search",
-            headers={"Authorization": f"Bearer {os.environ['TAVILY_API_KEY']}"},
+            headers={"Authorization": f"Bearer {os.environ['TAVILY_API_KEY'].strip()}"},
             json={"query": query, "max_results": max_results, "search_depth": "basic"},
         )
         r.raise_for_status()

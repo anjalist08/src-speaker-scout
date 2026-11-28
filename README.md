@@ -128,7 +128,7 @@ nominations central and a person in charge of every choice pushes the other way.
   availability or fee.
 - "Quote found" does not mean current: a real quote can be outdated.
 - Wikipedia and citation checks confuse people who share a name; ORCID is used only for a single clear match.
-- Test samples are small (12 labelled pages). The labels were drafted with AI help; `checked_by` in `eval/gold/labels.yaml` shows which pages the owner has checked by hand.
+- Test samples are small (12 labelled pages). The labels were drafted with AI help and then checked by the owner against every page.
 - Some sites refuse automated readers or build pages with JavaScript; those people are missed.
 
 ## How AI was used to build it
