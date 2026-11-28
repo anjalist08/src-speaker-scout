@@ -186,11 +186,28 @@ def directory_url(d, day_index):
     return f"{d['url']}{sep}{d.get('page_param', 'page')}={page}"
 
 
+NON_ACADEMIC_KINDS = {"industry_lab", "company", "government", "nonprofit"}
+
+
 def pick_directories(sources, seen, n):
-    """Directories harvested longest ago come first, so every source gets its turn."""
+    """Directories harvested longest ago come first, so every source gets its turn; but each run takes at most one
+    of each kind and always one non-academic directory (e.g. an industry lab) when there is one. Without this,
+    several runs on the same day tied on date and all read the first, academic directories in the file (Nov 28)."""
     dirs = sources.get("directories") or []
     last = seen.get("directories", {})
-    return sorted(dirs, key=lambda d: last.get(d["url"], ""))[:n]
+    order = sorted(dirs, key=lambda d: last.get(d["url"], ""))
+    picked = [d for d in order if d.get("kind") in NON_ACADEMIC_KINDS][:1]
+    for d in order:  # then one per kind, oldest first
+        if len(picked) >= n:
+            break
+        if d not in picked and d.get("kind") not in {x.get("kind") for x in picked}:
+            picked.append(d)
+    for d in order:  # fewer kinds than slots: fill with the oldest of any kind
+        if len(picked) >= n:
+            break
+        if d not in picked:
+            picked.append(d)
+    return picked[:n]
 
 
 def clean_url(url):

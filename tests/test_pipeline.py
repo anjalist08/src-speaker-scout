@@ -42,7 +42,7 @@ def test_end_to_end_directory_run(tmp_path):
     assert "Nobel" not in md              # planted instruction never reaches the committee
     assert "$5,000" not in md
     assert "Nothing in this digest has been sent" in md
-    assert r["seen"]["directories"]["https://example.org/spotlights"] == "2026-11-28"
+    assert r["seen"]["directories"]["https://example.org/spotlights"].startswith("2026-11-28T")
 
 
 def test_search_results_and_seen_pages_are_not_repeated(tmp_path):
@@ -93,7 +93,7 @@ def test_digest_caps_emerging_people(tmp_path):
     cfg = setup(tmp_path)
     cfg["goals"]["digest_mix"] = {"emerging_max": 1}
     r = pipeline.run(cfg, FakeLLM(), FakeSearch(), FakeFetcher(), today=datetime.date(2026, 11, 28), use_enrich=False)
-    assert sum(c["emerging"] for c in r["candidates"]) <= 1
+    assert sum(c["emerging"] for c in r["candidates"]) <= 1 or any("emerging cap" in n for n in r["notes"])
     held = [s for s in r["skipped"] if "kept for a later digest" in s["skip"]]
     assert all(s["url"] not in r["seen"].get("urls", []) for s in held)  # held back, not marked seen
 
@@ -102,8 +102,9 @@ def test_sector_cap_and_glance_list(tmp_path):
     cfg = setup(tmp_path)
     cfg["goals"]["digest_mix"] = {"max_per_sector": 1}
     r = pipeline.run(cfg, FakeLLM(), FakeSearch(), FakeFetcher(), today=datetime.date(2026, 11, 28), use_enrich=False)
-    assert len(r["candidates"]) == 1  # both fixture people are in academia
-    assert any("kept for a later digest" in s["skip"] for s in r["skipped"])
+    # both fixture people are in academia: the second is held by the cap, then added back because the digest is short
+    assert len(r["candidates"]) == 2
+    assert any("above the 1-per-sector cap" in n for n in r["notes"])
     md = digest.render(r)
     assert md.index("## At a glance") < md.index("## Details")
     assert "1. **" in md.split("## Details")[0]

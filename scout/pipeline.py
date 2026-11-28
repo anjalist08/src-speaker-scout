@@ -179,7 +179,8 @@ def run(cfg, llm, searcher, fetcher, today=None, use_enrich=True, enrich_client=
     try:
         for d in discover.pick_directories(discover.load_sources(base), seen, caps["directories"]):
             page = fetcher.get(discover.directory_url(d, today.toordinal()))
-            seen.setdefault("directories", {})[d["url"]] = today.isoformat()
+            # date and time, so several runs on one day still rotate through the directories
+            seen.setdefault("directories", {})[d["url"]] = f"{today.isoformat()}T{datetime.datetime.now(datetime.timezone.utc):%H:%M:%S}"
             if not page:
                 harvest_log.append({"name": d["name"], "url": d["url"], "found": 0, "note": "could not fetch"})
                 continue
@@ -213,7 +214,7 @@ def run(cfg, llm, searcher, fetcher, today=None, use_enrich=True, enrich_client=
                                        set(seen.get("urls", [])), known, dnc)
 
     # ---- assess ----------------------------------------------------------
-    results, link_only, fetched = [], [], 0
+    results, link_only, fetched, held = [], [], 0, []
     for cand in cands:
         if len(results) >= caps["new_candidates"] or fetched >= caps["pages"]:
             break
@@ -239,11 +240,13 @@ def run(cfg, llm, searcher, fetcher, today=None, use_enrich=True, enrich_client=
             if c["emerging"] and cap is not None and sum(r["emerging"] for r in results) >= cap:
                 skipped.append({"skip": f"{c['name']} is emerging and today's digest already has {cap}; "
                                         "kept for a later digest", "url": cand["url"]})
+                held.append((c, cand, f"{cap}-emerging cap"))
                 continue  # not marked seen, so they can appear on another day
             per_sector = (goals.get("digest_mix") or {}).get("max_per_sector")
             if per_sector is not None and sum(r["sector"] == c["sector"] for r in results) >= per_sector:
                 skipped.append({"skip": f"{c['name']} ({c['sector']}): today's digest already has {per_sector} "
                                         f"people from {c['sector']}; kept for a later digest", "url": cand["url"]})
+                held.append((c, cand, f"{per_sector}-per-sector cap ({c['sector']})"))
                 continue  # not marked seen
             if norm(c["name"]) in known or norm(c["name"]) in dnc:
                 skipped.append({"skip": f"{c['name']} is already known or on the do-not-contact list", "url": cand["url"]})
@@ -260,6 +263,26 @@ def run(cfg, llm, searcher, fetcher, today=None, use_enrich=True, enrich_client=
         seen.setdefault("names", []).append(c["name"])
         results.append(c)
 
+    # Owner (Nov 28): every digest should have the full number of people. If the mix caps left it short, top it
+    # up from the people held back by those caps (already read and checked), best fit first.
+    for c, cand, why in sorted(held, key=lambda h: -h[0]["points"]):
+        if len(results) >= caps["new_candidates"]:
+            break
+        if norm(c["name"]) in known or norm(c["name"]) in dnc:
+            continue
+        try:
+            draft_and_check(llm, c, rows, goals)
+        except BudgetExceeded as e:
+            notes.append(f"Budget stop while topping up the digest: {e}")
+            break
+        except Exception:
+            continue
+        known.add(norm(c["name"]))
+        seen.setdefault("urls", []).append(cand["url"])
+        seen.setdefault("names", []).append(c["name"])
+        results.append(c)
+        skipped = [x for x in skipped if x.get("url") != cand["url"]]
+        notes.append(f"Added {c['name']} above the {why} so the digest has {caps['new_candidates']} people")
     results.sort(key=lambda c: -c["points"])
     due, declines = followups(rows, today)
     spend_after = {p: llm.spent(p) for p in ("hopscotch", "openai")}
