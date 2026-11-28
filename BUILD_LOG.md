@@ -657,6 +657,13 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
   location and that academics remain the largest group (18 of 50, industry 15); test count 53.
 - Walkthrough (new rules and test count), STATUS and CLAUDE.md updated. Rendered and checked; no overlap. Tests: 53 pass.
 
+### 43. Poster title split into name, tagline and author
+- **Asked:** the title header was clunky ("SRC Speaker Scout: AI that finds varied speakers and checks every fact").
+- **Done:** three centred lines in the title bar: "SRC Speaker Scout" (62 pt), the tagline "An AI agent that finds
+  conference speakers with varied career journeys, and checks every fact" (32 pt), and the author line (27 pt). The
+  first attempt cut off the author line at the bottom of the bar; fixed with tighter line spacing and sizes, then
+  enlarged again to fill the bar. Rendered and checked.
+
 ## Next steps
 1. Owner: rehearse the talk; committee interviews and quotes after the showcase.
 2. Watch the scheduled 3pm runs (Sun Nov 29, Mon Nov 30) for the new rules working live (dated-page warnings,

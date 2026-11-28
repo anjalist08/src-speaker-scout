@@ -240,18 +240,35 @@ def build():
         if shp.name not in keep:
             shp._element.getparent().remove(shp._element)
 
-    # Title (edit runs in place to keep the template's formatting)
+    # Title (edit runs in place to keep the template's formatting): a short name, a one-line tagline, the author
     title = next(sh for sh in s.shapes if sh.name == "Google Shape;55;p13")
     paras = title.text_frame.paragraphs
-    paras[0].runs[0].text = "SRC Speaker Scout: AI that finds varied speakers and checks every fact"
+    paras[0].runs[0].text = "SRC Speaker Scout"
     for r in paras[0].runs[1:]:
         r.text = ""
+    paras[0].runs[0].font.size = Pt(62)
     runs = paras[1].runs
     runs[0].text = "Anjali Sharma-Tiwari"
-    runs[1].text = " — Stanford University / CS193T Final Project, Autumn 2026"
+    runs[1].text = " \u2014 Stanford University / CS193T Final Project, Autumn 2026"
     for r in runs[2:]:
         r.text = ""
-    paras[0].runs[0].font.size = Pt(56)
+    for r in runs[:2]:
+        r.font.size = Pt(27)
+    tag = copy.deepcopy(paras[1]._p)          # tagline paragraph between the name and the author line
+    paras[0]._p.addnext(tag)
+    tag_p = title.text_frame.paragraphs[1]
+    for i, r in enumerate(tag_p.runs):
+        r.text = ("An AI agent that finds conference speakers with varied career journeys, and checks every fact"
+                  if i == 0 else "")
+        r.font.size = Pt(32)
+        r.font.bold = False
+        r.font.italic = False
+    title.text_frame.word_wrap = True
+    title.text_frame.margin_top = title.text_frame.margin_bottom = Inches(0.02)
+    title.text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
+    for para in title.text_frame.paragraphs:
+        para.space_before = para.space_after = Pt(0)
+        para.line_spacing = 1.0
 
     n_tests = sum(t.read_text().count("\ndef test_") for t in (ROOT / "tests").glob("test_*.py"))
     e7 = load("e7_timing")
