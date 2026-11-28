@@ -106,7 +106,7 @@ Every day a GitHub Action (`.github/workflows/scout.yml`, cron `7 22,23 * * *` U
   deleted by accident); checker v3 (allowed: committee's own reasons, journey order, placeholders, formats); forced
   extra runs write `<date>-2.md`; `tools/render_digest.py` (screenshot, names shown as [Person A], [Person B]...), `tools/digest_stats.py`.
 - **Tests:** 51 zero-cost tests (`python -m pytest -q`), run before every daily run.
-- **Experiments** (summary in `eval/results/summary.md`; all done except E7):
+- **Experiments** (summary in `eval/results/summary.md`; all done):
   - E1: judge v1 kept 27/55 true facts for emerging vs 49/67 well-known; judge v2 (context) 52/55 and 66/67; 0 invented.
   - Judge alone: 24 planted false claims, 0 passed as fact; 1/24 false alarm. E3: rules 8/12, model alone 9/12.
   - E2: Haiku 113 true facts kept, $0.10; Sonnet 106, $0.23; Gemini 104, $0.15; 0 invented after checks (Gemini 1
@@ -114,15 +114,14 @@ Every day a GitHub Action (`.github/workflows/scout.yml`, cron `7 22,23 * * *` U
   - E4: 47 runs, 0 planted claims in digest or email (injections verified to reach the model).
   - E5 (paired design, checker v3): caught 10/10; clean drafts flagged 5/10 (v1 9/10, v2 8/10).
   - E6: 16/20 model suggestions vs 3/21 directory people have Wikipedia pages. E8: 15/15 links right.
-  - E7 (timing with a person): not done; owner.
+  - E7 (timed by the owner, 2 people each way): 37 min per speaker by hand vs 7.5 with the digest.
 - **Poster:** `python poster/build_poster.py --render` builds the .pptx, PDF and preview from the results. Only owner
-  TODOs remain (committee quotes, E7). Status: `docs/poster/STATUS.md`.
+  TODO left: committee quotes. Status: `docs/poster/STATUS.md`.
 - **Docs:** README (results filled), `docs/walkthrough.md` (TA meeting, with demo script), `docs/overnight-report.md`.
 
 ## 6. To do next, in order
 
-1. Owner items: committee quotes for the poster (then rebuild); E7 timing
-   test, rehearse the talk, open the .pptx once to check fonts before printing.
+1. Owner items: committee quotes for the poster (then rebuild); rehearse the talk; open the .pptx once to check fonts before printing.
 2. After the Sun/Mon scheduled runs: check the digest (dated-page warnings, paged directories, checker v3 flags);
    merge the ledger if local experiments ran (`tools/merge_ledger.py`).
 3. Later: Tavily search; ORCID dates in career paths; public copy of the repo without `data/`, `digests/`, issues.

@@ -331,6 +331,14 @@ def build():
                                                  "vendors. Costs about $0.65 a run, checked against a hard budget stop "
                                                  "before every call. Built with Claude Code (vibe coding); every step "
                                                  "and AI mistake is in BUILD_LOG.md.", "size": 18}])
+    e7 = load("e7_timing")
+    if e7:
+        text(s, x + 0.15, 7.74, w - 0.3, 0.76, [{"runs": [
+            ("E7, does it save time?  ", {"bold": True}),
+            (f"Vetting one speaker took {e7['minutes_per_person_by_hand']:g} min by hand vs ", {}),
+            (f"{e7['minutes_per_person_with_digest']:g} min with the digest", {"bold": True, "color": RED}),
+            (f"  ({e7['by_hand']['people']} people each way, timed by me, the builder; time only, not depth of checking)",
+             {"size": 14, "color": GRAY})], "size": 19}], fill=TINT, anchor=MSO_ANCHOR.MIDDLE)
     subheader(s, x + 0.1, 8.55, w, "Why these tools", size=22)
     table(s, x + 0.15, 9.1, w - 0.3, [
         ["Choice", "Simpler option it beat", "Why"],
@@ -457,7 +465,7 @@ def build():
          "A real quote can be outdated", "E1, judge"],
         ["A page hijacks the model", "Page text is data; quotes must exist on the page", "Judge could be fooled", "E4"],
         ["Promises before OSE approval", "Checker flags money, dates, rooms, travel", "A person can edit after", "E5"],
-        ["Over-trusting the tool", "\"Quote found\", never \"verified\"; a person sends", "Approving without reading", "E7 (todo)"],
+        ["Over-trusting the tool", "\"Quote found\", never \"verified\"; a person sends", "Approving without reading", "E7 (time only)"],
         ["Privacy", "Public professional pages only; no LinkedIn or social media; no identity guessing; names replaced here",
          "Page copies cached until deleted", "Code"],
     ], [2.3, 3.75, 2.2, 1.4], size=15, row_h=0.66)
@@ -503,9 +511,9 @@ def build():
     header(s, x, 20.95, w, "Limits and Next Steps")
     text(s, x, 21.7, w, 1.5, [
         {"text": "12 labelled pages is small; AI-drafted labels, checked by me. E2, E4, E5 used fresh page copies.", "bullet": True, "size": 17},
-        {"text": "Next: Tavily search, ORCID dates in career paths, committee interviews and a timing test (E7).", "bullet": True, "size": 17},
+        {"text": "Next: Tavily search, ORCID dates in career paths, committee interviews, E7 repeated with other committee members.", "bullet": True, "size": 17},
     ], size=15)
-    todo(s, x + 0.1, 23.2, w - 0.2, 0.7, "add 1-2 quotes from committee interviews; E7 minutes per speaker", size=14)
+    todo(s, x + 0.1, 23.2, w - 0.2, 0.7, "add 1-2 quotes from committee interviews", size=14)
 
     prs.save(OUT)
     return OUT

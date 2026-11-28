@@ -570,6 +570,14 @@ def summary():
                 out.append(f"- Earlier, {note}: caught {old_r['caught']}/{old_r['planted']}, false alarms "
                            f"{old_r['false_alarms']}/{old_r['clean']} (old design: the clean drafts were only 6 distinct emails).")
         out.append("")
+    r = load("e7_timing")
+    if r:
+        out += ["## E7: does it save time? (timed by hand)", "",
+                f"- By hand: {r['by_hand']['minutes']} minutes for {r['by_hand']['people']} people "
+                f"(**{r['minutes_per_person_by_hand']:g} min each**): {r['by_hand']['task']}.",
+                f"- With the digest: {r['with_digest']['minutes']} minutes for {r['with_digest']['people']} people "
+                f"(**{r['minutes_per_person_with_digest']:g} min each**): {r['with_digest']['task']}.",
+                f"- Timed by {r['timed_by']}. Caveats: " + "; ".join(r["caveats"]) + ".", ""]
     r = load("e6_sources")
     if r:
         m, d = r["model"], r["directories"]

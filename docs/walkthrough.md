@@ -114,6 +114,11 @@ errors; clean drafts flagged 5/10, down from 9/10 and 8/10 in earlier versions. 
 everything but trains reviewers to ignore flags. Two experiment-design mistakes were found and fixed on the way (a
 scorer counting real Nobel Prizes as planted; E5 repeating drafts).
 
+**Does it actually save time?** E7: vetting by hand took 37 minutes per person (2 people), with the digest 7.5
+minutes (2 people), about 5 times faster. Be upfront: I timed it myself, n=2 each, and it measures time, not depth
+of checking. The ethics angle: faster review can mean less reading, so facts always show their quotes and a person
+approves every speaker.
+
 **Why rules for the career path instead of asking the model?** Rules can be read, explained and tested, and the
 digest shows the reason. Honest result (E3): rules 8/12, the model alone 9/12. We kept rules for explainability and
 say so.
