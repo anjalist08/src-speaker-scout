@@ -129,6 +129,27 @@ Times are Pacific. PR links point to https://github.com/anjalist08/src-speaker-s
 - **Decision:** page copies are cached in `data/cache/pages` (gitignored): every experiment sees the same snapshot,
   and bios are not republished in the repo.
 
+### 14. Second real run: 5 candidates, then quality fixes
+- **Test:** the same live run after the fixes.
+- **Result:** 57 leads, 5 pages read, **5 candidates** (a King's College London postdoc, a community college
+  literacy teacher, two public-health researchers, a community college staff member), 450 s,
+  $0.02 Hopscotch + $0.49 OpenAI. Totals: Hopscotch $0.05, OpenAI $1.47.
+- **Problems seen in the digest, and fixes:**
+  - **[AI error]** The invitation checker flagged **every** draft (4 flags each): it was never told the candidate's
+    name, so it flagged the name, and it treated opinions ("students would benefit") as unsupported facts.
+    Flagging everything teaches reviewers to ignore flags. Fix: the checker now gets the name and role and is asked
+    to flag only factual claims about the person and promises. E5 measures false alarms after the change.
+  - The Wikipedia check often returned "unknown" (HTTP 429), so emerging speakers (e.g. a postdoc with 1 citation)
+    were marked not emerging. Cause: Wikimedia asks automated clients to identify themselves with a contact link,
+    and redirects were not followed. Fix: user agent includes the repo URL, redirects followed, 1 s pause and
+    longer back-off.
+  - Roles read "Current role: Current role ...". Fix: strip the prefix.
+  - Stanford Bioengineering lecturers: all 3 names dropped because the list was missing from the extracted text.
+    Fix: harvesting checks names against the page's full plain text.
+- **Observed, not yet changed:** The Conversation's author list is alphabetical, so the first candidates are all
+  A-names. Noted as a sampling bias to fix (rotate or shuffle by date) if time allows.
+- **Tests:** 32 pass.
+
 ## Next steps
 1. Second real run with the fixes (expect real candidates in the digest).
 2. Run E1, judge-alone, E3, E4, E5, E6, E8, then E2 (most expensive), and write `eval/results/summary.md`.

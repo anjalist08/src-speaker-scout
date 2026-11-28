@@ -19,10 +19,10 @@ ORCID = "https://pub.orcid.org/v3.0"
 
 
 def _client(client=None):
-    return client or httpx.Client(headers={"User-Agent": UA, "Accept": "application/json"}, timeout=20)
+    return client or httpx.Client(headers={"User-Agent": UA, "Accept": "application/json"}, timeout=20, follow_redirects=True)
 
 
-def _get(client, url, params=None, tries=3):
+def _get(client, url, params=None, tries=4):
     """GET with a short backoff on rate limits. Returns the response, or None on failure."""
     for i in range(tries):
         try:
@@ -31,7 +31,7 @@ def _get(client, url, params=None, tries=3):
             r = None
         if r is not None and r.status_code != 429:
             return r
-        time.sleep(1.5 * (i + 1))
+        time.sleep(2.0 * (i + 1))
     return None
 
 
@@ -119,6 +119,7 @@ def citations(name, client=None):
 def wikipedia(name, client=None):
     """True or False when the check succeeds, None when it cannot tell."""
     client = _client(client)
+    time.sleep(1.0)  # Wikimedia asks automated clients to keep request rates low
     title = urllib.parse.quote(name.strip().replace(" ", "_"))
     r = _get(client, f"https://en.wikipedia.org/api/rest_v1/page/summary/{title}")
     if r is None:

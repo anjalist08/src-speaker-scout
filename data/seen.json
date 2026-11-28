@@ -1,1 +1,21 @@
-{"directories": {}, "names": [], "urls": []}
+{
+  "directories": {
+    "https://bioengineering.stanford.edu/people/lecturers": "2026-11-27",
+    "https://english.stanford.edu/people/lecturers": "2026-11-27",
+    "https://theconversation.com/institutions/stanford-university-1196/authors": "2026-11-27"
+  },
+  "names": [
+    "Aaron LeBlanc",
+    "Abigail Easter",
+    "Adam Bertscher",
+    "Cary Lane",
+    "Jenny L. McFadden"
+  ],
+  "urls": [
+    "https://theconversation.com/profiles/aaron-leblanc-1006016",
+    "https://theconversation.com/profiles/abigail-easter-1196562",
+    "https://theconversation.com/profiles/adam-bertscher-1185803",
+    "https://www.qcc.cuny.edu/english/faculty/clane.html",
+    "https://www.worwic.edu/News-Events/News/2025/faculty-spotlight"
+  ]
+}

@@ -60,10 +60,15 @@ def code_checks(text):
 def check(llm, cand, draft, lineup):
     issues = code_checks(draft["email_body"] + " " + draft["email_subject"])
     user = (
-        "VERIFIED FACTS:\n" + facts_text(cand) + "\n\nCURRENT LINEUP: " + lineup + "\n\nDRAFT:\n"
-        + json.dumps(draft, ensure_ascii=False)
-        + '\n\nList every statement about the candidate that the facts do not support, and every promise of '
-          'money, dates, rooms or travel. Return {"unsupported": ["..."], "promises": ["..."]}.'
+        f"CANDIDATE: {cand['name']}" + (f", {cand['current_role']}" if cand.get("current_role") else "")
+        + "\nVERIFIED FACTS (each backed by a quote on their own page):\n" + facts_text(cand)
+        + "\n\nCURRENT LINEUP: " + lineup + "\n\nDRAFT:\n" + json.dumps(draft, ensure_ascii=False)
+        + "\n\nList (1) every FACTUAL statement about the candidate's roles, employers, degrees, dates, awards, "
+          "publications, talks or achievements that the verified facts do not support, and (2) every promise of "
+          "money, specific dates, rooms, travel or guaranteed slots. Do NOT list: the candidate's name, opinions "
+          "about why students would benefit, comparisons with the lineup, the suggested role, or the placeholders "
+          '[DATE WINDOW], [HONORARIUM DETAILS] and [YOUR NAME]. Return {"unsupported": ["..."], "promises": ["..."]}; '
+          "use empty lists when there is nothing to flag."
     )
     data = llm.json("judge", CHECK_SYSTEM, user, max_tokens=3000)
     issues += [f"Not backed by verified facts: {s}" for s in data.get("unsupported") or []]
