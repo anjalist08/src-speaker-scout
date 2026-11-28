@@ -632,6 +632,20 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
   one non-academic directory (industry lab) when there is one. Test added.
 - **Tests:** 53 pass.
 
+- **Runs 9-12** succeeded: run 9 found 3 people (before the fixes); run 10, the first with all the fixes, found 5
+  (2 industry from Microsoft Research, 1 nonprofit, 2 academia); run 11 found 5 (3 industry from Google Research, one
+  added by the top-up); run 12 found 5 (2 industry, 1 startup founder added by the top-up, 2 academia).
+- **Google Research is paginated too** (run 11's three people were all A-names): about 120 alphabetical pages
+  (checked live: page 20 = F, 60 = S, 120 = Z), so `pages: 120` in `sources.yaml`. Paged directories now pick the
+  page by the hour, not the day, so several runs on one day read different pages. Microsoft Research ignores the page
+  parameter (it loads more names another way); the hidden-seen-links rule moves it forward slowly.
+- Restored a short record of issue #15 (run 2, overwritten by run 3 before the fix in entry 28), so the counts cover
+  every digest: **50 people in 11 digests**; 33 established, 14 emerging, 3 well-known; sectors academia 18, industry
+  15, nonprofit 4, government 1, startup 1, other 1 (10 not recorded in early digests); location not stated 21.
+  `tools/digest_stats.py` now counts sectors from the "At a glance" lines; the poster caption shows them.
+- **Daily OpenAI stop back to $5.** Spend after 12 runs: Hopscotch $1.62, OpenAI $7.01 (of $20 and $75).
+- **Tests:** 53 pass.
+
 ## Next steps
 1. Owner: rehearse the talk; committee interviews and quotes after the showcase.
 2. Watch the scheduled 3pm runs (Sun Nov 29, Mon Nov 30) for the new rules working live (dated-page warnings,

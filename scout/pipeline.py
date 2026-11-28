@@ -178,7 +178,8 @@ def run(cfg, llm, searcher, fetcher, today=None, use_enrich=True, enrich_client=
     dir_people = []
     try:
         for d in discover.pick_directories(discover.load_sources(base), seen, caps["directories"]):
-            page = fetcher.get(discover.directory_url(d, today.toordinal()))
+            # the hour, not the day, picks the page of a paged directory, so several runs on one day read different pages
+            page = fetcher.get(discover.directory_url(d, today.toordinal() * 24 + datetime.datetime.now().hour))
             # date and time, so several runs on one day still rotate through the directories
             seen.setdefault("directories", {})[d["url"]] = f"{today.isoformat()}T{datetime.datetime.now(datetime.timezone.utc):%H:%M:%S}"
             if not page:

@@ -322,11 +322,13 @@ def build():
                             f"{tier.get('established', 0)} established, {tier.get('emerging', 0)} emerging, "
                             f"{tier.get('well-known', 0)} well-known; Bay Area {lg.get('Bay Area', 0)}, rest of CA "
                             f"{lg.get('In state', 0)}, other states {lg.get('Out of state', 0)}, abroad "
-                            f"{lg.get('Out of country', 0)}, not stated {lg.get('Unknown', 0)}.",
+                            f"{lg.get('Out of country', 0)}, not stated {lg.get('Unknown', 0)}"
+                            + ("; sectors: " + ", ".join(f"{k} {v}" for k, v in live.get("sector", {}).items() if k != "unknown")
+                               if live.get("sector") else "") + ".",
                     "size": CAPTION, "color": GRAY})
     text(s, x + 0.05, y_cap, w - 0.1, 1.0, cap)
 
-    y_ch = y_cap + 1.08
+    y_ch = y_cap + 1.3
     header(s, x, y_ch, w, "Impact")
     text(s, x, y_ch + 0.78, w, 23.95 - y_ch - 0.78, [
         {"runs": [("From ", {}), ("chasing a few famous names", {"bold": True}),

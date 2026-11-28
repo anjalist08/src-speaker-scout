@@ -101,9 +101,11 @@ email and the checker flagged it: model behaviour varies between runs.)
 **E8, harvesting.** Every kept profile link opened the right person's page (15 of 15); directories that list names
 without links (Sloan, HHMI) yield nobody.
 
-**Live digests (GitHub Actions).** 19 people in 4 digests so far: 17 established, 1 emerging, 1 well-known; Bay Area 4,
-in state 2, out of state 6, out of country 1, location not stated 6. Journey searches found chefs turned food
-scientists, athletes turned scientists, a national-lab manager and a pharma scientist.
+**Live digests (GitHub Actions).** 50 people in 11 digests (12 manual runs on Nov 27-28): 33 established, 14
+emerging, 3 well-known; sectors academia 18, industry 15, nonprofit 4, government 1, startup 1 (10 from early digests
+that did not record a sector); Bay Area 4, rest of California 4, other states 16, abroad 5, not stated on the page 21.
+Journey searches found chefs turned food scientists, athletes turned scientists, a national-lab manager and a pharma
+scientist.
 
 **E7, does it save time?** Vetting a possible speaker (find them, read their pages, note 3 good facts and their
 career path, decide whether to invite) took **74 minutes for 2 people by hand (37 each)** and **15 minutes for 2

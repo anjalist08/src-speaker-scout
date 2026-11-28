@@ -1,39 +1,57 @@
 {
   "digests": [
+    "2026-11-27-run2-issue15.md",
     "2026-11-27.md",
     "2026-11-28-2.md",
+    "2026-11-28-3.md",
+    "2026-11-28-4.md",
+    "2026-11-28-5.md",
+    "2026-11-28-6.md",
+    "2026-11-28-7.md",
+    "2026-11-28-8.md",
     "2026-11-28-run4-issue21.md",
     "2026-11-28.md"
   ],
-  "candidates": 19,
+  "candidates": 50,
   "location_group": {
-    "Out of state": 6,
-    "Unknown": 6,
+    "Unknown": 21,
+    "Out of state": 16,
+    "Out of country": 5,
     "Bay Area": 4,
-    "In state": 2,
-    "Out of country": 1
+    "In state": 4
   },
   "tier": {
-    "established": 17,
-    "emerging": 1,
-    "well-known": 1
+    "established": 33,
+    "emerging": 14,
+    "well-known": 3
   },
   "career_path": {
-    "Academia": 6,
-    "Academia to industry": 6,
-    "Other": 4,
-    "Academia-industry-academia": 2,
-    "Industry to academia": 1
+    "Academia": 16,
+    "Other": 16,
+    "Academia to industry": 10,
+    "Academia-industry-academia": 4,
+    "Industry to academia": 2,
+    "Academia and startup": 1,
+    "Left school, later PhD": 1
   },
   "found_via": {
-    "web search": 10,
-    "directory": 5,
+    "web search": 24,
+    "directory": 22,
     "unknown": 4
   },
+  "sector": {
+    "academia": 18,
+    "industry": 15,
+    "unknown": 10,
+    "nonprofit": 4,
+    "government": 1,
+    "other": 1,
+    "startup": 1
+  },
   "journeys_searched": {
-    "chef or culinary professional who became a food or culinary scientist": 3,
-    "athlete or Olympian who became a scientist, engineer or researcher, or a researcher working in sports": 2,
-    "career path: Academia": 1,
+    "career path: Academia": 9,
+    "chef or culinary professional who became a food or culinary scientist": 6,
+    "athlete or Olympian who became a scientist, engineer or researcher, or a researcher working in sports": 3,
     "government or national-lab scientist (for example NIH, FDA, NASA, NOAA, a national laboratory)": 1,
     "drug discovery or development scientist at a pharmaceutical or biotech company or in government": 1
   }

@@ -82,7 +82,7 @@ Every day a GitHub Action (`.github/workflows/scout.yml`, cron `7 22,23 * * *` U
 - **Budget stops (`config/goals.yaml`):** OpenAI **$75 total** (owner's final choice; credit $100, no limit on
   OpenAI's side, auto-recharge off) and $5/day; Hopscotch $20 (key limit $25) and $3/day. `scout/llm.py` checks
   each call's worst-case cost **before** sending, prices pessimistically, bills reasoning tokens, retries 5xx.
-  Kill switch `SCOUT_DISABLE_OPENAI=1`. Spend so far (end of session 2): **Hopscotch $1.44, OpenAI $3.69**.
+  Kill switch `SCOUT_DISABLE_OPENAI=1`. Spend so far (Nov 28, after 12 runs): **Hopscotch $1.62, OpenAI $7.01**.
 - **Ledger `runs/spend.json`** is committed and shared. Actions runs and local runs each update their own copy;
   merge with `python tools/merge_ledger.py base.json theirs.json mine.json > runs/spend.json`. Run experiments one
   at a time (two processes writing the ledger can lose an entry).
@@ -97,8 +97,8 @@ Every day a GitHub Action (`.github/workflows/scout.yml`, cron `7 22,23 * * *` U
 
 ## 5. Status at handoff (end of session 2)
 
-- **Live:** 6 manual Actions runs; latest digests are issues for runs 5 and 6 (`digests/2026-11-28.md`,
-  `digests/2026-11-28-2.md`; run 4's record is `digests/2026-11-28-run4-issue21.md`). The daily schedule is on; the
+- **Live:** 12 manual Actions runs, 11 digests, 50 people (`digests/`; runs 2 and 4 are short recovered records from
+  issues #15 and #21). Latest digests: `digests/2026-11-28-3.md` to `-8.md` (runs 7-12). The daily schedule is on; the
   next scheduled run is Sun Nov 29 at 3pm (today's is skipped because today's digest exists).
 - **New in session 2:** workflow merges the ledger and seen list instead of failing (`tools/merge_seen.py`);
   directory links shuffled by date and already-read links hidden; `pages:` for paginated directories; digest mix
