@@ -67,7 +67,7 @@ The agent **never contacts speakers**. A person reviews and sends every email.
   `openai-main/gpt-6-luna` ($0.10 / $0.50; confirmed on Hopscotch Nov 28: `openai/gpt-6-luna` is rejected),
   comparison only `anthropic/claude-sonnet-5-5` ($2 / $10). No Opus or Fable models.
 - Budget: Hopscotch key limit **$25**; code stops at $20 (config/goals.yaml). OpenAI key has **$100 of credit and
-  no spend limit on OpenAI's side**, so the code must never let it pass $100: it stops at **$60** total and $5 a
+  no spend limit on OpenAI's side**, so the code must never let it pass $100: it stops at **$95** total (owner's choice) and $5 a
   day, checks each call's worst-case cost before sending it, prices pessimistically, and keeps one ledger in
   runs/spend.json (committed, shared by Actions and Claude sessions). Use it until that stop for search and setup.
   The Monday demo uses a separate new key.
