@@ -28,9 +28,18 @@ def test_filter_drops_social_seen_known_and_do_not_contact():
     assert [c["url"] for c in out] == ["https://a.edu/p"]
 
 
-def test_query_plan_targets_gaps_without_names():
-    qs = discover.plan_queries(FakeLLM(), ["Industry to academia"], set(), 3)
-    assert qs and len(qs) <= 3 and "previously worked" in qs[0]
+def test_query_plan_targets_gap_then_spreads_across_lenses():
+    lenses = ["big tech research", "startup founder", "drug discovery", "environment", "business"]
+    qs = discover.plan_queries(FakeLLM(), ["Industry to academia"], set(), 4, lenses, day_index=0)
+    assert len(qs) == 4 and "previously worked" in qs[0][0] and qs[0][1].startswith("career path")
+    assert [lens for _, lens in qs[1:]] == lenses[:3]
+
+
+def test_lenses_rotate_by_day():
+    lenses = list("abcdefg")
+    assert discover.pick_lenses(lenses, 3, 0) == ["a", "b", "c"]
+    assert discover.pick_lenses(lenses, 3, 1) == ["d", "e", "f"]
+    assert discover.pick_lenses(lenses, 3, 2) == ["g", "a", "b"]
 
 
 def test_directories_rotate_oldest_first():

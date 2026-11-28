@@ -71,28 +71,41 @@ def gap_paths(coverage_rows):
     return [p for _, p in sorted(gaps, key=lambda g: -g[0])]
 
 
-def plan_queries(llm, gaps, fields_have, n):
-    """Template queries for the biggest gaps, plus model-written ones in the same spirit."""
-    queries = []
-    for path in gaps:
-        queries.extend(PATH_PHRASES.get(path, [])[:1])
-    queries = queries[: max(n // 2, 1)]
-    if llm is not None and len(queries) < n:
+def pick_lenses(lenses, n, day_index):
+    """The next n lenses in turn, starting at a different place each day, so every lens comes up."""
+    if not lenses:
+        return []
+    start = (day_index * n) % len(lenses)
+    return [lenses[(start + i) % len(lenses)] for i in range(min(n, len(lenses)))]
+
+
+def plan_queries(llm, gaps, fields_have, n, lenses=None, day_index=0):
+    """One search per lens (walk of life) for today, plus one aimed at the biggest career-path gap.
+    Returns [(query, lens)]."""
+    today = pick_lenses(lenses or [], max(n - 1, 1), day_index)
+    planned = []
+    if gaps:
+        planned.append((PATH_PHRASES.get(gaps[0], [gaps[0]])[0], f"career path: {gaps[0]}"))
+    if llm is not None and today:
         user = (
-            f"Career paths our speaker lineup is missing: {', '.join(gaps) or 'any'}.\n"
-            f"Fields already covered: {', '.join(sorted(fields_have)) or 'none yet'}.\n"
-            f"Write {n - len(queries)} web search queries that find individual bio or profile pages of people with "
-            f"those career paths who have an established track record but are NOT famous (no household names): kinds of pages like {', '.join(PAGE_KINDS)}. Use phrases that "
-            'appear on such pages ("previously worked at", "returned to", "before joining"). Vary the fields, '
-            "include humanities, social science, arts and community colleges. Never name a specific person. "
-            'Return {"queries": ["..."]}.'
+            "Write one web search query for each description below. Each query must find INDIVIDUAL bio or profile "
+            "pages (a person's page on a company, lab, university, institute or government site) of people who fit "
+            "the description, have an established track record, and are NOT famous (no household names). Use "
+            'phrases that appear on such pages ("previously worked at", "joined ... in", "before founding", '
+            '"leads the ... team"). Never name a specific person. Avoid LinkedIn and social networks.\n'
+            + "\n".join(f"{i}. {lens}" for i, lens in enumerate(today))
+            + '\nReturn {"queries": [{"i": 0, "query": "..."}]}'
         )
         try:
             data = llm.json("planner", PLANNER_SYSTEM, user, max_tokens=2000)
-            queries += [str(q).strip() for q in data.get("queries") or [] if str(q).strip()]
+            for q in data.get("queries") or []:
+                if isinstance(q, dict) and isinstance(q.get("i"), int) and 0 <= q["i"] < len(today) and q.get("query"):
+                    planned.append((str(q["query"]).strip(), today[q["i"]]))
         except Exception:
             pass
-    return queries[:n]
+    if len(planned) <= 1:  # model unavailable: fall back to the lens text itself
+        planned += [(f"{lens} profile bio", lens) for lens in today]
+    return planned[:n]
 
 
 def harvest(llm, page, max_people=15):
@@ -120,8 +133,10 @@ def harvest(llm, page, max_people=15):
 
 
 def search_candidates(searcher, queries, per_query=5):
+    """queries: [(query, lens)] or [query]."""
     out = []
-    for q in queries:
+    for item in queries:
+        q, lens = item if isinstance(item, tuple) else (item, "")
         try:
             results = searcher.search(q, max_results=per_query)
         except Exception as e:  # budget stop or network: keep going with what we have
@@ -131,8 +146,8 @@ def search_candidates(searcher, queries, per_query=5):
             continue
         for r in results:
             if r.get("url"):
-                out.append({"url": r["url"], "hint_name": "", "source": "search",
-                            "source_label": f'web search: "{q}"'})
+                out.append({"url": r["url"], "hint_name": "", "source": "search", "lens": lens,
+                            "source_label": f'web search ({lens}): "{q}"' if lens else f'web search: "{q}"'})
     return out
 
 

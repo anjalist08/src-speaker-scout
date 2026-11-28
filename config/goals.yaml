@@ -13,6 +13,26 @@ emerging_share: 0.33        # goal: at least a third are emerging speakers (no W
 digest_mix:
   emerging_max: 2           # at most this many emerging (little public record) people per daily digest;
                             # the rest are established people who are not famous
+  max_per_sector: 2         # at most this many people per current sector (academia, industry, startup,
+                            # government, nonprofit) per digest, so each digest spans different walks of life
+
+# Walks of life to search across. Each run takes the next few lenses in turn (one search each), so over a week
+# every lens gets searched. Edit freely: the text is a description, not a search query.
+lenses:
+  - deep research scientist at a large technology company's research lab (e.g. principal or staff research scientist)
+  - industry leader such as a VP or director of AI, engineering or research at a technology company
+  - startup founder or CEO who built a company from research
+  - person who left high school or college and later built a notable career or company
+  - former professor who moved to industry or a startup
+  - professor who worked in industry for years before joining academia
+  - environmental scientist or climate researcher in government, a nonprofit or a company
+  - business perspective: business school professor, investor or executive who started in research
+  - biologist or life-science researcher (university, institute or company)
+  - drug discovery scientist or leader at a pharmaceutical or biotech company
+  - government scientist in drug development or public health (e.g. NIH, FDA, CDC, national labs)
+  - policy researcher or senior fellow at a think tank or public policy institute
+  - humanities, arts or museum researcher with a public-facing career
+  - community college or state university faculty member with an unusual path
 pathway_targets:            # at least this many confirmed or invited speakers per career path
   Academia: 1
   Industry to academia: 1
@@ -40,8 +60,8 @@ already_spent:
 # ---- Per-run caps (keep each daily run small) ----------------------------------
 per_run:
   new_candidates: 5
-  pages: 12
-  queries: 6
+  pages: 18
+  queries: 7
   directories: 3
 
 search_backend: auto        # auto = tavily if TAVILY_API_KEY is set, else openai, else none

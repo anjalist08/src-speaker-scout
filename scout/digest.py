@@ -16,6 +16,14 @@ def _money(x):
     return f"${x:,.2f}"
 
 
+def glance(i, c):
+    """One line per person: name, role and organisation, where they are, how visible, career path."""
+    role = c.get("current_role") or "role not stated"
+    where = (c.get("location_text") or "").split(" (from")[0]
+    return (f"{i}. **{c['name']}**: {role}  \n"
+            f"   {where or 'location unknown'} · {c.get('sector', '')} · {c.get('tier', '')} · {c['pathway']}")
+
+
 def candidate_md(i, c):
     out = [f"### {i}. {c['name']}" + (f": {c['current_role']}" if c["current_role"] else "")]
     vis = (f"Wikipedia page: {_yn(c['wikipedia'])}; talks on their page: {c['talks']}"
@@ -77,9 +85,12 @@ def render(r):
         "|---|---|---|",
     ]
     lines += [f"| {row['pathway']} | {row['have']} | {row['target']} |" for row in r["coverage"]]
-    lines += ["", "## New candidates", ""]
+    lines += ["", "## At a glance", ""]
     if not cands:
         lines.append("No new candidates today. See run notes below.")
+    for i, c in enumerate(cands, 1):
+        lines.append(glance(i, c))
+    lines += ["", "## Details", ""]
     for i, c in enumerate(cands, 1):
         lines += [candidate_md(i, c), ""]
     if r["link_only"]:

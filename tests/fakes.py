@@ -92,7 +92,8 @@ class FakeLLM:
                 {"name": "Jordan Rivera", "profile_url": "https://invented.example/jr"},       # link not on page
             ]}
         if "find conference speakers" in system:
-            return {"queries": ["lecturer previously worked in industry profile"]}
+            n = user.count("\n") - 1
+            return {"queries": [{"i": i, "query": f"query {i} previously worked at profile"} for i in range(max(n, 1))]}
         raise AssertionError(f"unexpected prompt for role {role}")
 
 
