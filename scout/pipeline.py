@@ -1,0 +1,192 @@
+"""One daily run, start to finish. Each step is a separate, testable function.
+
+discover -> fetch -> extract (model A) -> quote check (code) -> judge (model B, other vendor)
+-> career path (rules) -> visibility (Wikipedia, talks, citations, ORCID) -> fit (rules)
+-> profile + invitation draft (writer) -> checker (code rules + judge) -> digest
+"""
+import datetime
+import time
+
+from . import discover, enrich, fit, judge, pathway, roster, writer
+from .extract import extract
+from .fetch import blocked
+from .llm import BudgetExceeded
+from .verify import name_on_page, norm, quote_found
+
+FOLLOWUP_TEMPLATE = """Subject: Following up: Stanford Research Conference invitation
+
+Dear {name},
+
+I wanted to follow up on my note from {invited_on} inviting you to speak at the Stanford Research Conference.
+I know schedules are full, so please feel free to say no. If a short talk, a panel spot or joining virtually
+would be easier, we would be glad to arrange that, and if you know a colleague who might enjoy speaking to
+undergraduate researchers, we would welcome the suggestion.
+
+Thank you for considering it,
+[YOUR NAME]"""
+
+DECLINE_SUGGESTIONS = [
+    "Ask whether they could suggest a colleague (a referral keeps the connection warm).",
+    "Offer a virtual talk or a 10-minute short slot instead of a full session.",
+    "Ask if you may invite them again for next year's conference, and note it in the roster.",
+]
+
+
+def assess(llm, fetcher, cand, rows, goals, use_enrich=True, enrich_client=None):
+    """Turns one candidate URL into a checked profile, or returns {"skip": reason}."""
+    page = fetcher.get(cand["url"])
+    if not page or len(page["text"]) < 200:
+        return {"skip": "page could not be fetched or had almost no text", "url": cand["url"]}
+    ex = extract(llm, page["text"], cand["url"])
+    if not ex["is_single_person_bio"] or not ex["name"]:
+        return {"skip": "not a page about one person", "url": cand["url"]}
+    if not name_on_page(ex["name"], page["text"]):
+        return {"skip": f"extracted name '{ex['name']}' is not on the page", "url": cand["url"]}
+
+    quote_ok = [c for c in ex["claims"] if quote_found(c["quote"], page["text"])]
+    no_quote = [c for c in ex["claims"] if c not in quote_ok]
+    labels = judge.judge(llm, quote_ok)
+    for c in quote_ok:
+        c["label"], c["why"] = labels.get(c["id"], ("unsupported", "judge gave no label"))
+    verified = [c for c in quote_ok if c["label"] == "supported"]
+    partial = [c for c in quote_ok if c["label"] == "partial"]
+    unsupported = [c for c in quote_ok if c["label"] == "unsupported"]
+
+    path, path_why = pathway.derive(verified)
+    fields = sorted({t.split(":", 1)[1].strip() for c in verified for t in c["tags"] if t.startswith("field:")})
+    talks = sum(1 for c in verified if "talk" in c["tags"])
+    current = next((c["claim"] for c in verified if "current" in c["tags"]), "")
+
+    wiki = cites = orcid = None
+    if use_enrich:
+        wiki = enrich.wikipedia(ex["name"], enrich_client)
+        cites = enrich.citations(ex["name"], enrich_client)
+        orcid = enrich.orcid_record(ex["name"], page["text"], enrich_client)
+    emerging = wiki is False and talks <= 2
+
+    c = {
+        "name": ex["name"], "url": cand["url"], "source": cand.get("source", ""),
+        "source_label": cand.get("source_label", ""), "fetched_at": page["fetched_at"],
+        "page_hash": page["hash"], "current_role": current, "career_stage": ex["career_stage"],
+        "institution_type": ex["institution_type"], "pathway": path, "pathway_why": path_why,
+        "fields": fields, "talks": talks, "wikipedia": wiki, "citations": cites, "orcid": orcid,
+        "emerging": emerging, "verified": verified, "partial": partial, "unsupported": unsupported,
+        "no_quote": no_quote, "claims_total": len(ex["claims"]),
+    }
+    c["points"], c["reasons"] = fit.score(c, rows, goals)
+    return c
+
+
+def draft_and_check(llm, cand, rows, goals):
+    lineup = roster.lineup_text(rows)
+    cand["draft"] = writer.write(llm, cand, lineup, goals)
+    cand["issues"] = writer.check(llm, cand, cand["draft"], lineup)
+    return cand
+
+
+def followups(rows, today):
+    due = roster.followups(rows, today)
+    for r in due:
+        r["draft"] = FOLLOWUP_TEMPLATE.format(name=r["name"], invited_on=r["invited_on"])
+    declines = [r for r in rows if r["status"] == "Declined" and "schedul" in r["decline_reason"].lower()]
+    return due, declines
+
+
+def ordered(noms, dir_people, searched):
+    """Nominations first, then alternate directory people and search results for variety."""
+    out = list(noms)
+    for i in range(max(len(dir_people), len(searched))):
+        out += dir_people[i:i + 1] + searched[i:i + 1]
+    return out
+
+
+def run(cfg, llm, searcher, fetcher, today=None, use_enrich=True, enrich_client=None):
+    """Returns a result dict that digest.render turns into markdown. Never raises on budget stops."""
+    base, goals = cfg["root"], cfg["goals"]
+    caps = {"new_candidates": 5, "pages": 12, "queries": 6, "directories": 3, **(cfg.get("per_run") or {})}
+    today = today or datetime.date.today()
+    started = time.time()
+    spend_before = {p: llm.spent(p) for p in ("hopscotch", "openai")}
+    notes, skipped, harvest_log = [], [], []
+
+    rows = roster.load(base / "data" / "roster.csv")
+    cover, share = roster.coverage(rows, goals)
+    seen = discover.load_seen(base)
+    dnc = discover.load_do_not_contact(base)
+    known = {norm(n) for n in roster.names(rows)} | {norm(n) for n in seen.get("names", [])}
+
+    # ---- discover --------------------------------------------------------
+    noms = discover.load_nominations(base)
+    dir_people = []
+    try:
+        for d in discover.pick_directories(discover.load_sources(base), seen, caps["directories"]):
+            page = fetcher.get(d["url"])
+            seen.setdefault("directories", {})[d["url"]] = today.isoformat()
+            if not page:
+                harvest_log.append({"name": d["name"], "url": d["url"], "found": 0, "note": "could not fetch"})
+                continue
+            people, dropped = discover.harvest(llm, page)
+            harvest_log.append({"name": d["name"], "url": d["url"], "found": len(people), "dropped": len(dropped)})
+            dir_people += [{**p, "source": "directory", "source_label": f"directory: {d['name']}"} for p in people]
+    except BudgetExceeded as e:
+        notes.append(f"Budget stop during directory harvesting: {e}")
+
+    gaps = discover.gap_paths(cover)
+    fields_have = {r["field"] for r in rows if r["field"]}
+    searched = []
+    if searcher.name != "none" and caps["queries"] > 0:
+        try:
+            queries = discover.plan_queries(llm, gaps, fields_have, caps["queries"])
+        except BudgetExceeded as e:
+            queries = []
+            notes.append(f"Budget stop while planning searches: {e}")
+        found = discover.search_candidates(searcher, queries)
+        notes += [f"Search problem: {f['error']}" for f in found if "error" in f]
+        searched = [f for f in found if "error" not in f]
+
+    cands = discover.filter_candidates(ordered(noms, dir_people, searched),
+                                       set(seen.get("urls", [])), known, dnc)
+
+    # ---- assess ----------------------------------------------------------
+    results, link_only, fetched = [], [], 0
+    for cand in cands:
+        if len(results) >= caps["new_candidates"] or fetched >= caps["pages"]:
+            break
+        if cand.get("source") == "nomination" and (not cand["url"] or blocked(cand["url"])):
+            link_only.append(cand)  # e.g. a LinkedIn nomination: shown, never fetched
+            continue
+        fetched += 1
+        seen.setdefault("urls", []).append(cand["url"])
+        try:
+            c = assess(llm, fetcher, cand, rows, goals, use_enrich, enrich_client)
+            if "skip" in c:
+                skipped.append(c)
+                continue
+            if norm(c["name"]) in known or norm(c["name"]) in dnc:
+                skipped.append({"skip": f"{c['name']} is already known or on the do-not-contact list", "url": cand["url"]})
+                continue
+            draft_and_check(llm, c, rows, goals)
+        except BudgetExceeded as e:
+            notes.append(f"Budget stop: {e}. Remaining candidates wait for the next run.")
+            break
+        except Exception as e:  # one bad page must not sink the run
+            skipped.append({"skip": f"error: {type(e).__name__}: {str(e)[:200]}", "url": cand["url"]})
+            continue
+        known.add(norm(c["name"]))
+        seen.setdefault("names", []).append(c["name"])
+        results.append(c)
+
+    results.sort(key=lambda c: -c["points"])
+    due, declines = followups(rows, today)
+    spend_after = {p: llm.spent(p) for p in ("hopscotch", "openai")}
+    return {
+        "date": today.isoformat(), "candidates": results, "link_only": link_only, "skipped": skipped,
+        "harvest": harvest_log, "coverage": cover, "emerging_share": share, "goals": goals,
+        "forecast": roster.forecast(rows, goals.get("target_speakers", 8)), "followups": due,
+        "declines": declines, "decline_suggestions": DECLINE_SUGGESTIONS, "notes": notes,
+        "pages_fetched": fetched, "candidates_considered": len(cands), "seconds": round(time.time() - started, 1),
+        "spend_run": {p: round(spend_after[p] - spend_before[p], 4) for p in spend_after},
+        "spend_total": spend_after, "budget": cfg["budget"], "search_backend": searcher.name,
+        "seen": seen,
+    }
+

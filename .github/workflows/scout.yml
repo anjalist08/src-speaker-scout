@@ -1,0 +1,72 @@
+name: Speaker Scout
+
+on:
+  schedule:
+    # GitHub cron is UTC. 22:07 and 23:07 UTC cover 3pm Los Angeles in both PST and PDT;
+    # the code runs only once per day, between 15:00 and 16:59 LA time.
+    - cron: "7 22,23 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Run now (ignore the 3pm window and today's digest)"
+        type: boolean
+        default: true
+      pages:
+        description: "Max pages to read this run (blank = goals.yaml)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write   # commit digests/, data/seen.json, runs/
+  issues: write     # open the digest issue assigned to the owner
+
+concurrency:
+  group: speaker-scout
+  cancel-in-progress: false
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Tests (free, no API calls)
+        run: python -m pytest -q
+
+      - name: Run the scout
+        env:
+          HOPSCOTCH_API_KEY: ${{ secrets.HOPSCOTCH_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          GITHUB_TOKEN: ${{ github.token }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+          PAGES: ${{ inputs.pages }}
+        run: |
+          ARGS=""
+          if [ "$FORCE" = "true" ]; then ARGS="$ARGS --force"; fi
+          if [ -n "$PAGES" ]; then ARGS="$ARGS --pages $PAGES"; fi
+          python -m scout run $ARGS
+
+      - name: Commit the digest, seen list and spend ledger
+        run: |
+          git config user.name "Anjali Sharma-Tiwari"
+          git config user.email "335899334+anjalist08@users.noreply.github.com"
+          git add digests data/seen.json runs/*.json || true
+          if git diff --cached --quiet; then echo "Nothing new to commit."; exit 0; fi
+          git commit -m "Speaker digest $(TZ=America/Los_Angeles date +%F)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push

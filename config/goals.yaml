@@ -1,5 +1,7 @@
 # Settings the committee can change without touching code.
 
+owner_github: anjalist08   # the digest issue is assigned to this account (GitHub emails them)
+
 conference:
   name: Stanford Research Conference (SRC)
   when: April 2027, at Stanford

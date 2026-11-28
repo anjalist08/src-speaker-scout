@@ -1,0 +1,98 @@
+import datetime
+import types
+import zoneinfo
+
+from scout import discover, notify
+from scout.cli import should_run
+from tests.fakes import FakeFetcher, FakeLLM
+
+LA = zoneinfo.ZoneInfo("America/Los_Angeles")
+
+
+def test_harvest_keeps_only_names_and_links_on_the_page():
+    page = FakeFetcher().get("https://example.org/spotlights")
+    people, dropped = discover.harvest(FakeLLM(), page)
+    assert [p["hint_name"] for p in people] == ["Jordan Rivera", "Sam Okafor"]
+    assert len(dropped) == 2  # the invented person and the invented link
+
+
+def test_filter_drops_social_seen_known_and_do_not_contact():
+    cands = [{"url": "https://www.linkedin.com/in/x", "hint_name": "X", "source": "search"},
+             {"url": "https://a.edu/p/", "hint_name": "A", "source": "search"},
+             {"url": "https://a.edu/p", "hint_name": "A", "source": "search"},  # duplicate after cleaning
+             {"url": "https://b.edu/p", "hint_name": "Known Person", "source": "search"},
+             {"url": "https://c.edu/p", "hint_name": "No Thanks", "source": "search"},
+             {"url": "https://d.edu/p", "hint_name": "D", "source": "search"},
+             {"error": "boom", "query": "q"}]
+    out = discover.filter_candidates(cands, {"https://d.edu/p"}, {"known person"}, {"no thanks"})
+    assert [c["url"] for c in out] == ["https://a.edu/p"]
+
+
+def test_query_plan_targets_gaps_without_names():
+    qs = discover.plan_queries(FakeLLM(), ["Industry to academia"], set(), 3)
+    assert qs and len(qs) <= 3 and "previously worked" in qs[0]
+
+
+def test_directories_rotate_oldest_first():
+    src = {"directories": [{"url": "a"}, {"url": "b"}, {"url": "c"}]}
+    seen = {"directories": {"a": "2026-11-27", "b": "2026-11-20"}}
+    assert [d["url"] for d in discover.pick_directories(src, seen, 2)] == ["c", "b"]
+
+
+def test_schedule_window(tmp_path):
+    missing = tmp_path / "none.md"
+    assert should_run(datetime.datetime(2026, 11, 28, 15, 7, tzinfo=LA), missing)[0]
+    assert not should_run(datetime.datetime(2026, 11, 28, 14, 7, tzinfo=LA), missing)[0]
+    existing = tmp_path / "today.md"
+    existing.write_text("x")
+    assert not should_run(datetime.datetime(2026, 11, 28, 16, 7, tzinfo=LA), existing)[0]
+    assert should_run(datetime.datetime(2026, 11, 28, 9, 0, tzinfo=LA), existing, force=True)[0]
+
+
+class Resp:
+    def __init__(self, code, data=None):
+        self.status_code, self._data = code, data or {}
+
+    def json(self):
+        return self._data
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise RuntimeError(self.status_code)
+
+
+def test_issue_is_assigned_and_retries_without_label():
+    posts = []
+
+    def post(url, headers, json):
+        posts.append(json)
+        return Resp(422) if "labels" in json else Resp(201, {"html_url": "https://github.com/o/r/issues/1"})
+
+    url = notify.create_issue("t", "body", "anjalist08", repo="o/r", token="t", client=types.SimpleNamespace(post=post))
+    assert url.endswith("/1") and posts[0]["assignees"] == ["anjalist08"] and "labels" not in posts[1]
+
+
+def test_no_issue_without_token(monkeypatch):
+    monkeypatch.delenv("GITHUB_REPOSITORY", raising=False)
+    assert notify.create_issue("t", "b", "x", token=None) is None
+
+
+def test_email_skips_quietly_and_sends_when_configured():
+    assert notify.send_email("s", "b", env={}) is False
+    sent = []
+
+    class SMTP:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def login(self, u, p):
+            sent.append(u)
+
+        def send_message(self, m):
+            sent.append(m["To"])
+
+    env = {"SMTP_USER": "me@example.com", "SMTP_PASSWORD": "app-pass", "EMAIL_TO": "me@example.com"}
+    assert notify.send_email("s", "b", env=env, smtp_factory=SMTP) and sent == ["me@example.com", "me@example.com"]
