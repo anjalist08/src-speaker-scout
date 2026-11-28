@@ -1,104 +1,113 @@
 {
   "date": "2026-11-27",
-  "pages_fetched": 5,
-  "candidates_considered": 57,
-  "seconds": 321.2,
+  "pages_fetched": 7,
+  "candidates_considered": 38,
+  "seconds": 308.1,
   "spend_run": {
-    "hopscotch": 0.019,
-    "openai": 0.4894
+    "hopscotch": 0.0184,
+    "openai": 0.5191
   },
   "spend_total": {
-    "hopscotch": 0.050114,
-    "openai": 1.474336
+    "hopscotch": 0.261893,
+    "openai": 1.993451
   },
   "search_backend": "openai",
   "notes": [],
   "candidates": [
     {
-      "name": "Aaron LeBlanc",
-      "url": "https://theconversation.com/profiles/aaron-leblanc-1006016",
-      "pathway": "Academia",
-      "emerging": false,
-      "points": 6,
-      "verified": 6,
-      "partial": 1,
+      "name": "Melinda Gibbs",
+      "url": "https://www.waketech.edu/post/faculty-spotlight/993408",
+      "pathway": "Academia-industry-academia",
+      "emerging": true,
+      "points": 8,
+      "verified": 11,
+      "partial": 0,
       "dropped": 0,
-      "claims": 7,
-      "issues": 7,
-      "source": "directory"
-    },
-    {
-      "name": "Cary Lane",
-      "url": "https://www.qcc.cuny.edu/english/faculty/clane.html",
-      "pathway": "Academia",
-      "emerging": false,
-      "points": 6,
-      "verified": 7,
-      "partial": 1,
-      "dropped": 0,
-      "claims": 8,
-      "issues": 9,
+      "claims": 11,
+      "issues": 2,
       "source": "search"
     },
     {
-      "name": "Abigail Easter",
-      "url": "https://theconversation.com/profiles/abigail-easter-1196562",
+      "name": "Gabrielle Kahn",
+      "url": "https://www.kbcc.cuny.edu/facultyprofiles/gabriellekahn.html",
+      "pathway": "Academia",
+      "emerging": true,
+      "points": 8,
+      "verified": 8,
+      "partial": 0,
+      "dropped": 0,
+      "claims": 8,
+      "issues": 3,
+      "source": "search"
+    },
+    {
+      "name": "Elena Adams",
+      "url": "https://schmidtsciencefellows.org/fellow/elena-adams",
+      "pathway": "Other",
+      "emerging": true,
+      "points": 5,
+      "verified": 4,
+      "partial": 0,
+      "dropped": 0,
+      "claims": 4,
+      "issues": 3,
+      "source": "directory"
+    },
+    {
+      "name": "Noora Almarri",
+      "url": "https://schmidtsciencefellows.org/fellow/noora-almarri",
+      "pathway": "Other",
+      "emerging": true,
+      "points": 5,
+      "verified": 4,
+      "partial": 0,
+      "dropped": 0,
+      "claims": 4,
+      "issues": 2,
+      "source": "directory"
+    },
+    {
+      "name": "Carmen Amo Alonso",
+      "url": "https://schmidtsciencefellows.org/fellow/carmen-amo-alonso",
       "pathway": "Other",
       "emerging": true,
       "points": 5,
       "verified": 5,
-      "partial": 2,
-      "dropped": 1,
-      "claims": 8,
-      "issues": 5,
-      "source": "directory"
-    },
-    {
-      "name": "Adam Bertscher",
-      "url": "https://theconversation.com/profiles/adam-bertscher-1185803",
-      "pathway": "Other",
-      "emerging": false,
-      "points": 3,
-      "verified": 8,
-      "partial": 2,
+      "partial": 0,
       "dropped": 0,
-      "claims": 10,
-      "issues": 6,
+      "claims": 5,
+      "issues": 0,
       "source": "directory"
-    },
-    {
-      "name": "Jenny L. McFadden",
-      "url": "https://www.worwic.edu/News-Events/News/2025/faculty-spotlight",
-      "pathway": "Other",
-      "emerging": true,
-      "points": 2,
-      "verified": 2,
-      "partial": 5,
-      "dropped": 0,
-      "claims": 7,
-      "issues": 7,
-      "source": "search"
     }
   ],
-  "skipped": [],
+  "skipped": [
+    {
+      "skip": "error: InternalServerError: Error code: 503 - The published pricing for \"openai-main/gpt-6-luna\" cannot be read, so no credit can be held for a request against it. This is a fault on our side rather than anything about your requ",
+      "url": "https://schmidtsciencefellows.org/fellow/raymond-adkins"
+    },
+    {
+      "skip": "page could not be fetched or had almost no text",
+      "url": "https://www.gc.cuny.edu/people/robin-g-isserles"
+    }
+  ],
   "harvest": [
     {
-      "name": "The Conversation, Stanford authors",
-      "url": "https://theconversation.com/institutions/stanford-university-1196/authors",
-      "found": 15,
-      "dropped": 0
-    },
-    {
-      "name": "Stanford English lecturers",
-      "url": "https://english.stanford.edu/people/lecturers",
-      "found": 15,
-      "dropped": 0
-    },
-    {
-      "name": "Stanford Bioengineering lecturers",
-      "url": "https://bioengineering.stanford.edu/people/lecturers",
+      "name": "Sloan Research Fellows 2026",
+      "url": "https://sloan.org/fellowships/2026-Fellows",
       "found": 0,
-      "dropped": 3
+      "dropped": 0
+    },
+    {
+      "name": "HHMI Hanna H. Gray Fellows",
+      "url": "https://www.hhmi.org/programs/hanna-h-gray-fellows",
+      "found": 0,
+      "dropped": 0
+    },
+    {
+      "name": "Schmidt Science Fellows",
+      "url": "https://schmidtsciencefellows.org/fellows/",
+      "found": 15,
+      "dropped": 0
     }
   ]
 }
