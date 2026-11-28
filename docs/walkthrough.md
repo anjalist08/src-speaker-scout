@@ -54,7 +54,7 @@ grades its own work.
 | `scout/notify.py` | Opens the GitHub issue assigned to Anjali; optional SMTP email | code |
 | `.github/workflows/scout.yml` | Daily schedule plus "Run workflow"; tests first; commits results, merging the ledger and seen list if main moved | config |
 | `tools/merge_ledger.py`, `tools/merge_seen.py` | Merge two copies of the spend ledger (base + both increases) and of the seen list (union) | code |
-| `tools/render_digest.py`, `tools/digest_stats.py` | Digest screenshot (names blurred) and counts for the poster | code |
+| `tools/render_digest.py`, `tools/digest_stats.py` | Digest screenshot (names as [Person A], [Person B]...) and counts for the poster | code |
 | `eval/experiments.py` | Experiments E1 to E8; results in `eval/results/` | code + models |
 | `poster/build_poster.py` | Builds the poster from Template A and the results; `--render` makes the PDF | code |
 

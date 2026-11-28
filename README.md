@@ -163,7 +163,7 @@ without being asked; the tool links back and never republishes page text.
 - *Speed vs judgement:* a person must approve every speaker, on purpose.
 - *Thin pages vs fairness:* a 3-fact minimum keeps stub pages (a name and a title) from taking digest slots, but
   short pages more often belong to less-known people, so the bar is low and every skipped person is listed.
-- *Showing the work vs privacy:* the poster's digest screenshot blurs candidates' names; they have not been
+- *Showing the work vs privacy:* the poster's digest screenshot replaces candidates' names with [Person A], [Person B]...; they have not been
   contacted. Digests and issues stay out of the public copy of the repository.
 
 **Who is responsible.** The committee member who approves a speaker or sends an email owns that decision. The

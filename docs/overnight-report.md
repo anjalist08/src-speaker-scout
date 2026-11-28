@@ -27,7 +27,7 @@ For Anjali, for the morning. Everything here is also in `BUILD_LOG.md` (entries 
    will demo (a 1-minute script is at the end of `docs/walkthrough.md`).
 2. **Committee quotes for the poster:** 1 or 2 short quotes. They replace the orange box at the bottom right. Then
    run `python poster/build_poster.py --render`, or ask me to.
-3. **Approve the digest screenshot on the poster** (`docs/poster/digest-glance.png`, from #29). I blurred the names
+3. ~~**Approve the digest screenshot on the poster**~~ Done Saturday morning: you chose [Person A], [Person B]... labels instead of blurring.  (`docs/poster/digest-glance.png`, from #29). I blurred the names
    because these people have not been contacted, but job titles can still identify someone. Keep it, swap it, or drop it.
 4. **E7 timing test** (minutes to vet one speaker by hand vs with the digest). It needs a person; if it is not done,
    the poster keeps it under "next steps".

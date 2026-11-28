@@ -104,7 +104,7 @@ Every day a GitHub Action (`.github/workflows/scout.yml`, cron `7 22,23 * * *` U
   directory links shuffled by date and already-read links hidden; `pages:` for paginated directories; digest mix
   `min_verified_facts: 3` and `max_page_age_years: 15` (a warning, not a skip); `pathway_targets` restored (had been
   deleted by accident); checker v3 (allowed: committee's own reasons, journey order, placeholders, formats); forced
-  extra runs write `<date>-2.md`; `tools/render_digest.py` (screenshot, names blurred), `tools/digest_stats.py`.
+  extra runs write `<date>-2.md`; `tools/render_digest.py` (screenshot, names shown as [Person A], [Person B]...), `tools/digest_stats.py`.
 - **Tests:** 51 zero-cost tests (`python -m pytest -q`), run before every daily run.
 - **Experiments** (summary in `eval/results/summary.md`; all done except E7):
   - E1: judge v1 kept 27/55 true facts for emerging vs 49/67 well-known; judge v2 (context) 52/55 and 66/67; 0 invented.
@@ -121,7 +121,7 @@ Every day a GitHub Action (`.github/workflows/scout.yml`, cron `7 22,23 * * *` U
 
 ## 6. To do next, in order
 
-1. Owner items: committee quotes for the poster (then rebuild), approve the blurred digest screenshot, E7 timing
+1. Owner items: committee quotes for the poster (then rebuild); E7 timing
    test, rehearse the talk, open the .pptx once to check fonts before printing.
 2. After the Sun/Mon scheduled runs: check the digest (dated-page warnings, paged directories, checker v3 flags);
    merge the ledger if local experiments ran (`tools/merge_ledger.py`).
