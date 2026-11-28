@@ -538,6 +538,19 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
   Adopted, Safeguards, Key Terms.
 - **QA:** rendered and checked four times; no overflow, overlap or TODO boxes. Tests: 51 pass.
 
+### 36. Poster checked against the rubric
+- **Asked:** make sure the poster checks off every part of the rubric for full marks (owner shared the rubric and the
+  course poster guidance: technical, ethics and context each need a home on the page).
+- **Audit** of every level-3 and level-4 criterion found three gaps, now fixed:
+  - **Context 3** ("justification for using AI and what the project can and cannot contribute"): the "Why AI / what
+    it cannot do" box had been dropped in entry 35. **[AI error]** Restored in The Problem.
+  - **Technical 4** names "multi-agent and/or multi-step workflows, vibe coding": the header is now "How It Works: A
+    Multi-Agent Workflow" and a "Tools" line names 3 AI agents from 3 companies, vibe coding with Claude Code, GitHub
+    Actions, the budget stop and the data sources.
+  - **Ethics 4** says "gaps in safeguards": the risk table column is now "Gap in safeguard", with a matching lead-in.
+- `docs/poster/STATUS.md` now has a rubric checklist mapping each criterion to its place on the poster.
+- **QA:** rendered and zoomed in on the changed areas; no overlap. Tests: 51 pass.
+
 ## Next steps
 1. Owner: rehearse the talk; committee interviews and quotes after the showcase.
 2. Watch the scheduled 3pm runs (Sun Nov 29, Mon Nov 30) for the new rules working live (dated-page warnings,
