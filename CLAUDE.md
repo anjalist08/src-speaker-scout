@@ -120,6 +120,31 @@ written for AI readers); whose work is used (bio authors). Outreach: no automati
 most, a do-not-contact list, never promise money or dates before OSE approval, one honorarium approach for all
 speakers so emerging speakers are not the only ones asked to come unpaid.
 
+## Handoff for the next session (written Nov 28, ~08:25 UTC, when this session ran out of time)
+
+Read `BUILD_LOG.md` (24 entries, every decision and AI error) and `docs/poster/STATUS.md` first.
+
+State:
+- Pipeline works end to end in GitHub Actions; 4 manual runs; digests are issues assigned to anjalist08.
+- Latest features: location groups, visibility tiers with `digest_mix.emerging_max: 2`, `max_per_sector: 2`,
+  journeys x fields search pairs (fields from past SRC programs, `docs/src-history.md`), journey timeline,
+  "At a glance" list. 41 zero-cost tests pass.
+- Experiments done: E1 (judge v1 vs v2), judge-alone, E3, E6, E8; first pass of E4 and E5.
+- Spend ledger `runs/spend.json`: merge copies with `tools/merge_ledger.py` (Actions and local runs diverge).
+  OpenAI stop $75 (owner's choice), Hopscotch $20. Run experiments one at a time (ledger race).
+
+Still to do, in order:
+1. E2 (model comparison) was running when the session ended: re-run `python -m eval.experiments e2`.
+2. Re-score E4 (scorer fixed to ignore planted words already on the real page) and re-run E5 with the fixed checker:
+   `python -m eval.experiments e4 e5` (most calls are cached in data/cache, which is gitignored, so a fresh machine
+   pays again; still cheap). Then `python -m eval.experiments summary` is written automatically.
+3. Check the latest Actions digest (journey timeline, glance list, sector cap) and fix any problems.
+4. Poster: `python poster/build_poster.py` fills TODOs from eval/results; add SRC history context, location and
+   journey breakdown, a digest screenshot (render a digests/*.md to an image), then render and QA.
+5. README results, docs/walkthrough.md (TA meeting is Sun Nov 29), BUILD_LOG, and `docs/overnight-report.md`
+   listing every roadblock and decision for the owner.
+Local run needs: `HOPSCOTCH_API_KEY=proxy-injected OPENAI_API_KEY=proxy-injected` (the proxy injects real keys).
+
 ## Working agreements (Nov 28)
 
 - Commits are authored by the owner (`Anjali Sharma-Tiwari <335899334+anjalist08@users.noreply.github.com>`)
