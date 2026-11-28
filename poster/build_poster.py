@@ -158,6 +158,41 @@ def step(slide, x, y, w, h, label, sub, color):
     return shp
 
 
+def card(slide, x, y, w, h, title, sub, fill, ink=WHITE, title_size=15, sub_size=11, border=None):
+    """A rounded tool card: bold name and a one-line role."""
+    shp = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
+    shp.adjustments[0] = 0.12
+    shp.fill.solid()
+    shp.fill.fore_color.rgb = fill
+    if border is None:
+        shp.line.fill.background()
+    else:
+        shp.line.color.rgb = border
+        shp.line.width = Pt(1.5)
+    shp.shadow.inherit = False
+    tf = shp.text_frame
+    tf.word_wrap = True
+    tf.margin_left = tf.margin_right = Inches(0.08)
+    tf.margin_top = tf.margin_bottom = Inches(0.04)
+    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    lines = [(t, title_size, True) for t in title.split("\n")] + [(t, sub_size, False) for t in (sub or "").split("\n") if t]
+    for i, (t, size, bold) in enumerate(lines):  # one centred paragraph per line (a forced break mis-centres)
+        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        p.alignment = PP_ALIGN.CENTER
+        r = p.add_run()
+        r.text = t
+        r.font.size, r.font.bold, r.font.name, r.font.color.rgb = Pt(size), bold, FONT, ink
+    shp.name = f"Tool: {title.replace(chr(10), ' ')}"
+    return shp
+
+
+def line(slide, x1, y1, x2, y2, color=GRAY, width=2.25):
+    c = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y1), Inches(x2), Inches(y2))
+    c.line.color.rgb = color
+    c.line.width = Pt(width)
+    return c
+
+
 def arrow(slide, x1, y1, x2, y2):
     c = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y1), Inches(x2), Inches(y2))
     c.line.color.rgb = GRAY
@@ -360,23 +395,40 @@ def build():
              "size": 21, "align": PP_ALIGN.CENTER, "space": 0}],
             fill=TINT, anchor=MSO_ANCHOR.MIDDLE)
     subheader(s, x + 0.1, 8.68, w, "Tools Used", size=21)
-    table(s, x + 0.15, 9.13, w - 0.3, [
-        ["Tool or platform", "What it does here", "Why this one"],
-        ["Claude Code", "Wrote most of the code from my plan (vibe coding); each change merged by pull request",
-         "Course tool; every step logged"],
-        ["GitHub Actions", "Runs the agent daily at 3pm, opens the digest issue, saves results", "No laptop needed; free"],
-        ["Hopscotch API", "One OpenAI-compatible key that reaches the 4 models below, from 3 companies", "Mix vendors for checks"],
-        ["\u21b3 Claude Haiku 5.5 (Anthropic)", "Model A: extracts facts and quotes, plans searches, reads directories, drafts",
-         "Most true facts, lowest cost (E2)"],
-        ["\u21b3 GPT-6 Luna (OpenAI)", "Model B: the judge and the email checker", "A different company from Model A"],
-        ["\u21b3 Gemini 3.8 Flash (Google)", "Grades the experiments only", "Third company: no AI grades itself"],
-        ["\u21b3 Claude Sonnet 5.5 (Anthropic)", "Compared in E2 only", "Bigger, but not better here"],
-        ["OpenAI API (GPT-6 Luna web search)", "Finds bio pages for each journey x field search", "Hard budget stop; Tavily later"],
-        ["Wikipedia, Semantic Scholar, ORCID", "Visibility tier, citation counts, job timelines", "Free public records"],
-        ["Python: httpx, trafilatura, rapidfuzz, pytest", "Fetch pages politely, pull text, match quotes, 51 free tests",
-         "Simple and testable"],
-        ["Playwright, python-pptx", "Digest screenshot; this poster, built from the result files", "No number typed by hand"],
-    ], [4.35, 6.85, 4.0], size=12, row_h=0.285)
+    SLATE, HUB, PURPLE, LIGHT = (RGBColor(0x34, 0x41, 0x55), RGBColor(0x3A, 0x3A, 0x3A),
+                                 RGBColor(0x5B, 0x4B, 0x8A), RGBColor(0xD9, 0xD4, 0xCC))
+    X0, top, cy = x + 0.15, 9.12, 9.47          # group labels at `top`, cards from `cy`
+    gw = [3.2, 6.5, 2.75, 2.75]                 # group widths; 0.1 in gaps
+    gx = [X0]
+    for g in gw[:-1]:
+        gx.append(gx[-1] + g + 0.1)
+    labels = ["BUILD AND RUN", "AI MODELS, ALL THROUGH ONE HOPSCOTCH API KEY", "SEARCH AND DATA", "CODE AND OUTPUT"]
+    for gxi, g, lab in zip(gx, gw, labels):
+        text(s, gxi, top, g, 0.35, [{"text": lab, "bold": True, "size": 12, "color": GRAY, "align": PP_ALIGN.CENTER}])
+    h2 = 1.42                                   # two stacked cards per side group
+    card(s, gx[0], cy, gw[0], h2, "Claude Code", "vibe coding: wrote most of the code from my plan; every change a pull request", SLATE)
+    card(s, gx[0], cy + h2 + 0.14, gw[0], h2, "GitHub Actions", "runs the agent daily at 3pm and posts the digest issue", SLATE)
+    hub_h = 0.72
+    card(s, gx[1], cy, gw[1], hub_h, "Hopscotch API",
+         "one OpenAI-compatible key \u2192 4 models from 3 companies", HUB, title_size=16)
+    models = [("Claude\nHaiku 5.5", "Anthropic\nModel A: reads pages, finds facts, drafts emails (E2 winner)", GREEN, WHITE),
+              ("GPT-6\nLuna", "OpenAI\nModel B: the judge and the email checker", TEAL, WHITE),
+              ("Gemini\n3.8 Flash", "Google\ngrades the experiments, so no AI grades itself", PURPLE, WHITE),
+              ("Claude\nSonnet 5.5", "Anthropic\ncompared in E2 only", LIGHT, INK)]
+    mw = (gw[1] - 3 * 0.12) / 4
+    my = cy + hub_h + 0.38
+    mh = 2 * h2 + 0.14 - hub_h - 0.38
+    for i, (t, sub, fill, ink) in enumerate(models):
+        mx = gx[1] + i * (mw + 0.12)
+        line(s, gx[1] + gw[1] / 2, cy + hub_h, mx + mw / 2, my)
+        card(s, mx, my, mw, mh, t, sub, fill, ink, title_size=13, sub_size=11)
+    card(s, gx[2], cy, gw[2], h2, "OpenAI API", "GPT-6 Luna web search finds bio pages (hard budget stop)", TINT, INK, border=GRAY)
+    card(s, gx[2], cy + h2 + 0.14, gw[2], h2, "Wikipedia \u00b7 Semantic Scholar \u00b7 ORCID",
+         "visibility tier, citation counts, job timelines", TINT, INK, title_size=13, border=GRAY)
+    card(s, gx[3], cy, gw[3], h2, "Python", "httpx, trafilatura, rapidfuzz: fetch pages, pull text, match quotes; "
+                                           "51 pytest tests", TINT, INK, border=GRAY)
+    card(s, gx[3], cy + h2 + 0.14, gw[3], h2, "Playwright \u00b7 python-pptx",
+         "the digest screenshot, and this poster built from the result files", TINT, INK, title_size=13, border=GRAY)
 
     header(s, x, 12.6, w, "Results")
     text(s, x, 13.36, w, 0.62, [{"runs": [

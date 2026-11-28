@@ -572,6 +572,16 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
   inventions, and code cannot be talked out of a check"). The E7 strip is now a one-line headline (details are in the
   results table). STATUS rubric checklist updated. Rendered and zoomed in: no overlap. Tests: 51 pass.
 
+### 39. Poster: Tools Used as a diagram instead of a table
+- **Asked:** make the Tools Used section a visual depiction rather than a dense table.
+- **Done:** four labelled groups of rounded cards (bold name, one-line role): BUILD AND RUN (Claude Code, GitHub
+  Actions); AI MODELS, ALL THROUGH ONE HOPSCOTCH API KEY (a Hopscotch hub with lines to four model cards, coloured to
+  match the pipeline: Claude Haiku 5.5 green = Model A, GPT-6 Luna teal = Model B, Gemini 3.8 Flash purple = grader,
+  Claude Sonnet 5.5 light = E2 only); SEARCH AND DATA (OpenAI API web search; Wikipedia, Semantic Scholar, ORCID);
+  CODE AND OUTPUT (Python libraries and tests; Playwright and python-pptx). New `card()` and `line()` helpers in
+  `poster/build_poster.py`; multi-line titles are separate centred paragraphs (a forced line break mis-centred them in
+  LibreOffice). Same space as the table; rendered and zoomed in, no overlap. Tests: 51 pass.
+
 ## Next steps
 1. Owner: rehearse the talk; committee interviews and quotes after the showcase.
 2. Watch the scheduled 3pm runs (Sun Nov 29, Mon Nov 30) for the new rules working live (dated-page warnings,
