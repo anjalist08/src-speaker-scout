@@ -1,111 +1,111 @@
 {
   "date": "2026-11-27",
   "pages_fetched": 7,
-  "candidates_considered": 38,
-  "seconds": 308.1,
+  "candidates_considered": 41,
+  "seconds": 347.3,
   "spend_run": {
-    "hopscotch": 0.0184,
-    "openai": 0.5191
+    "hopscotch": 0.021,
+    "openai": 0.4586
   },
   "spend_total": {
-    "hopscotch": 0.261893,
-    "openai": 1.993451
+    "hopscotch": 0.344492,
+    "openai": 2.452005
   },
   "search_backend": "openai",
   "notes": [],
   "candidates": [
     {
-      "name": "Melinda Gibbs",
-      "url": "https://www.waketech.edu/post/faculty-spotlight/993408",
+      "name": "Deborah Abbott",
+      "url": "https://www.sjsu.edu/people/deborah.abbott/index.html",
       "pathway": "Academia-industry-academia",
-      "emerging": true,
-      "points": 8,
-      "verified": 11,
+      "emerging": false,
+      "points": 7,
+      "verified": 9,
       "partial": 0,
       "dropped": 0,
-      "claims": 11,
-      "issues": 2,
-      "source": "search"
+      "claims": 9,
+      "issues": 3,
+      "source": "directory"
     },
     {
-      "name": "Gabrielle Kahn",
-      "url": "https://www.kbcc.cuny.edu/facultyprofiles/gabriellekahn.html",
+      "name": "Jeremy Abrams",
+      "url": "https://www.sjsu.edu/people/jeremy.abrams/index.html",
       "pathway": "Academia",
-      "emerging": true,
-      "points": 8,
+      "emerging": false,
+      "points": 7,
       "verified": 8,
       "partial": 0,
       "dropped": 0,
       "claims": 8,
-      "issues": 3,
+      "issues": 6,
+      "source": "directory"
+    },
+    {
+      "name": "Jennifer Maloy",
+      "url": "https://www.qcc.cuny.edu/english/faculty/jmaloy.html",
+      "pathway": "Academia",
+      "emerging": false,
+      "points": 7,
+      "verified": 9,
+      "partial": 0,
+      "dropped": 0,
+      "claims": 9,
+      "issues": 1,
       "source": "search"
     },
     {
-      "name": "Elena Adams",
-      "url": "https://schmidtsciencefellows.org/fellow/elena-adams",
-      "pathway": "Other",
-      "emerging": true,
-      "points": 5,
-      "verified": 4,
-      "partial": 0,
+      "name": "Sina Aboutorabi",
+      "url": "https://www.sjsu.edu/people/sina.aboutorabi/index.html",
+      "pathway": "Academia to industry",
+      "emerging": false,
+      "points": 7,
+      "verified": 7,
+      "partial": 2,
       "dropped": 0,
-      "claims": 4,
+      "claims": 9,
       "issues": 3,
       "source": "directory"
     },
     {
-      "name": "Noora Almarri",
-      "url": "https://schmidtsciencefellows.org/fellow/noora-almarri",
+      "name": "Rachel Harrison",
+      "url": "https://www.arapahoe.edu/blog/acc-faculty-spotlight-rachel-harrison?page=1",
       "pathway": "Other",
-      "emerging": true,
-      "points": 5,
-      "verified": 4,
-      "partial": 0,
+      "emerging": false,
+      "points": 4,
+      "verified": 7,
+      "partial": 3,
       "dropped": 0,
-      "claims": 4,
-      "issues": 2,
-      "source": "directory"
-    },
-    {
-      "name": "Carmen Amo Alonso",
-      "url": "https://schmidtsciencefellows.org/fellow/carmen-amo-alonso",
-      "pathway": "Other",
-      "emerging": true,
-      "points": 5,
-      "verified": 5,
-      "partial": 0,
-      "dropped": 0,
-      "claims": 5,
+      "claims": 10,
       "issues": 0,
-      "source": "directory"
+      "source": "search"
     }
   ],
   "skipped": [
     {
-      "skip": "error: InternalServerError: Error code: 503 - The published pricing for \"openai-main/gpt-6-luna\" cannot be read, so no credit can be held for a request against it. This is a fault on our side rather than anything about your requ",
-      "url": "https://schmidtsciencefellows.org/fellow/raymond-adkins"
+      "skip": "Jenny L. McFadden is already known or on the do-not-contact list",
+      "url": "https://worwic.edu/News-Events/News/2025/faculty-spotlight"
     },
     {
-      "skip": "page could not be fetched or had almost no text",
-      "url": "https://www.gc.cuny.edu/people/robin-g-isserles"
+      "skip": "extracted name 'Katherine O Abriam-Yago' is not on the page",
+      "url": "https://www.sjsu.edu/people/katherine.abriam-yago/index.html"
     }
   ],
   "harvest": [
     {
-      "name": "Sloan Research Fellows 2026",
-      "url": "https://sloan.org/fellowships/2026-Fellows",
+      "name": "Pew Biomedical Scholars",
+      "url": "https://www.pewtrusts.org/en/projects/pew-biomedical-scholars",
       "found": 0,
       "dropped": 0
     },
     {
-      "name": "HHMI Hanna H. Gray Fellows",
-      "url": "https://www.hhmi.org/programs/hanna-h-gray-fellows",
+      "name": "Foothill College STEM",
+      "url": "https://www.foothill.edu/stem/",
       "found": 0,
       "dropped": 0
     },
     {
-      "name": "Schmidt Science Fellows",
-      "url": "https://schmidtsciencefellows.org/fellows/",
+      "name": "San Jose State University people",
+      "url": "https://www.sjsu.edu/people/",
       "found": 15,
       "dropped": 0
     }
