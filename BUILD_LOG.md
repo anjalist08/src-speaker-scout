@@ -551,6 +551,14 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
 - `docs/poster/STATUS.md` now has a rubric checklist mapping each criterion to its place on the poster.
 - **QA:** rendered and zoomed in on the changed areas; no overlap. Tests: 51 pass.
 
+### 37. Poster: every experiment named; E7 caveat shortened
+- **Asked:** remove "; time only, not depth of checking" from the E7 line, and state clearly what each of E1-E8 is.
+- **Done:** the E7 line now ends "2 people each way, timed by me (the builder)". The Results table is now "All
+  experiments (cited as E1-E8 across the poster)": one row each for E1 Fact checks, the Judge test, E2 Model choice,
+  E3 Career paths, E4 Hidden instructions, E5 Email checker, E6 Sources, E7 Time saved and E8 Directory links, with
+  the question each answers and the result. So every E-number cited elsewhere has a key. "Why two checks" moved under
+  the E1 chart. Rendered and zoomed in: no overlap. Tests: 51 pass.
+
 ## Next steps
 1. Owner: rehearse the talk; committee interviews and quotes after the showcase.
 2. Watch the scheduled 3pm runs (Sun Nov 29, Mon Nov 30) for the new rules working live (dated-page warnings,
