@@ -83,6 +83,7 @@ class LLM:
         self.log_path = base / "runs" / "calls.jsonl"
         self.cache_dir = base / "data" / "cache"
         self._clients = {}
+        self.retry_waits = (5, 20)  # seconds between attempts after a temporary provider fault
 
     # ---- providers -------------------------------------------------------
     def client(self, provider):
@@ -145,6 +146,28 @@ class LLM:
             f.write(json.dumps(row) + "\n")
 
     # ---- calls -----------------------------------------------------------
+    def _create(self, provider, model, messages, max_tokens):
+        """One completion, retried after temporary provider faults (5xx, dropped connections).
+        A 5xx is the provider's own fault and is not billed; client errors (4xx) are raised at once."""
+        waits = self.retry_waits
+        for attempt in range(len(waits) + 1):
+            try:
+                try:
+                    return self.client(provider).chat.completions.create(
+                        model=model, messages=messages, max_tokens=max_tokens, temperature=0)
+                except Exception as e:  # some reasoning models refuse temperature
+                    if "temperature" not in str(e):
+                        raise
+                    return self.client(provider).chat.completions.create(
+                        model=model, messages=messages, max_tokens=max_tokens)
+            except Exception as e:
+                status = getattr(e, "status_code", None)
+                temporary = (status is not None and status >= 500) or type(e).__name__ in (
+                    "APIConnectionError", "APITimeoutError")
+                if not temporary or attempt == len(waits):
+                    raise
+                self.log(role="retry", model=f"{provider}:{model}", error=f"{type(e).__name__} {status}")
+                time.sleep(waits[attempt])
     def chat(self, role, system, user, max_tokens=1500) -> str:
         spec = self.models[role]
         provider, model = spec.split(":", 1)
@@ -157,14 +180,7 @@ class LLM:
         self.check_budget(provider, reserve)
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
         started = time.time()
-        try:
-            r = self.client(provider).chat.completions.create(
-                model=model, messages=messages, max_tokens=max_tokens, temperature=0
-            )
-        except Exception as e:  # some reasoning models refuse temperature
-            if "temperature" not in str(e):
-                raise
-            r = self.client(provider).chat.completions.create(model=model, messages=messages, max_tokens=max_tokens)
+        r = self._create(provider, model, messages, max_tokens)
         text = r.choices[0].message.content or ""
         tin, tout = billed_tokens(r.usage)
         pin, pout = price(model)

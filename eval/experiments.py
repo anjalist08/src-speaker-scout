@@ -561,7 +561,10 @@ def main(argv):
         if n == "summary":
             continue
         print(f"== {n}")
-        STEPS[n](copy.deepcopy(cfg), llm)
+        try:
+            STEPS[n](copy.deepcopy(cfg), llm)
+        except Exception as ex:  # one experiment failing must not stop the others
+            print(f"   {n} FAILED: {type(ex).__name__}: {str(ex)[:300]}")
         print(f"   total spend so far: hopscotch ${llm.spent('hopscotch'):.3f}, openai ${llm.spent('openai'):.3f}")
     print(summary())
 
