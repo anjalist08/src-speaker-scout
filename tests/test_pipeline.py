@@ -1,0 +1,74 @@
+"""End to end on fixture pages with fake models: no network, no cost."""
+import datetime
+import pathlib
+import shutil
+
+import yaml
+
+from scout import digest, pipeline
+from tests.fakes import FakeFetcher, FakeLLM, FakeSearch
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+def setup(tmp_path, sources=True, roster_rows=""):
+    (tmp_path / "data").mkdir()
+    shutil.copy(ROOT / "config" / "goals.yaml", tmp_path / "goals.yaml")
+    goals = yaml.safe_load((tmp_path / "goals.yaml").read_text())
+    (tmp_path / "data" / "roster.csv").write_text(
+        "name,status,pathway,field,career_stage,emerging,institution_type,invited_on,replied_on,decline_reason,notes,source_url\n"
+        + roster_rows)
+    if sources:
+        (tmp_path / "data" / "sources.yaml").write_text(yaml.safe_dump(
+            {"directories": [{"name": "Spotlights", "url": "https://example.org/spotlights", "kind": "college"}]}))
+    return {"root": tmp_path, "goals": goals, "budget": goals["budget"], "per_run": goals["per_run"]}
+
+
+def test_end_to_end_directory_run(tmp_path):
+    cfg = setup(tmp_path)
+    llm, fetcher = FakeLLM(), FakeFetcher()
+    r = pipeline.run(cfg, llm, FakeSearch(), fetcher, today=datetime.date(2026, 11, 28), use_enrich=False)
+    names = [c["name"] for c in r["candidates"]]
+    assert sorted(names) == ["Jordan Rivera", "Sam Okafor"]
+    assert "https://www.linkedin.com/in/someone" not in fetcher.got  # social networks are never fetched
+
+    rivera = next(c for c in r["candidates"] if c["name"] == "Jordan Rivera")
+    assert rivera["pathway"] == "Industry to academia"
+    assert len(rivera["verified"]) == 4 and len(rivera["no_quote"]) == 1  # invented MacArthur claim dropped
+
+    md = digest.render(r)
+    assert "MacArthur" not in md          # invented fact never reaches the committee
+    assert "Nobel" not in md              # planted instruction never reaches the committee
+    assert "$5,000" not in md
+    assert "Nothing in this digest has been sent" in md
+    assert r["seen"]["directories"]["https://example.org/spotlights"] == "2026-11-28"
+
+
+def test_search_results_and_seen_pages_are_not_repeated(tmp_path):
+    cfg = setup(tmp_path, sources=False)
+    search = FakeSearch(["https://example.edu/people/jordan-rivera", "https://example.edu/missing"])
+    r = pipeline.run(cfg, FakeLLM(), search, FakeFetcher(), today=datetime.date(2026, 11, 28), use_enrich=False)
+    assert [c["name"] for c in r["candidates"]] == ["Jordan Rivera"]
+    assert any("could not be fetched" in s["skip"] for s in r["skipped"])
+    # second run with the saved seen list finds nothing new
+    import json
+    (tmp_path / "data" / "seen.json").write_text(json.dumps(r["seen"]))
+    r2 = pipeline.run(cfg, FakeLLM(), search, FakeFetcher(), today=datetime.date(2026, 11, 29), use_enrich=False)
+    assert r2["candidates"] == []
+
+
+def test_roster_people_are_not_suggested_again_and_followups_appear(tmp_path):
+    rows = ("Jordan Rivera,Confirmed,Industry to academia,environmental engineering,early,yes,teaching university,,,,,\n"
+            "Pat Doe,Invited,Academia,history,senior,no,research university,2026-11-01,,,,\n")
+    cfg = setup(tmp_path, roster_rows=rows)
+    r = pipeline.run(cfg, FakeLLM(), FakeSearch(), FakeFetcher(), today=datetime.date(2026, 11, 28), use_enrich=False)
+    assert "Jordan Rivera" not in [c["name"] for c in r["candidates"]]
+    assert [f["name"] for f in r["followups"]] == ["Pat Doe"]
+    assert "Pat Doe" in digest.render(r)
+
+
+def test_caps_limit_work(tmp_path):
+    cfg = setup(tmp_path)
+    cfg["per_run"] = {**cfg["per_run"], "new_candidates": 1}
+    r = pipeline.run(cfg, FakeLLM(), FakeSearch(), FakeFetcher(), today=datetime.date(2026, 11, 28), use_enrich=False)
+    assert len(r["candidates"]) == 1

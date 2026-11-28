@@ -1,0 +1,68 @@
+# Where the scout looks for speakers. Each daily run harvests a few directories (oldest first),
+# lists the people on each page, and follows links to their own bio pages.
+# Every URL below was fetched successfully with the scout's polite fetcher on Nov 28, 2026
+# (robots.txt allowed, page returned text). Sites that refused automated readers (HTTP 403:
+# science.org, rand.org, deanza.edu, news.stanford.edu) are left out on purpose: we respect that.
+#
+# kind: career_stories | stanford | fellowship | college | industry_lab | conference
+# Never add LinkedIn or social networks; the fetcher refuses them anyway.
+
+directories:
+  # Career stories: people describing non-linear paths
+  - name: Nature Careers columns
+    url: https://www.nature.com/nature/articles?type=career-column
+    kind: career_stories
+  - name: The Conversation, Stanford authors
+    url: https://theconversation.com/institutions/stanford-university-1196/authors
+    kind: career_stories
+
+  # Stanford beyond senior faculty
+  - name: Stanford English lecturers
+    url: https://english.stanford.edu/people/lecturers
+    kind: stanford
+  - name: Stanford Bioengineering lecturers
+    url: https://bioengineering.stanford.edu/people/lecturers
+    kind: stanford
+
+  # Early-career fellowships and awards
+  - name: Sloan Research Fellows 2026
+    url: https://sloan.org/fellowships/2026-Fellows
+    kind: fellowship
+  - name: HHMI Hanna H. Gray Fellows
+    url: https://www.hhmi.org/programs/hanna-h-gray-fellows
+    kind: fellowship
+  - name: Schmidt Science Fellows
+    url: https://schmidtsciencefellows.org/fellows/
+    kind: fellowship
+  - name: Pew Biomedical Scholars
+    url: https://www.pewtrusts.org/en/projects/pew-biomedical-scholars
+    kind: fellowship
+
+  # Community colleges and state universities
+  - name: Foothill College STEM
+    url: https://www.foothill.edu/stem/
+    kind: college
+  - name: San Jose State University people
+    url: https://www.sjsu.edu/people/
+    kind: college
+
+  # Industry research labs
+  - name: Microsoft Research people
+    url: https://www.microsoft.com/en-us/research/people/
+    kind: industry_lab
+  - name: Google Research people
+    url: https://research.google/people/
+    kind: industry_lab
+
+  # Conferences for students and early-career researchers
+  - name: SACNAS
+    url: https://www.sacnas.org/
+    kind: conference
+  - name: Tapia Conference
+    url: https://tapiaconference.cmd-it.org/
+    kind: conference
+
+# Structured data used to enrich a candidate (not to find new ones)
+enrichment:
+  orcid: true              # public ORCID record: employment and education with dates (pub.orcid.org, no key)
+  semantic_scholar: true   # citation count as a rough visibility signal (api.semanticscholar.org, no key)
