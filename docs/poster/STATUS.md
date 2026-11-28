@@ -31,9 +31,9 @@
 
 | Rubric asks for | Where it is on the poster |
 |---|---|
-| **Technical 3:** tools from the course, how the tool operates | How It Works: 12 numbered steps, colour key, "How a fact is checked", "Tools" line; Design Choices table |
+| **Technical 3:** tools from the course, how the tool operates | How It Works: 12 numbered steps, colour key, "How a fact is checked", Tools Used table (tool, what it does, why this one) |
 | **Technical 3:** what worked or did not, with a concrete example or test | Lessons Learned table (6 failures and fixes); "Why two checks" (Gemini's invented detail) |
-| **Technical 4:** most sophisticated tools (multi-agent, multi-step, vibe coding) | Header "How It Works: A Multi-Agent Workflow"; Tools line names 3 AI agents from 3 companies, vibe coding with Claude Code, GitHub Actions |
+| **Technical 4:** most sophisticated tools (multi-agent, multi-step, vibe coding) | Header "How It Works: A Multi-Agent Workflow"; Tools Used table: Claude Code (vibe coding), GitHub Actions, Hopscotch API and its 4 models from 3 companies, OpenAI API web search, public data APIs, Python libraries, Playwright |
 | **Technical 4:** performance shown through well-designed tests | Results: "How we tested", E1 chart with "What this shows", results table (judge test, E2-E6, E8), E7 headline |
 | **Ethics 3:** who benefits or is harmed | Who Is Affected (emerging speakers, committee, students, bio authors) |
 | **Ethics 3:** mitigations, remaining limitations, responsibility | Risk table (design response), Safeguards, Limits and Next Steps, Responsibility |
