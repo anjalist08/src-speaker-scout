@@ -25,7 +25,7 @@ For Anjali, for the morning. Everything here is also in `BUILD_LOG.md` (entries 
 
 1. **Skim issue [#29](https://github.com/anjalist08/src-speaker-scout/issues/29)**, the latest digest. It is what you
    will demo (a 1-minute script is at the end of `docs/walkthrough.md`).
-2. **Committee quotes for the poster:** 1 or 2 short quotes. They replace the orange box at the bottom right. Then
+2. ~~**Committee quotes for the poster:**~~ Done Saturday with your own experience (labelled as the builder).  1 or 2 short quotes. They replace the orange box at the bottom right. Then
    run `python poster/build_poster.py --render`, or ask me to.
 3. ~~**Approve the digest screenshot on the poster**~~ Done Saturday morning: you chose [Person A], [Person B]... labels instead of blurring.  (`docs/poster/digest-glance.png`, from #29). I blurred the names
    because these people have not been contacted, but job titles can still identify someone. Keep it, swap it, or drop it.

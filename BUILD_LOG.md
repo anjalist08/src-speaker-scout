@@ -492,8 +492,21 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
   (with the honest caveats to say aloud), STATUS, CLAUDE.md and `eval/results/summary.md` updated.
 - **Tests:** 51 pass.
 
+### 33. Quotes on the poster: the owner's own experience
+- **Roadblock:** no committee quotes before the showcase (the next committee meeting is too far out).
+- **Decision (owner):** use the owner's own experience finding speakers for a student club, **labelled as the
+  builder**, not as a committee member; committee interviews stay under next steps so the poster does not imply
+  independent user evidence. Only typos and punctuation were fixed; the words are hers.
+- **Done:** `docs/poster/quotes.yaml` (editable) feeds a "From my own experience" panel in place of the last TODO box:
+  emailing over 50 people "blindly", about an hour per person, mostly no replies; and wanting a tool that flags
+  speakers in her area, in certain fields, with a certain amount of career experience. Ties to the tool: the hour per
+  person matches E7 (37 min by hand); location, field and visibility tier are what the digest now shows; availability
+  stays something the tool cannot know (already on the poster). Limits block moved up slightly to fit. README problem
+  section, STATUS, CLAUDE.md and the overnight report updated. The poster has no TODO boxes left.
+- **Tests:** 51 pass.
+
 ## Next steps
-1. Owner: committee quotes for the poster; rehearse the talk.
+1. Owner: rehearse the talk; committee interviews and quotes after the showcase.
 2. Watch the scheduled 3pm runs (Sun Nov 29, Mon Nov 30) for the new rules working live (dated-page warnings,
    paged directories, checker v3 in a real digest).
 3. Later: Tavily search; ORCID dates in career paths; a public copy of the repo without `data/`, `digests/` and issues.
