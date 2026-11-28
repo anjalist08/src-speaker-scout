@@ -664,6 +664,10 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
   first attempt cut off the author line at the bottom of the bar; fixed with tighter line spacing and sizes, then
   enlarged again to fill the bar. Rendered and checked.
 
+- **Owner then chose a single title, no subtitle:** "SCOUT: Multi-Agent AI for Efficient Discovery and Authentic
+  Speaker Curation" (54 pt, one line) above the author line (32 pt). Suggested "Verified" instead of "Authentic"
+  (more precise about what the checks do); used the owner's wording. Rendered and checked: fits on one line.
+
 ## Next steps
 1. Owner: rehearse the talk; committee interviews and quotes after the showcase.
 2. Watch the scheduled 3pm runs (Sun Nov 29, Mon Nov 30) for the new rules working live (dated-page warnings,
