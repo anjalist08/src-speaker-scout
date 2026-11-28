@@ -7,7 +7,7 @@ Read this first. It carries everything decided so far in an earlier Claude sessi
 - Owner: a member of the Stanford Research Conference (SRC) committee, run by the Stanford Undergraduate
   Research Association. The conference is in **April 2027**.
 - This repo is also their **CS193T final project**. Showcase (poster session): **Mon Nov 30, 2026 at 4pm PT**.
-  A pre-showcase TA meeting reviews the implementation (time not yet known; ask).
+  A pre-showcase TA meeting reviews the implementation on **Sun Nov 29, 2026**.
 - The course encourages vibe coding and AI-written code. The owner must still be able to explain every part.
 - Project plan (claude.ai doc): https://claude.ai/artifact/19Jcnf12bFdCResKbcojsD
 - Committee planner page (claude.ai): https://claude.ai/artifact/19Tj8TpTro2dEdo2x3aQjY
@@ -64,10 +64,13 @@ The agent **never contacts speakers**. A person reviews and sends every email.
   `TAVILY_API_KEY`, plus the SMTP ones. **Never** put a key in code, chat, commits or logs.
 - Models through Hopscotch (OpenAI-compatible, base URL https://api.hopscotchlabs.ai/v1):
   extractor and writer `anthropic/claude-haiku-5-5` ($0.10 / $0.50 per 1M tokens), judge
-  `openai/gpt-6-luna` ($0.10 / $0.50; confirm the exact name in the Hopscotch dashboard),
+  `openai-main/gpt-6-luna` ($0.10 / $0.50; confirmed on Hopscotch Nov 28: `openai/gpt-6-luna` is rejected),
   comparison only `anthropic/claude-sonnet-5-5` ($2 / $10). No Opus or Fable models.
-- Budget: Hopscotch key limit **$25**; code stops at $20 (config/goals.yaml). OpenAI key has **$100 that
-  expires about Nov 29**: use it for web search and the experiments now; code stops at $80.
+- Budget: Hopscotch key limit **$25**; code stops at $20 (config/goals.yaml). OpenAI key has **$100 of credit and
+  no spend limit on OpenAI's side**, so the code must never let it pass $100: it stops at **$60** total and $5 a
+  day, checks each call's worst-case cost before sending it, prices pessimistically, and keeps one ledger in
+  runs/spend.json (committed, shared by Actions and Claude sessions). Use it until that stop for search and setup.
+  The Monday demo uses a separate new key.
 - Search: `tavily` when `TAVILY_API_KEY` exists (free 1,000 credits a month), else OpenAI Responses API
   `web_search` (about $0.01 per call plus tokens; cap `max_tool_calls`), else none. Freestyle is not needed.
 - Diversity means career path, field, career stage, sector and institution type. The tool must **not**
@@ -116,6 +119,15 @@ sends); what changes if every conference did this (same names everywhere, lost r
 written for AI readers); whose work is used (bio authors). Outreach: no automatic sending, one follow-up at
 most, a do-not-contact list, never promise money or dates before OSE approval, one honorarium approach for all
 speakers so emerging speakers are not the only ones asked to come unpaid.
+
+## Working agreements (Nov 28)
+
+- Commits are authored by the owner (`Anjali Sharma-Tiwari <335899334+anjalist08@users.noreply.github.com>`)
+  with Claude as co-author. Push often; open a PR into `main` for each piece of work and merge it.
+- Sources: Stanford, other universities, companies, journal and conference speaker pages. LinkedIn and social
+  networks are not fetched (terms of service and privacy); a person may add such a link as a nomination.
+- There is no roster and no nominations yet: discovery starts from data/sources.yaml and search.
+- Test set: Claude proposes 12 bio pages and a labelling template; the owner labels them before any model run.
 
 ## Timeline to the showcase
 

@@ -1,0 +1,42 @@
+# Settings the committee can change without touching code.
+
+conference:
+  name: Stanford Research Conference (SRC)
+  when: April 2027, at Stanford
+  audience: undergraduate researchers from Stanford and other universities
+  formats: [keynote, panel, workshop, short talk, virtual talk]
+
+target_speakers: 8          # total speakers the committee wants confirmed
+emerging_share: 0.33        # goal: at least a third are emerging speakers (no Wikipedia page, few past talks)
+pathway_targets:            # at least this many confirmed or invited speakers per career path
+  Academia: 1
+  Industry to academia: 1
+  Academia to industry: 1
+  Academia-industry-academia: 1
+  Academia and startup: 1
+  Left school, later PhD: 1
+  Left school, founder: 1
+
+# ---- Money -------------------------------------------------------------------
+# The code refuses any call whose worst-case cost would cross these stops (US dollars).
+# OpenAI: the key holds $100 of credit with no spend limit on OpenAI's side, so the code stops at $60,
+# leaving a $40 margin for estimate error. Prices in scout/llm.py are set above list price on purpose.
+budget:
+  hopscotch: 20             # key limit is $25
+  openai: 60
+daily_budget:
+  hopscotch: 3
+  openai: 5
+# Money already used on each key before runs/spend.json started counting (read it from the dashboard).
+already_spent:
+  hopscotch: 0
+  openai: 0
+
+# ---- Per-run caps (keep each daily run small) ----------------------------------
+per_run:
+  new_candidates: 5
+  pages: 12
+  queries: 6
+  directories: 3
+
+search_backend: auto        # auto = tavily if TAVILY_API_KEY is set, else openai, else none
