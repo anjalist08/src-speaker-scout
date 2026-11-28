@@ -32,6 +32,15 @@ def should_run(now, digest_path, force=False):
     return True, "scheduled"
 
 
+def output_paths(base, today):
+    """digests/<date>.md and runs/<date>.json; a forced extra run on the same day gets <date>-2, -3, ... so an
+    earlier digest is never overwritten (run 5 would have replaced run 4's digest)."""
+    stem, k = today.isoformat(), 2
+    while (base / "digests" / f"{stem}.md").exists():
+        stem, k = f"{today.isoformat()}-{k}", k + 1
+    return base / "digests" / f"{stem}.md", base / "runs" / f"{stem}.json"
+
+
 def summary(result):
     keep = ["date", "pages_fetched", "candidates_considered", "seconds", "spend_run", "spend_total",
             "search_backend", "notes"]
@@ -39,7 +48,9 @@ def summary(result):
     out["candidates"] = [{"name": c["name"], "url": c["url"], "pathway": c["pathway"], "emerging": c["emerging"],
                           "points": c["points"], "verified": len(c["verified"]), "partial": len(c["partial"]),
                           "dropped": len(c["no_quote"]) + len(c["unsupported"]), "claims": c["claims_total"],
-                          "issues": len(c.get("issues") or []), "source": c["source"]} for c in result["candidates"]]
+                          "issues": len(c.get("issues") or []), "source": c["source"],
+                          "tier": c.get("tier"), "sector": c.get("sector"), "location_group": c.get("location_group"),
+                          "journey_searched": c.get("lens", "")} for c in result["candidates"]]
     out["skipped"] = result["skipped"]
     out["harvest"] = result["harvest"]
     return out
@@ -62,12 +73,13 @@ def cmd_run(args):
     llm = LLM(cfg)
     result = pipeline.run(cfg, llm, search.make(cfg, llm), Fetcher(), today=today, use_enrich=not args.no_enrich)
     md = digest.render(result)
+    path, run_json = output_paths(base, today)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(md + "\n")
     discover.save_seen(base, result["seen"])
     runs = base / "runs"
     runs.mkdir(exist_ok=True)
-    (runs / f"{today.isoformat()}.json").write_text(json.dumps(summary(result), indent=2) + "\n")
+    run_json.write_text(json.dumps(summary(result), indent=2) + "\n")
     print(f"Wrote {path.relative_to(base)}: {len(result['candidates'])} candidate(s); "
           f"cost this run {result['spend_run']}")
     if not args.no_notify:

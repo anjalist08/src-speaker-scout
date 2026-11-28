@@ -1,0 +1,28 @@
+{
+  "digests": [
+    "2026-11-27.md",
+    "2026-11-28-run4-issue21.md"
+  ],
+  "candidates": 9,
+  "location_group": {
+    "Bay Area": 3,
+    "Out of state": 2,
+    "Unknown": 2,
+    "In state": 2
+  },
+  "tier": {
+    "established": 9
+  },
+  "career_path": {
+    "Academia": 4,
+    "Academia to industry": 2,
+    "Other": 2,
+    "Academia-industry-academia": 1
+  },
+  "found_via": {
+    "unknown": 4,
+    "directory": 3,
+    "web search": 2
+  },
+  "journeys_searched": {}
+}
