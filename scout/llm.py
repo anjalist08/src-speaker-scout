@@ -91,11 +91,11 @@ class LLM:
 
             if provider == "hopscotch":
                 self._clients[provider] = OpenAI(
-                    base_url="https://api.hopscotchlabs.ai/v1", api_key=os.environ["HOPSCOTCH_API_KEY"],
+                    base_url="https://api.hopscotchlabs.ai/v1", api_key=os.environ["HOPSCOTCH_API_KEY"].strip(),
                     max_retries=1,
                 )
             elif provider == "openai":
-                self._clients[provider] = OpenAI(api_key=os.environ["OPENAI_API_KEY"], max_retries=1)
+                self._clients[provider] = OpenAI(api_key=os.environ["OPENAI_API_KEY"].strip(), max_retries=1)
             else:
                 raise ValueError(f"unknown provider {provider}")
         return self._clients[provider]

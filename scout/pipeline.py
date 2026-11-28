@@ -133,6 +133,8 @@ def run(cfg, llm, searcher, fetcher, today=None, use_enrich=True, enrich_client=
             dir_people += [{**p, "source": "directory", "source_label": f"directory: {d['name']}"} for p in people]
     except BudgetExceeded as e:
         notes.append(f"Budget stop during directory harvesting: {e}")
+    except Exception as e:  # e.g. a bad API key or network error: report it in the digest instead of crashing
+        notes.append(f"Directory harvesting stopped: {type(e).__name__}: {str(e)[:200]}")
 
     gaps = discover.gap_paths(cover)
     fields_have = {r["field"] for r in rows if r["field"]}
@@ -143,6 +145,9 @@ def run(cfg, llm, searcher, fetcher, today=None, use_enrich=True, enrich_client=
         except BudgetExceeded as e:
             queries = []
             notes.append(f"Budget stop while planning searches: {e}")
+        except Exception as e:
+            queries = []
+            notes.append(f"Search planning failed: {type(e).__name__}: {str(e)[:200]}")
         found = discover.search_candidates(searcher, queries)
         notes += [f"Search problem: {f['error']}" for f in found if "error" in f]
         searched = [f for f in found if "error" not in f]

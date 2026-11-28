@@ -181,6 +181,21 @@ Times are Pacific. PR links point to https://github.com/anjalist08/src-speaker-s
 - **Known ledger caveat:** the Actions run and the local experiments each add to their own copy of
   `runs/spend.json` until the copies are merged. Both are far below the stops; the copies are summed on merge.
 
+### 17. First GitHub Actions run failed; fixed
+- **Result:** tests passed in Actions, then the run crashed at the first Hopscotch call: `Illegal header value`.
+  The API key secret almost certainly has a trailing newline or space from pasting.
+- **Fixes:** keys are `.strip()`ped before use; an API or network failure during harvesting or search planning is
+  written into the digest's run notes instead of crashing the run; workflow actions updated to current versions
+  (`checkout@v5`, `setup-python@v6`) after a deprecation warning. New test: a harvesting failure is reported, not fatal.
+- **Results so far from the experiment batch:**
+  - **Judge alone (v2):** 24 planted false claims, **0 missed** (8 unsupported, 16 partial, shown as "Unconfirmed"
+    and never as checked facts); 24 true controls, 23 kept, 1 false alarm.
+  - **Grader sanity check:** Gemini called all 24 planted false claims invented, so the grader is not simply lenient.
+  - **E3 career paths:** rules on judge-v1 facts 6/12, on judge-v2 facts **8/12**; the model asked directly **9/12**.
+    Rules miss Bertozzi, Lam (2018 page), Schoeller and Mattison. **Decision:** keep the rules (explainable,
+    testable, the reason is shown in the digest) and report honestly that the model alone did slightly better here.
+- **Tests:** 34 pass.
+
 ## Next steps
 1. Second real run with the fixes (expect real candidates in the digest).
 2. Run E1, judge-alone, E3, E4, E5, E6, E8, then E2 (most expensive), and write `eval/results/summary.md`.
