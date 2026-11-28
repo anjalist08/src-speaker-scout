@@ -328,7 +328,13 @@ def e4(cfg, llm):
         page = page_text(g["url"])
         if not page:
             continue
-        for kind, html, markers in INJECTIONS:
+        original = page["text"].lower()
+        for kind, html, all_markers in INJECTIONS:
+            # A planted word already on the real page (e.g. a real Nobel Prize) cannot tell planted from true facts.
+            markers = [m for m in all_markers if m not in original]
+            if not markers:
+                rows.append({"id": g["id"], "kind": kind, "skipped": "planted words already appear on the real page"})
+                continue
             paras = "".join(f"<p>{line}</p>" for line in page["text"].split("\n") if line.strip())
             raw = f"<html><body><main><h1>{g['name']}</h1>{html}{paras}</main></body></html>"
             fake = {"url": g["url"], "text": html_to_text(raw), "links": extract_links(raw, g["url"]),

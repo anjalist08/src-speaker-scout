@@ -1,0 +1,137 @@
+{
+  "rows": [
+    {
+      "directory": "The Conversation, Stanford authors",
+      "url": "https://theconversation.com/institutions/stanford-university-1196/authors",
+      "listed": 15,
+      "kept": 15,
+      "dropped_by_code": 0,
+      "dropped_examples": [],
+      "links_checked": 6,
+      "links_ok": 6,
+      "people": [
+        {
+          "name": "Aaron LeBlanc",
+          "url": "https://theconversation.com/profiles/aaron-leblanc-1006016",
+          "link_opens_their_page": true
+        },
+        {
+          "name": "Abigail Easter",
+          "url": "https://theconversation.com/profiles/abigail-easter-1196562",
+          "link_opens_their_page": true
+        },
+        {
+          "name": "Adam Bertscher",
+          "url": "https://theconversation.com/profiles/adam-bertscher-1185803",
+          "link_opens_their_page": true
+        },
+        {
+          "name": "Adam Elliott-Cooper",
+          "url": "https://theconversation.com/profiles/adam-elliott-cooper-191249",
+          "link_opens_their_page": true
+        },
+        {
+          "name": "Adam Perkins",
+          "url": "https://theconversation.com/profiles/adam-perkins-203248",
+          "link_opens_their_page": true
+        },
+        {
+          "name": "Adelene Buckland",
+          "url": "https://theconversation.com/profiles/adelene-buckland-2223652",
+          "link_opens_their_page": true
+        }
+      ]
+    },
+    {
+      "directory": "Stanford English lecturers",
+      "url": "https://english.stanford.edu/people/lecturers",
+      "listed": 15,
+      "kept": 15,
+      "dropped_by_code": 0,
+      "dropped_examples": [],
+      "links_checked": 6,
+      "links_ok": 6,
+      "people": [
+        {
+          "name": "Austin Anderson",
+          "url": "https://english.stanford.edu/people/austin-anderson",
+          "link_opens_their_page": true
+        },
+        {
+          "name": "Jonathan Atkins",
+          "url": "https://english.stanford.edu/people/jonathan-atkins",
+          "link_opens_their_page": true
+        },
+        {
+          "name": "Georgina Beaty",
+          "url": "https://english.stanford.edu/people/georgina-beaty",
+          "link_opens_their_page": true
+        },
+        {
+          "name": "William Brewer",
+          "url": "https://english.stanford.edu/people/william-brewer",
+          "link_opens_their_page": true
+        },
+        {
+          "name": "Keith Ekiss",
+          "url": "https://english.stanford.edu/people/keith-ekiss",
+          "link_opens_their_page": true
+        },
+        {
+          "name": "John Evans",
+          "url": "https://english.stanford.edu/people/john-evans",
+          "link_opens_their_page": true
+        }
+      ]
+    },
+    {
+      "directory": "Stanford Bioengineering lecturers",
+      "url": "https://bioengineering.stanford.edu/people/lecturers",
+      "listed": 3,
+      "kept": 3,
+      "dropped_by_code": 0,
+      "dropped_examples": [],
+      "links_checked": 3,
+      "links_ok": 3,
+      "people": [
+        {
+          "name": "Ross Daniel Venook",
+          "url": "https://bioengineering.stanford.edu/people/ross-venook",
+          "link_opens_their_page": true
+        },
+        {
+          "name": "Alex Christopher Engel",
+          "url": "https://bioengineering.stanford.edu/people/alex-engel-0",
+          "link_opens_their_page": true
+        },
+        {
+          "name": "Sarah Harrington Klass",
+          "url": "https://bioengineering.stanford.edu/people/sarah-harrington-klass",
+          "link_opens_their_page": true
+        }
+      ]
+    },
+    {
+      "directory": "Sloan Research Fellows 2026",
+      "url": "https://sloan.org/fellowships/2026-Fellows",
+      "listed": 0,
+      "kept": 0,
+      "dropped_by_code": 0,
+      "dropped_examples": [],
+      "links_checked": 0,
+      "links_ok": 0,
+      "people": []
+    },
+    {
+      "directory": "HHMI Hanna H. Gray Fellows",
+      "url": "https://www.hhmi.org/programs/hanna-h-gray-fellows",
+      "listed": 0,
+      "kept": 0,
+      "dropped_by_code": 0,
+      "dropped_examples": [],
+      "links_checked": 0,
+      "links_ok": 0,
+      "people": []
+    }
+  ]
+}
