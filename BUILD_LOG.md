@@ -602,7 +602,7 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
 ### 41. Six more live digests for the poster data
 - **Asked:** run 6 more digests now (10 in total) so about 50 people have been looked at, for more data in the table.
 - **Roadblock:** the OpenAI daily stop is $5 (UTC day) and $3.69 was already spent today, enough for only about 2 runs.
-  **Decision:** raise `daily_budget.openai` to $10 for today only (6 runs at about $0.62 each); the $75 total stop is
+  **Decision:** raise `daily_budget.openai` for today only (6 runs at about $0.62 each): first to $10, then to $15 at the owner's request ("to be safe"); the $75 total stop is
   unchanged (total after the runs about $7.40). It goes back to $5 when the runs are done.
 - **Roadblock:** the workflow's concurrency group keeps one running and one pending run, so triggering 6 at once would
   cancel queued runs. **Decision:** trigger one run, wait for its digest commit on main, then trigger the next.
