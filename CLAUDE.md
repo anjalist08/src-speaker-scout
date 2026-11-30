@@ -126,6 +126,8 @@ UTC; code runs once per day, the first trigger after 15:00 Los Angeles time that
 
 ## 6. To do next, in order
 
+0. **Run schedule (owner, Nov 29):** 10pm Nov 29, then daily at 3pm until Dec 9 (`last_run_date` in goals.yaml;
+   a Claude scheduled task starts each run on time and is deleted after Dec 9).
 1. Owner items: rehearse the talk; committee quotes later (edit `docs/poster/quotes.yaml`, then rebuild); open the .pptx once to check fonts before printing.
 2. After the Sun/Mon scheduled runs: check the digest (dated-page warnings, paged directories, checker v3 flags);
    merge the ledger if local experiments ran (`tools/merge_ledger.py`).
