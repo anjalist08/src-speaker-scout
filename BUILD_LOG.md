@@ -681,6 +681,20 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
   and the README point to the final files; the README now shows the poster image (owner's request), linking to the
   PDF and PowerPoint.
 
+## Session 2, Sunday night (Nov 29)
+
+### 45. No 3pm digest on Sunday: GitHub started the job 4 hours late
+- **Owner asked** why no email arrived at 3pm with new speakers.
+- **Cause:** the scheduled job (cron 22:07 and 23:07 UTC = 2:07 and 3:07pm PST) was started by GitHub at 03:22 UTC
+  (7:22pm PST), and only once; on Saturday it started at 6:59pm. GitHub documents that scheduled workflows can be
+  delayed or dropped under load. **[AI error]** my code only ran between 15:00 and 16:59 LA time, so the late job
+  stopped at once ("Run the scout" took 0 s; "Nothing new to commit"): no digest, no issue, no email, both days.
+- **Fix:** scheduled runs now go ahead from 15:00 until midnight LA time, once a day (the existing "today's digest
+  already exists" check prevents duplicates), and the workflow has evening backup triggers at 00:37, 02:37, 04:37 and
+  06:37 UTC (about 4:37 to 10:37pm LA). A trigger that finds today's digest stops in seconds. Test added for a run
+  starting at 19:22 and 23:40. CLAUDE.md and the walkthrough updated.
+- **Tests:** 53 pass.
+
 ## Next steps
 1. Owner: rehearse the talk; committee interviews and quotes after the showcase.
 2. Watch the scheduled 3pm runs (Sun Nov 29, Mon Nov 30) for the new rules working live (dated-page warnings,

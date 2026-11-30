@@ -52,6 +52,8 @@ def test_schedule_window(tmp_path):
     missing = tmp_path / "none.md"
     assert should_run(datetime.datetime(2026, 11, 28, 15, 7, tzinfo=LA), missing)[0]
     assert not should_run(datetime.datetime(2026, 11, 28, 14, 7, tzinfo=LA), missing)[0]
+    assert should_run(datetime.datetime(2026, 11, 29, 19, 22, tzinfo=LA), missing)[0]   # GitHub started it 4 h late
+    assert should_run(datetime.datetime(2026, 11, 29, 23, 40, tzinfo=LA), missing)[0]
     existing = tmp_path / "today.md"
     existing.write_text("x")
     assert not should_run(datetime.datetime(2026, 11, 28, 16, 7, tzinfo=LA), existing)[0]

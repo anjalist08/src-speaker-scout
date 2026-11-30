@@ -41,8 +41,8 @@ Read this first, then `BUILD_LOG.md` (every action, test result, decision and AI
 
 ## 3. What the agent does (implemented and working)
 
-Every day a GitHub Action (`.github/workflows/scout.yml`, cron `7 22,23 * * *` UTC; code runs only between 15:00 and
-16:59 Los Angeles time and once per day; manual "Run workflow" button with `force` for demos) runs
+Every day a GitHub Action (`.github/workflows/scout.yml`, cron `7 22,23 * * *` plus evening backups `37 0,2,4,6 * * *`
+UTC; code runs once per day, the first trigger after 15:00 Los Angeles time that finds no digest for today; manual "Run workflow" button with `force` for demos) runs
 `python -m scout run`:
 
 1. **Discover** (`scout/discover.py`): nominations (`data/nominations.csv`, empty so far), 3 directories per run

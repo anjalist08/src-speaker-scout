@@ -22,13 +22,15 @@ def la_now():
 
 
 def should_run(now, digest_path, force=False):
-    """The cron fires at 22:07 and 23:07 UTC; only the one that lands at 15:xx or 16:xx LA time runs."""
+    """Scheduled runs go ahead from 15:00 until midnight Los Angeles time, once a day (the first trigger after 3pm
+    that finds no digest for today). GitHub can start scheduled jobs hours late or drop one (Nov 28 and 29 started at
+    18:59 and 19:22), so a strict 3-5pm window skipped both days; backup triggers in the workflow cover the evening."""
     if force:
         return True, "forced"
     if digest_path.exists():
         return False, f"today's digest already exists ({digest_path.name})"
-    if not 15 <= now.hour <= 16:
-        return False, f"it is {now:%H:%M} in Los Angeles; the run happens between 15:00 and 16:59"
+    if now.hour < 15:
+        return False, f"it is {now:%H:%M} in Los Angeles; the daily run starts at 15:00"
     return True, "scheduled"
 
 
