@@ -1,6 +1,7 @@
 # Settings the committee can change without touching code.
 
 owner_github: anjalist08   # the digest issue is assigned to this account (GitHub emails them)
+last_run_date: 2026-12-09  # scheduled daily runs stop after this date (owner, Nov 29); manual forced runs still work
 
 conference:
   name: Stanford Research Conference (SRC)

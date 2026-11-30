@@ -695,6 +695,15 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
   starting at 19:22 and 23:40. CLAUDE.md and the walkthrough updated.
 - **Tests:** 53 pass.
 
+### 46. Owner's run schedule: tonight 10pm, then 3pm daily until Dec 9
+- **Asked:** run tonight (Nov 29) at 10pm, then once a day at 3pm until Dec 9, and stop after the Dec 9 run.
+- **Done:** `last_run_date: 2026-12-09` in `config/goals.yaml`; after that date scheduled runs stop on their own
+  (manual forced runs still work, e.g. for a demo). Test added. Because GitHub started scheduled jobs hours late twice,
+  a Claude scheduled task starts the workflow on time: once tonight at 10pm Pacific, then daily at 3:03pm Pacific
+  (3:03 so it lands just inside the 3pm window), and that task is deleted after the Dec 9 run. GitHub's own cron
+  triggers stay as a backup; the once-a-day rule (today's digest already exists) prevents a second digest.
+- **Tests:** 54 pass.
+
 ## Next steps
 1. Owner: rehearse the talk; committee interviews and quotes after the showcase.
 2. Watch the scheduled 3pm runs (Sun Nov 29, Mon Nov 30) for the new rules working live (dated-page warnings,

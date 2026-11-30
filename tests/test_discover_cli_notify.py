@@ -60,6 +60,14 @@ def test_schedule_window(tmp_path):
     assert should_run(datetime.datetime(2026, 11, 28, 9, 0, tzinfo=LA), existing, force=True)[0]
 
 
+def test_scheduled_runs_stop_after_the_last_run_date(tmp_path):
+    missing, end = tmp_path / "none.md", datetime.date(2026, 12, 9)
+    assert should_run(datetime.datetime(2026, 12, 9, 15, 3, tzinfo=LA), missing, last_run_date=end)[0]
+    ok, why = should_run(datetime.datetime(2026, 12, 10, 15, 3, tzinfo=LA), missing, last_run_date=end)
+    assert not ok and "ended" in why
+    assert should_run(datetime.datetime(2026, 12, 10, 15, 3, tzinfo=LA), missing, force=True, last_run_date=end)[0]
+
+
 class Resp:
     def __init__(self, code, data=None):
         self.status_code, self._data = code, data or {}
