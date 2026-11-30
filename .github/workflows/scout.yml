@@ -2,9 +2,12 @@ name: Speaker Scout
 
 on:
   schedule:
-    # GitHub cron is UTC. 22:07 and 23:07 UTC cover 3pm Los Angeles in both PST and PDT;
-    # the code runs only once per day, between 15:00 and 16:59 LA time.
+    # GitHub cron is UTC. 22:07 and 23:07 UTC cover 3pm Los Angeles in both PST and PDT. GitHub can start
+    # scheduled jobs hours late or drop one (Nov 28 and 29 started at 6:59 and 7:22pm), so evening backups follow
+    # (00:37, 02:37, 04:37, 06:37 UTC = about 4:37 to 10:37pm LA). The code runs once per day, the first trigger
+    # after 3pm LA time that finds no digest for today; the rest stop in seconds.
     - cron: "7 22,23 * * *"
+    - cron: "37 0,2,4,6 * * *"
   workflow_dispatch:
     inputs:
       force:

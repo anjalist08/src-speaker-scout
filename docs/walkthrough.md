@@ -34,7 +34,7 @@ grades its own work.
 
 | File | One line | Model or code? |
 |---|---|---|
-| `scout/cli.py` | Commands `run`, `followups`, `status`; runs only 15:00 to 16:59 Los Angeles time, once a day; a forced extra run writes `<date>-2.md` | code |
+| `scout/cli.py` | Commands `run`, `followups`, `status`; runs once a day, from 15:00 Los Angeles time (backup triggers in the evening, because GitHub can start scheduled jobs hours late); a forced extra run writes `<date>-2.md` | code |
 | `scout/config.py` | Reads `config/goals.yaml` (targets, journeys, fields, mix rules, budgets, caps) | code |
 | `scout/llm.py` | The only door to any model: caching, cost log, budget stop **before** each call, retries on 5xx | code |
 | `scout/discover.py` | Nominations; harvests 3 directories a run (oldest first, links shuffled by date); plans one search per journey x field pair plus one for the biggest gap | code + Model A |
