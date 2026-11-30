@@ -704,6 +704,11 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
   triggers stay as a backup; the once-a-day rule (today's digest already exists) prevents a second digest.
 - **Tests:** 54 pass.
 
+- **Scheduled tasks created (Pacific time, owner confirmed):** a one-time run at 10:00pm PT on Nov 29, and a daily run
+  at 3:03pm PT from Nov 30 that deletes itself after the Dec 9 run. Each run opens one digest issue assigned to the
+  owner, so GitHub sends one email a day. **Owner: do not update the poster with results from these runs**; it stays
+  as is (noted in CLAUDE.md).
+
 ## Next steps
 1. Owner: rehearse the talk; committee interviews and quotes after the showcase.
 2. Watch the scheduled 3pm runs (Sun Nov 29, Mon Nov 30) for the new rules working live (dated-page warnings,
