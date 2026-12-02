@@ -709,6 +709,15 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
   owner, so GitHub sends one email a day. **Owner: do not update the poster with results from these runs**; it stays
   as is (noted in CLAUDE.md).
 
+### 47. Runs paused Dec 2-4, resume Dec 5-9
+- Daily runs so far: Nov 29 10pm (issue #60, 5 people), Nov 30 (issue #61, 5; 4 industry + 1 startup after two
+  sector-cap top-ups), Dec 1 (issue #62, 5; 2 industry, 2 startup, 1 academia). OpenAI total $8.83 of $75.
+- **Owner (Dec 2):** no runs on Dec 2, 3 and 4; run again Dec 5 to 9.
+- **Done:** `skip_dates: [2026-12-02, 2026-12-03, 2026-12-04]` in `config/goals.yaml`; scheduled runs on those days
+  stop at once (this also stops GitHub's own cron backups, which would otherwise still run each afternoon); forced
+  manual runs still work. Test added. The Claude daily 3pm task was told to skip those dates as well.
+- **Tests:** 55 pass.
+
 ## Next steps
 1. Owner: rehearse the talk; committee interviews and quotes after the showcase.
 2. Watch the scheduled 3pm runs (Sun Nov 29, Mon Nov 30) for the new rules working live (dated-page warnings,

@@ -68,6 +68,14 @@ def test_scheduled_runs_stop_after_the_last_run_date(tmp_path):
     assert should_run(datetime.datetime(2026, 12, 10, 15, 3, tzinfo=LA), missing, force=True, last_run_date=end)[0]
 
 
+def test_skip_dates_pause_scheduled_runs(tmp_path):
+    missing, skips = tmp_path / "none.md", {datetime.date(2026, 12, 3)}
+    ok, why = should_run(datetime.datetime(2026, 12, 3, 15, 3, tzinfo=LA), missing, skip_dates=skips)
+    assert not ok and "skip date" in why
+    assert should_run(datetime.datetime(2026, 12, 5, 15, 3, tzinfo=LA), missing, skip_dates=skips)[0]
+    assert should_run(datetime.datetime(2026, 12, 3, 15, 3, tzinfo=LA), missing, force=True, skip_dates=skips)[0]
+
+
 class Resp:
     def __init__(self, code, data=None):
         self.status_code, self._data = code, data or {}
