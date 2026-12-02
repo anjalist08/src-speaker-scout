@@ -21,7 +21,7 @@ def la_now():
     return datetime.datetime.now(LA)
 
 
-def should_run(now, digest_path, force=False, last_run_date=None):
+def should_run(now, digest_path, force=False, last_run_date=None, skip_dates=()):
     """Scheduled runs go ahead from 15:00 until midnight Los Angeles time, once a day (the first trigger after 3pm
     that finds no digest for today). GitHub can start scheduled jobs hours late or drop one (Nov 28 and 29 started at
     18:59 and 19:22), so a strict 3-5pm window skipped both days; backup triggers in the workflow cover the evening."""
@@ -29,6 +29,8 @@ def should_run(now, digest_path, force=False, last_run_date=None):
         return True, "forced"
     if last_run_date and now.date() > last_run_date:
         return False, f"scheduled runs ended on {last_run_date} (last_run_date in config/goals.yaml)"
+    if now.date() in set(skip_dates or ()):
+        return False, f"{now.date()} is a skip date (skip_dates in config/goals.yaml)"
     if digest_path.exists():
         return False, f"today's digest already exists ({digest_path.name})"
     if now.hour < 15:
@@ -68,7 +70,8 @@ def cmd_run(args):
     path = base / "digests" / f"{today.isoformat()}.md"
     end = cfg["goals"].get("last_run_date")
     end = datetime.date.fromisoformat(str(end)) if end else None
-    ok, why = should_run(now, path, args.force, end)
+    skips = {datetime.date.fromisoformat(str(d)) for d in (cfg["goals"].get("skip_dates") or [])}
+    ok, why = should_run(now, path, args.force, end, skips)
     if not ok:
         print(f"Not running: {why}.")
         return 0
