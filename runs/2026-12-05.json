@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-05",
+  "pages_fetched": 18,
+  "candidates_considered": 48,
+  "seconds": 428.6,
+  "spend_run": {
+    "hopscotch": 0.0359,
+    "openai": 0.5617
+  },
+  "spend_total": {
+    "hopscotch": 1.750493,
+    "openai": 9.388337
+  },
+  "search_backend": "openai",
+  "notes": [
+    "Added Logan Adams above the 2-per-sector cap (industry) so the digest has 5 people"
+  ],
+  "candidates": [
+    {
+      "name": "Logan Adams",
+      "url": "https://www.microsoft.com/en-us/research/people/loadams",
+      "pathway": "Academia to industry",
+      "emerging": true,
+      "points": 8,
+      "verified": 4,
+      "partial": 0,
+      "dropped": 0,
+      "claims": 4,
+      "issues": 0,
+      "source": "directory",
+      "tier": "emerging",
+      "sector": "industry",
+      "location_group": "Out of state",
+      "journey_searched": ""
+    },
+    {
+      "name": "Janet Andrews",
+      "url": "https://connected.ccis.edu/2026/01/columbia-college-mo-adjunct-faculty-spotlight-dr-janet-andrews-shares-passion-for-science",
+      "pathway": "Academia-industry-academia",
+      "emerging": false,
+      "points": 7,
+      "verified": 9,
+      "partial": 1,
+      "dropped": 0,
+      "claims": 10,
+      "issues": 2,
+      "source": "search",
+      "tier": "established",
+      "sector": "academia",
+      "location_group": "Out of state",
+      "journey_searched": "career path: Academia"
+    },
+    {
+      "name": "Christina M. Anderson",
+      "url": "https://profiles.flfdevnet.com/profile/c-andersonucl-ac-uk",
+      "pathway": "Industry to academia",
+      "emerging": false,
+      "points": 7,
+      "verified": 5,
+      "partial": 1,
+      "dropped": 0,
+      "claims": 6,
+      "issues": 0,
+      "source": "search",
+      "tier": "established",
+      "sector": "academia",
+      "location_group": "Out of country",
+      "journey_searched": "started in academia, moved to industry, then came back to academia; field: history and archives"
+    },
+    {
+      "name": "Malak Ali",
+      "url": "https://www.microsoft.com/en-us/research/people/malakali",
+      "pathway": "Other",
+      "emerging": false,
+      "points": 4,
+      "verified": 5,
+      "partial": 0,
+      "dropped": 0,
+      "claims": 5,
+      "issues": 0,
+      "source": "directory",
+      "tier": "established",
+      "sector": "industry",
+      "location_group": "Unknown",
+      "journey_searched": ""
+    },
+    {
+      "name": "Sarah Alamdari",
+      "url": "https://www.microsoft.com/en-us/research/people/salamdari",
+      "pathway": "Other",
+      "emerging": false,
+      "points": 4,
+      "verified": 5,
+      "partial": 0,
+      "dropped": 1,
+      "claims": 6,
+      "issues": 0,
+      "source": "directory",
+      "tier": "established",
+      "sector": "industry",
+      "location_group": "Out of state",
+      "journey_searched": ""
+    }
+  ],
+  "skipped": [
+    {
+      "skip": "Rachel Harrison is already known or on the do-not-contact list",
+      "url": "https://www.arapahoe.edu/blog/acc-faculty-spotlight-rachel-harrison"
+    },
+    {
+      "skip": "Sara Abdali (industry): today's digest already has 2 people from industry; kept for a later digest",
+      "url": "https://www.microsoft.com/en-us/research/people/saraabdali"
+    },
+    {
+      "skip": "Robert Aichner (industry): today's digest already has 2 people from industry; kept for a later digest",
+      "url": "https://www.microsoft.com/en-us/research/people/raichner"
+    },
+    {
+      "skip": "Ankita Agrawal (industry): today's digest already has 2 people from industry; kept for a later digest",
+      "url": "https://www.microsoft.com/en-us/research/people/ankagr"
+    },
+    {
+      "skip": "error: BadRequestError: Error code: 400 - openai refused this request: Your request was flagged by our safety system.",
+      "url": "https://pure.ulster.ac.uk/en/persons/ellen-bell"
+    },
+    {
+      "skip": "Seyi Adediwura: only 2 checked fact(s) on their page (digest needs 3); open the page by hand if interested",
+      "url": "https://www.microsoft.com/en-us/research/people/sadediwura"
+    },
+    {
+      "skip": "Ashvin Agrawal (industry): today's digest already has 2 people from industry; kept for a later digest",
+      "url": "https://www.microsoft.com/en-us/research/people/asagr"
+    },
+    {
+      "skip": "Arezou Azad (academia): today's digest already has 2 people from academia; kept for a later digest",
+      "url": "https://www.ames.ox.ac.uk/people/arezou-azad"
+    },
+    {
+      "skip": "Scott Hutchins (academia): today's digest already has 2 people from academia; kept for a later digest",
+      "url": "https://english.stanford.edu/people/scott-hutchins"
+    },
+    {
+      "skip": "page could not be fetched or had almost no text",
+      "url": "https://members.educause.edu/jennifer-spohrer"
+    },
+    {
+      "skip": "Michael Shewmaker (academia): today's digest already has 2 people from academia; kept for a later digest",
+      "url": "https://english.stanford.edu/people/michael-shewmaker"
+    },
+    {
+      "skip": "Ram Bala (academia): today's digest already has 2 people from academia; kept for a later digest",
+      "url": "https://news.scu.edu/ram-bala-what-does-ai-know-about-your-business-"
+    },
+    {
+      "skip": "John Evans (academia): today's digest already has 2 people from academia; kept for a later digest",
+      "url": "https://english.stanford.edu/people/john-evans"
+    }
+  ],
+  "harvest": [
+    {
+      "name": "Microsoft Research people",
+      "url": "https://www.microsoft.com/en-us/research/people/",
+      "found": 8,
+      "dropped": 0
+    },
+    {
+      "name": "Stanford English lecturers",
+      "url": "https://english.stanford.edu/people/lecturers",
+      "found": 15,
+      "dropped": 0
+    },
+    {
+      "name": "Sloan Research Fellows 2026",
+      "url": "https://sloan.org/fellowships/2026-Fellows",
+      "found": 0,
+      "dropped": 0
+    }
+  ]
+}
