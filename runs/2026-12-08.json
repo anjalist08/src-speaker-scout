@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-08",
+  "pages_fetched": 15,
+  "candidates_considered": 33,
+  "seconds": 420.9,
+  "spend_run": {
+    "hopscotch": 0.0317,
+    "openai": 0.5899
+  },
+  "spend_total": {
+    "hopscotch": 1.845586,
+    "openai": 11.197114
+  },
+  "search_backend": "openai",
+  "notes": [],
+  "candidates": [
+    {
+      "name": "Sigurd Meldal",
+      "url": "https://www.sjsu.edu/people/sigurd.meldal/index.html",
+      "pathway": "Academia-industry-academia",
+      "emerging": false,
+      "points": 7,
+      "verified": 13,
+      "partial": 2,
+      "dropped": 0,
+      "claims": 15,
+      "issues": 1,
+      "source": "directory",
+      "tier": "established",
+      "sector": "academia",
+      "location_group": "Bay Area",
+      "journey_searched": ""
+    },
+    {
+      "name": "Sergei Kalinin",
+      "url": "https://www.pnnl.gov/people/sergei-kalinin",
+      "pathway": "Industry to academia",
+      "emerging": false,
+      "points": 7,
+      "verified": 15,
+      "partial": 0,
+      "dropped": 0,
+      "claims": 15,
+      "issues": 0,
+      "source": "search",
+      "tier": "established",
+      "sector": "government",
+      "location_group": "Out of state",
+      "journey_searched": "does deep research at a large technology company's research lab (principal or staff scientist); field: nanotechnology and materials science"
+    },
+    {
+      "name": "Sotoudeh Hamedi-Hagh",
+      "url": "https://www.sjsu.edu/people/sotoudeh.hamedi-hagh",
+      "pathway": "Academia and startup",
+      "emerging": false,
+      "points": 7,
+      "verified": 5,
+      "partial": 0,
+      "dropped": 0,
+      "claims": 5,
+      "issues": 1,
+      "source": "directory",
+      "tier": "established",
+      "sector": "industry",
+      "location_group": "Bay Area",
+      "journey_searched": ""
+    },
+    {
+      "name": "Hongrui Liu",
+      "url": "https://www.sjsu.edu/people/hongrui.liu/index.html",
+      "pathway": "Industry to academia",
+      "emerging": false,
+      "points": 6,
+      "verified": 4,
+      "partial": 0,
+      "dropped": 0,
+      "claims": 4,
+      "issues": 1,
+      "source": "directory",
+      "tier": "established",
+      "sector": "academia",
+      "location_group": "Bay Area",
+      "journey_searched": ""
+    },
+    {
+      "name": "Mauro Atalla",
+      "url": "https://2020.ieeesyscon.org/keynote.html",
+      "pathway": "Academia to industry",
+      "emerging": false,
+      "points": 6,
+      "verified": 10,
+      "partial": 0,
+      "dropped": 0,
+      "claims": 10,
+      "issues": 0,
+      "source": "search",
+      "tier": "established",
+      "sector": "industry",
+      "location_group": "Unknown",
+      "journey_searched": "leads research or engineering at a technology company (VP or director) after starting as a researcher; field: robotics and aerospace engineering"
+    }
+  ],
+  "skipped": [
+    {
+      "skip": "Przemys\u0142aw Zych: only 1 checked fact(s) on their page (digest needs 3); open the page by hand if interested",
+      "url": "https://research.google/people/106709"
+    },
+    {
+      "skip": "Elisa Mattarelli (academia): today's digest already has 2 people from academia; kept for a later digest",
+      "url": "https://www.sjsu.edu/people/elisa.mattarelli/index.html"
+    },
+    {
+      "skip": "not a page about one person",
+      "url": "https://news.hccfl.edu/press-releases/features/spotlight-details/2021/Faculty-Spotlight-Dr.-Danielle-Clark-/default.aspx"
+    },
+    {
+      "skip": "Sepideh Ebrahimi: only 1 checked fact(s) on their page (digest needs 3); open the page by hand if interested",
+      "url": "https://www.sjsu.edu/people/sepideh.ebrahimi/index.html"
+    },
+    {
+      "skip": "Ellen Middaugh (academia): today's digest already has 2 people from academia; kept for a later digest",
+      "url": "https://www.sjsu.edu/people/ellen.middaugh"
+    },
+    {
+      "skip": "Christian Jochim (academia): today's digest already has 2 people from academia; kept for a later digest",
+      "url": "https://www.sjsu.edu/people/christian.jochim/index.html"
+    },
+    {
+      "skip": "Chris Van De Walle (academia): today's digest already has 2 people from academia; kept for a later digest",
+      "url": "https://iee.ucsb.edu/people/faculty/chris-van-de-walle"
+    },
+    {
+      "skip": "Gita Mathur (academia): today's digest already has 2 people from academia; kept for a later digest",
+      "url": "https://www.sjsu.edu/people/gita.mathur/index.html"
+    },
+    {
+      "skip": "Funie Hsu (academia): today's digest already has 2 people from academia; kept for a later digest",
+      "url": "https://www.sjsu.edu/people/funie.hsu/index.html"
+    },
+    {
+      "skip": "page could not be fetched or had almost no text",
+      "url": "https://ferrin.org/Rafael_Ferrin.pdf"
+    }
+  ],
+  "harvest": [
+    {
+      "name": "Google Research people",
+      "url": "https://research.google/people/",
+      "found": 1,
+      "dropped": 0
+    },
+    {
+      "name": "San Jose State University people",
+      "url": "https://www.sjsu.edu/people/",
+      "found": 15,
+      "dropped": 0
+    },
+    {
+      "name": "Pew Biomedical Scholars",
+      "url": "https://www.pewtrusts.org/en/projects/pew-biomedical-scholars",
+      "found": 0,
+      "dropped": 0
+    }
+  ]
+}
