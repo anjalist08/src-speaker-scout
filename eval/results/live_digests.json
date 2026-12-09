@@ -10,49 +10,54 @@
     "2026-11-28-7.md",
     "2026-11-28-8.md",
     "2026-11-28-run4-issue21.md",
-    "2026-11-28.md"
+    "2026-11-28.md",
+    "2026-11-29.md",
+    "2026-11-30.md",
+    "2026-12-01.md"
   ],
-  "candidates": 50,
+  "candidates": 65,
   "location_group": {
-    "Unknown": 21,
-    "Out of state": 16,
-    "Out of country": 5,
-    "Bay Area": 4,
-    "In state": 4
+    "Unknown": 26,
+    "Out of state": 22,
+    "Bay Area": 6,
+    "Out of country": 6,
+    "In state": 5
   },
   "tier": {
-    "established": 33,
-    "emerging": 14,
-    "well-known": 3
+    "established": 42,
+    "emerging": 17,
+    "well-known": 6
   },
   "career_path": {
-    "Academia": 16,
-    "Other": 16,
-    "Academia to industry": 10,
-    "Academia-industry-academia": 4,
-    "Industry to academia": 2,
-    "Academia and startup": 1,
+    "Other": 22,
+    "Academia": 18,
+    "Academia to industry": 13,
+    "Academia-industry-academia": 5,
+    "Industry to academia": 3,
+    "Academia and startup": 3,
     "Left school, later PhD": 1
   },
   "found_via": {
-    "web search": 24,
-    "directory": 22,
+    "web search": 31,
+    "directory": 30,
     "unknown": 4
   },
   "sector": {
-    "academia": 18,
-    "industry": 15,
+    "industry": 23,
+    "academia": 21,
     "unknown": 10,
-    "nonprofit": 4,
+    "nonprofit": 5,
+    "startup": 4,
     "government": 1,
-    "other": 1,
-    "startup": 1
+    "other": 1
   },
   "journeys_searched": {
-    "career path: Academia": 9,
+    "career path: Academia": 11,
     "chef or culinary professional who became a food or culinary scientist": 6,
+    "drug discovery or development scientist at a pharmaceutical or biotech company or in government": 3,
     "athlete or Olympian who became a scientist, engineer or researcher, or a researcher working in sports": 3,
+    "moved from the lab to a nonprofit, think tank or public policy role": 2,
     "government or national-lab scientist (for example NIH, FDA, NASA, NOAA, a national laboratory)": 1,
-    "drug discovery or development scientist at a pharmaceutical or biotech company or in government": 1
+    "does deep research at a large technology company's research lab (principal or staff scientist)": 1
   }
 }
