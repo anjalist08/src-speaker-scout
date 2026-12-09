@@ -718,6 +718,16 @@ digest, poster, README, walkthrough), decide at every roadblock and log it, comm
   manual runs still work. Test added. The Claude daily 3pm task was told to skip those dates as well.
 - **Tests:** 55 pass.
 
+### 48. Scheduled runs finished (Dec 9)
+- **Runs completed:** Nov 29 (10pm), Nov 30, Dec 1, then Dec 5 to Dec 9 (skip dates Dec 2-4 worked: GitHub's backup
+  triggers started and stopped at once, no digest or email). Every run produced 5 people and one digest issue
+  assigned to the owner (#60 to #68), so GitHub sent one email a day. No failures.
+- **Totals:** 65 people in 14 digests: 42 established, 17 emerging, 6 well-known; sectors industry 23, academia 21,
+  nonprofit 5, startup 4, government 1, other 1 (10 not recorded in early digests). OpenAI spend $11.82 of $75,
+  Hopscotch $1.87 of $20.
+- **Closed out:** the Claude scheduled task was deleted; `last_run_date: 2026-12-09` stops any further scheduled
+  runs; forced manual runs still work. Poster not updated, as the owner asked.
+
 ## Next steps
 1. Owner: rehearse the talk; committee interviews and quotes after the showcase.
 2. Watch the scheduled 3pm runs (Sun Nov 29, Mon Nov 30) for the new rules working live (dated-page warnings,
