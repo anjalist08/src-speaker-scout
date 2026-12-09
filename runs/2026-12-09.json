@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-09",
+  "pages_fetched": 7,
+  "candidates_considered": 42,
+  "seconds": 300.0,
+  "spend_run": {
+    "hopscotch": 0.0202,
+    "openai": 0.6249
+  },
+  "spend_total": {
+    "hopscotch": 1.865744,
+    "openai": 11.822056
+  },
+  "search_backend": "openai",
+  "notes": [],
+  "candidates": [
+    {
+      "name": "Sally King",
+      "url": "https://theconversation.com/profiles/sally-king-1412633",
+      "pathway": "Industry to academia",
+      "emerging": true,
+      "points": 8,
+      "verified": 7,
+      "partial": 0,
+      "dropped": 0,
+      "claims": 7,
+      "issues": 0,
+      "source": "directory",
+      "tier": "emerging",
+      "sector": "academia",
+      "location_group": "Out of country",
+      "journey_searched": ""
+    },
+    {
+      "name": "Sara Abdali",
+      "url": "https://www.microsoft.com/en-us/research/people/saraabdali",
+      "pathway": "Academia to industry",
+      "emerging": false,
+      "points": 7,
+      "verified": 8,
+      "partial": 1,
+      "dropped": 0,
+      "claims": 9,
+      "issues": 1,
+      "source": "directory",
+      "tier": "established",
+      "sector": "industry",
+      "location_group": "Unknown",
+      "journey_searched": ""
+    },
+    {
+      "name": "Roger Morris",
+      "url": "https://theconversation.com/profiles/roger-morris-106131",
+      "pathway": "Academia-industry-academia",
+      "emerging": false,
+      "points": 6,
+      "verified": 9,
+      "partial": 0,
+      "dropped": 0,
+      "claims": 9,
+      "issues": 0,
+      "source": "directory",
+      "tier": "established",
+      "sector": "academia",
+      "location_group": "Out of country",
+      "journey_searched": ""
+    },
+    {
+      "name": "Tejas Agrawal",
+      "url": "https://www.microsoft.com/en-us/research/people/t-tagrawal",
+      "pathway": "Other",
+      "emerging": true,
+      "points": 5,
+      "verified": 4,
+      "partial": 1,
+      "dropped": 0,
+      "claims": 5,
+      "issues": 1,
+      "source": "directory",
+      "tier": "emerging",
+      "sector": "industry",
+      "location_group": "Out of state",
+      "journey_searched": ""
+    },
+    {
+      "name": "Ryan McCabe",
+      "url": "https://pmel.noaa.gov/about-us/people/dr-ryan-mccabe",
+      "pathway": "Other",
+      "emerging": false,
+      "points": 3,
+      "verified": 9,
+      "partial": 0,
+      "dropped": 1,
+      "claims": 10,
+      "issues": 0,
+      "source": "search",
+      "tier": "well-known",
+      "sector": "government",
+      "location_group": "Out of state",
+      "journey_searched": "government or national-lab scientist (for example NIH, FDA, NASA, NOAA, a national laboratory); field: earth and ocean science"
+    }
+  ],
+  "skipped": [
+    {
+      "skip": "Ankita Agrawal (industry): today's digest already has 2 people from industry; kept for a later digest",
+      "url": "https://www.microsoft.com/en-us/research/people/ankagr"
+    },
+    {
+      "skip": "Salim Hashmi (academia): today's digest already has 2 people from academia; kept for a later digest",
+      "url": "https://theconversation.com/profiles/salim-hashmi-1520433"
+    }
+  ],
+  "harvest": [
+    {
+      "name": "Microsoft Research people",
+      "url": "https://www.microsoft.com/en-us/research/people/",
+      "found": 3,
+      "dropped": 0
+    },
+    {
+      "name": "SACNAS",
+      "url": "https://www.sacnas.org/",
+      "found": 0,
+      "dropped": 0
+    },
+    {
+      "name": "The Conversation, Stanford authors",
+      "url": "https://theconversation.com/institutions/stanford-university-1196/authors",
+      "found": 15,
+      "dropped": 0
+    }
+  ]
+}
